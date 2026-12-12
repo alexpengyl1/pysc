@@ -174,6 +174,7 @@ sc.pl.umap(a, color=['species','annotation'])
 
 [Notebook](../notebooks/29d_samap_transfer.ipynb) · [Python](../templates/29d_samap_transfer.py) · [↑](#top)
 
+首页连线图选用[论文补充表 3](https://cdn.elifesciences.org/articles/66747/elife-66747-supp3-v2.xlsx) 的 `Original mappings` 列。每个斑马鱼细胞群至多列出两个伙伴，[摘录表](gallery/samap_pairs.tsv) 保留原始行号。未画线的组合也可能有较低分数。下面的热图来自 pysc 模拟数据，展示如何查看完整的分数矩阵。
 
 ```python
 import pandas as pd

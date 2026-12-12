@@ -46,11 +46,15 @@
 
 ### 跨物种比较
 
-**两个物种中，哪些细胞彼此对应？** 按问题选一项即可。
+**两个物种用不同的名字标注细胞，怎么找出对应关系？**
 
-左图中，每个点代表一个细胞。右图把跨物种的连接按细胞类型汇总。点击任一模拟图，查看绘图代码、论文原图和解读。
+在斑马鱼和热带爪蟾的胚胎图谱中，SAMap 将斑马鱼的背侧组织者与爪蟾的斯佩曼组织者联系起来。再看眼原基，它在另一物种中有两个候选伙伴。
 
-[<img src="docs/gallery/demo/29c_umap_species.png" width="46%" alt="按物种着色的联合图谱">](docs/figure_gallery.zh-CN.md#step-29c) [<img src="docs/gallery/demo/29d_correspondence.png" width="46%" alt="细胞类型对应分数">](docs/figure_gallery.zh-CN.md#step-29d)
+[![斑马鱼与热带爪蟾的细胞群对应关系。眼原基同时连到眼原基和 Optic。](docs/gallery/samap_pairs_zh.svg)](docs/figure_gallery.zh-CN.md#step-29d)
+
+每条线表示论文报告的一对候选匹配。颜色只区分名称是否相同，线宽不表示匹配强度。点图查看 pysc 的分数热图和论文原图。
+
+<sub>据 [Tarashansky 等，eLife 2021](https://doi.org/10.7554/eLife.66747) [补充表 3](https://cdn.elifesciences.org/articles/66747/elife-66747-supp3-v2.xlsx) 的原始映射重绘，选取 [6 个斑马鱼细胞群](docs/gallery/samap_pairs.tsv) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)</sub>
 
 **构建与映射图谱**　[同源基因](docs/figure_gallery.zh-CN.md#step-26) · [scVI 整合](docs/figure_gallery.zh-CN.md#step-27) · [新样本映射](docs/figure_gallery.zh-CN.md#step-28) · [可靠性评估](docs/figure_gallery.zh-CN.md#step-31)
 
@@ -106,11 +110,15 @@ Annotate each study or species separately. Keep full expression profiles and raw
 
 ### Cross-species comparisons
 
-**Which cells correspond across species?** Choose a view below to explore this question.
+**Which cell populations correspond when the two atlases use different names?**
 
-Each dot on the left represents a cell. The heatmap groups cross-species connections by cell type. Select either simulation for plotting code, published figures and interpretation.
+In these embryonic atlases, SAMap linked the zebrafish dorsal organizer to the frog Spemann organizer. Follow the two lines from the zebrafish eye primordium to see how one population can have several candidate matches.
 
-[<img src="docs/gallery/demo/29c_umap_species.png" width="46%" alt="Joint UMAP by species">](docs/figure_gallery.md#step-29c) [<img src="docs/gallery/demo/29d_correspondence.png" width="46%" alt="Cell type mapping scores">](docs/figure_gallery.md#step-29d)
+[![Selected zebrafish and frog matches. Zebrafish eye primordium links to both eye primordium and optic populations in the frog.](docs/gallery/samap_pairs_en.svg)](docs/figure_gallery.md#step-29d)
+
+Each line marks a reported match. Color indicates whether the labels agree. All lines have the same width, regardless of score. Select the diagram for the pysc heatmap and published figures.
+
+<sub>Redrawn from [Tarashansky et al., eLife 2021](https://doi.org/10.7554/eLife.66747), [Supplementary file 3](https://cdn.elifesciences.org/articles/66747/elife-66747-supp3-v2.xlsx), original mappings for [six zebrafish populations](docs/gallery/samap_pairs.tsv) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)</sub>
 
 **Build and map atlases**　[Orthologs](docs/figure_gallery.md#step-26) · [Integration](docs/figure_gallery.md#step-27) · [Query mapping](docs/figure_gallery.md#step-28) · [Validation](docs/figure_gallery.md#step-31)
 
