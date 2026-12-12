@@ -1,5 +1,7 @@
 # 从胚胎造血图谱到查询映射 / Embryonic hematopoiesis atlas
 
+[图谱分析结果图集](figure_gallery.zh-CN.md) · [Figure gallery](figure_gallery.md)
+
 **先确定问题。** 新供体是否接近已有细胞状态，用 28。要建立新图谱，用 27。比较人鼠时，先用 26 量化丢失的基因，再决定是否需要保留旁系同源关系的 29 或基于蛋白嵌入的 30。比较表达回到 32–34 的供体和基因层面。[论文和代码核对记录](atlas_sources.md)
 
 **Choose the question first.** Use 27 to build a multi-study atlas, 28 to map onto a fixed core and 31 to check what correction removed. For human–mouse comparisons use 26 first to audit losses. Use 29 for many-to-many sequence homology or 30 for protein similarity. Return to measured expression for 32–34. The example below describes an analysis design. The included test uses synthetic cells.
@@ -78,7 +80,9 @@ The test project is disposable. The fixture rewrites its data/human.h5ad, mouse.
 
 ## 4 · 可选路线 / External inputs
 
-**29** — Use matched release FASTA files data/proteins/hs.fa and mm.fa, one sequence per gene with unversioned Ensembl ID as the first token. Run in a new directory so BLAST cannot reuse older indexes. The upstream script uses eight threads by default. Check both hit tables and ID overlap. Linux with BLAST+ and a C++ compiler is the preferred target. On macOS check BLAST availability for the architecture first.
+**29a–e** — Follow the [SAMap guide](samap.md) for automatic Ensembl retrieval, identifier checks, checkpoint reuse, label transfer and candidate gene pairs.
+
+**Legacy 29** — Use matched release FASTA files data/proteins/hs.fa and mm.fa, one sequence per gene with unversioned Ensembl ID as the first token. Run in a new directory so BLAST cannot reuse older indexes. The upstream script uses eight threads by default. Check both hit tables and ID overlap. Linux with BLAST+ and a C++ compiler is the preferred target. On macOS check BLAST availability for the architecture first.
 
 **30** — Use a Linux NVIDIA node with working CUDA. Provide trusted data/embeddings/human.pt and mouse.pt dictionaries from symbols to equal-width tensors. Supply provenance.csv with species, model, layer, pooling, proteome_release, source_url and sha256. Verify checksums and review coverage before training. Use the same encoder throughout. Avoid case collisions and confirm sufficient genes for the upstream 2,000 macrogenes. The external program writes its own intermediate files inside 30_training. Start a fresh run directory each time. Never feed its outputs to RNA differential expression.
 
@@ -100,4 +104,4 @@ git -C tools/SATURN checkout 6906abf23728aa8ebf400cedf4ce38e4821a0a49
 conda run -n sc-saturn python templates/30_cross_species_saturn.py
 ```
 
-For clean-kernel external tests use a separate project with the above data, tools, helpers and matching kernels. Run each notebook with Jupyter from that project. For the optional runner entries 29 and 30, put native inputs under tests/test_project/data/external/ and stage the corresponding tools and assets relative to tests/test_project/. Register the two kernels first. Neither heavy method was validated on a real atlas here.
+For clean-kernel external tests use a separate project with the above data, tools, helpers and matching kernels. Run each notebook with Jupyter from that project. For the optional runner entries 29 and 30, put native inputs under tests/test_project/data/external/ and stage the corresponding tools and assets relative to tests/test_project/. Register the two kernels first. The modular SAMap workflow has a synthetic test with real BLAST searches. Human–mouse biological validation and SATURN training remain outstanding.

@@ -5,6 +5,8 @@ description: Python/scanpy single-cell RNA-seq analysis (QC, integration, annota
 
 # Python 单细胞转录组分析 / Python single-cell RNA-seq
 
+用户询问 26–34 的结果图、论文图复现或分析选择时，先查[中文图集](docs/figure_gallery.zh-CN.md)或[英文图集](docs/figure_gallery.md)。按生物学问题定位 Notebook 和输出字段，解释图中每个点或色块的含义。区分模板直接产图、从表格追加绘图和论文示例。引用论文图时保留[出处与许可](docs/gallery/SOURCES.tsv)，模拟图仅演示读法。
+
 模板来源：根据 Python 单细胞课程（ps2–ps30）提供的代码整理，已改成参数在顶部、按步骤拆分的脚本。
 代码风格遵守 readable-coding skill：每块开头三行注释（`# Step:` / `# Input:` / `# Output:`），一块只做一件事。
 模板里的注释、打印信息和文件开头说明都是英文；新增或修改代码时注释也用英文，和模板保持一致。
@@ -168,12 +170,15 @@ fig = style.heatmap(style.zscore(matrix), group_order=CELL_TYPES, sub_order=TIME
 | 审计一对一直系同源基因 | 26_ortholog_mapping.py | sc-core | atlas |
 | 同物种或人鼠联合图谱 | 27_atlas_integration.py | sc-scvi | atlas |
 | 固定参考图谱与查询映射 | 28_reference_mapping_scarches.py | sc-scvi | atlas |
-| SAMap 同源网络与对应分数 | 29_cross_species_samap.py | sc-samap | atlas |
+| SAMap 分步分析 | [29a–29e](docs/samap.md) | sc-samap | atlas |
+| SAMap 单步版 | 29_cross_species_samap.py | sc-samap | atlas |
 | SATURN 蛋白嵌入与宏基因 | 30_cross_species_saturn.py | sc-saturn | atlas |
 | 整合评估与留出验证 | 31_atlas_benchmark.py | sc-scvi | atlas |
 | 供体伪批量表达与细胞对应 | 32_celltype_correspondence.py | sc-core | atlas |
 | 独立拟时序与动态时间规整 | 33_trajectory_alignment.py | sc-atlas | atlas |
 | 保守与分化的基因程序 | 34_conserved_gene_programs.py | sc-core | atlas |
+
+**SAMap**　优先使用 29a → 29b → 29c，之后从可信的 29c 模型独立运行 29d（标签转移）或 29e（基因对）。原物种 05 输入需包含 counts、cell_type 和 var.ensembl_id。只有查询标签或细胞对变化时，无需重跑 BLAST。29c 联合对象只用于图分析。29d 可选对照 32，29e 可选对照 26。详见[设置与结果](docs/samap.md)。
 
 **图谱分析**　先读[人鼠胚胎造血实例](docs/atlas.md)和[论文源码笔记](docs/atlas_sources.md)。独立完成各研究的 02 和 05，按问题选择 26–34。29、30 直接读取原物种数据。
 

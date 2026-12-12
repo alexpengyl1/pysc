@@ -1,101 +1,46 @@
-<div align="center">
+# pysc
 
-# Python Single Cell Analysis Skill
-
-**在 Python 中完成单细胞转录组全流程分析的模板库 + AI skill**
-**End-to-end single-cell RNA-seq analysis in Python — templates + an AI skill**
-
-![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
-![scanpy](https://img.shields.io/badge/scanpy-1.10.2-1f77b4)
-![Jupyter](https://img.shields.io/badge/Jupyter-notebooks-F37626?logo=jupyter&logoColor=white)
-![conda](https://img.shields.io/badge/conda-15%20envs-44A833?logo=anaconda&logoColor=white)
-![Claude skill](https://img.shields.io/badge/Claude-skill-D97757)
-![Codex skill](https://img.shields.io/badge/Codex-skill-412991)
-
-[中文](#中文) · [分析流程](#分析流程) · [English](#english) · [Workflow](#workflow)
-
-</div>
-
----
+[中文分析流程](#分析流程) · [English workflow](#workflow) · [SKILL.md](SKILL.md)
 
 ## 中文
 
-### 这是什么
-
-一套从数据读取到基因调控网络的 **Python 单细胞转录组分析模板**，共 34 个步骤，同时也是一个 **Claude skill**（`SKILL.md`）。
-
-- **每一步一个模板**：`.py` 给 Spyder 用，`.ipynb` 给 Jupyter 用，两种内容完全相同。
-- **每个模板开头都写清楚**（英文）：这份代码做什么、在流程中的位置、用哪个 conda 环境、输入数据、输出结果、怎么解读结果、注意事项。
-- **每个代码块开头三行注释**：`# Step:`、`# Input:`、`# Output:`（模板内注释均为英文）。参数全部集中在脚本顶部，用大写变量名。
-- **按工具拆分 conda 环境（共 15 个）**：避免不同工具互相要求不同版本的包，每个环境都有 `envs/*.yml`，一条命令就能装好。
-- **输出按 FAIR 原则组织**：每个步骤一个结果文件夹，图、表、对象、日志分开存放，文件名带步骤号；自动记录参数和全部包版本，并生成 README。
-- **作为 Claude skill 使用时**：Claude 会先提示这一步需要哪个环境、要装哪些包，检查输入数据状态，再基于模板改参数。
-
-这个项目是 Yueling Peng 总结的 Python 单细胞分析代码，现在整理成 skill。目的是在 Python 里完整地做完单细胞分析的各个步骤，不需要再切换到 R。
-
-R 里的 Seurat 从 v4 升级到 v5 后，对象结构变了（Assay5、layers），不少依赖 Seurat 对象的下游包还不兼容 v5，环境很难维护。
-
-这里改用 scanpy / AnnData 体系，从质控、整合、注释到细胞通讯、拟时序、调控网络都在 Python 中完成。
+Yueling Peng 整理的 pysc 提供单细胞分析的 [Jupyter Notebook](notebooks)、[Spyder 脚本](templates) 和 [AI skill](SKILL.md)。每个模板在顶部集中设置参数，结果按步骤保存在 `results/`，并记录运行环境、参数和软件版本。
 
 ### 分析流程
 
-**先选研究问题，再选步骤。** 编号用于查找模板。第一次做常规单细胞分析，先完成 01 → 02 → 05。需要校正批次时，在 02 和 05 之间选 03 或 04。已有合格的注释对象，可以从下表直接选下游。
+**第一次分析从 01 开始。已有注释数据，直接按问题选一行。** 选择 03 或 04 做批次校正时，先确认技术批次与疾病、组织或发育阶段能区分。不同研究和不同图谱分别使用独立项目目录。
 
-#### 从原始数据到注释对象
+![从 01 到 05 的主线及从注释数据出发的可选分析路径](docs/workflow_zh.svg)
 
-每个研究、物种分别运行 01 读取样本，02 质控、去双细胞、标准化和聚类。检查样本、供体和 marker，判断是否需要整合。打开 [05 注释](notebooks/05_annotate.ipynb)，按所选路线修改顶部的 `IN_FILE`。
+**[跨物种图谱结果图集 · 26–34](docs/figure_gallery.zh-CN.md)** 按问题找 Notebook、模拟图和论文原图。下方左图显示细胞位置，右图汇总细胞群对应分数。两图均为模拟数据。
 
-| 02 之后怎么选 | 05 读取的文件 |
-|---|---|
-| 无明显批次问题，直接注释 | `results/02_qc_cluster/objects/02_processed.h5ad` |
-| 选 03，用 Harmony 或 BBKNN 处理批次 | `results/03_integrate/objects/03_integrated.h5ad`（默认） |
-| 选 04，用原始 counts 训练 scVI | `results/04_scvi/objects/04_scvi.h5ad` |
+[<img src="docs/gallery/demo/29c_umap_species.png" width="350" alt="SAMap umap_species">](docs/figure_gallery.zh-CN.md#step-29c) [<img src="docs/gallery/demo/29d_correspondence.png" width="350" alt="SAMap correspondence">](docs/figure_gallery.zh-CN.md#step-29d)
 
-核对 05 的细胞类型和 marker 后，保留每个研究的 `results/05_annotate/objects/05_annotated.h5ad`。下表中的 05 都指这份原物种全基因对象。04 负责研究内整合，27 用多份已注释数据建立图谱，运行 27 不要求先跑 04。
+[步骤与环境](#步骤总表) · [各步输入输出](#每一步详解) · [数据约定](#数据约定) · [人鼠造血实例](docs/atlas.md) · [SAMap 分步指南](docs/samap.md)
 
-#### 从 05 选择下游
+#### 先确认从哪个文件接着做
 
-| 想回答的问题 | 推荐顺序与额外输入 |
-|---|---|
-| 哪些细胞比例或表达发生变化？ | 05 → 06 看组成，05 → 07 看差异和富集。两条可独立运行，先检查各组供体数。 |
-| 哪些基因共同变化，可能受谁调控？ | 05 → 19 找模块，或 05 → 08a → 08b → 08c 做 pySCENIC。做 CellOracle 时先运行 24 中的 24a 导出块，再进 Docker。 |
-| 细胞之间如何通讯？ | 05 → 09 CellPhoneDB 或 10 LIANA。先核对物种和配体受体库。 |
-| 同一物种内细胞往哪里分化？ | 05 → 11 Palantir → 14 CellRank。另有剪接计数时可走 05 + loom → 13 → 14，同时更换 14 的输入和速度核。12 PHATE 和 16 MAGIC 可独立用于展示。 |
-| 有特定数据或应用需求？ | 从 05 按需选 15 CNV、17 药物靶点、18 免疫克隆（加 VDJ）、20 疾病评分（加基因集）、21a → 21 代谢或 23 元细胞。 |
-| 有 RNA + ATAC 或甲基化数据？ | 22 直接读 multiome 数据，25 使用甲基化数据。两者各有独立入口。 |
-
-#### 从多份 05 到图谱与跨物种比较
-
-```mermaid
-flowchart TD
-    A["05 各研究原始注释对象"] -->|同物种| B["27 scVI"]
-    A -->|人鼠| C["26 一对一同源基因"]
-    C --> B
-    A --> D["29 SAMap"]
-    A --> E["30 SATURN"]
-    B --> F["28 scArches"]
-    B --> G["31 质量评估"]
-    F --> G
-    B --> H["32 细胞类型对应"]
-    B --> I["33 Palantir + DTW"]
-    H --> J["34 基因程序"]
-    I -. 人工设定阶段 .-> J
-```
-
-| 研究目标 | 建议运行顺序 | 如何读结果 |
+| 手头的数据 | 打开哪个模板 | 需要设置什么 |
 |---|---|---|
-| 建同物种图谱 | 多份 05 → 27 → 31 的整合评估部分 | 将 27 的 `FILES` 指向相同基因集合的文件。先看批次与阶段交叉表，再比较 PCA 和 scVI 中稀有群的分离度。 |
-| 映射新供体或 iPSC | 参考与查询的 05 → 27 → 28 → 31 | 在 28 的 `HOLDOUT` 列出全部查询供体，未知标签写 `Unknown`。28 从 27 读取 counts，排除查询后重训参考。不能直接加载任意外部模型。 |
-| 比较人鼠细胞类型 | 两物种的 05 + 同源表 → 26 → 27 → 32 | 先看 26 的基因保留率。32 用 27 的原始 counts 按供体汇总，检查双向匹配和未匹配群。 |
-| 比较发育顺序 | 26 → 27 → 33 | 用 32 的对应关系辅助选谱系，按物种选根和终点。33 独立重算 Palantir，再用 DTW 对齐。它不读取 11 或 14 的对象。 |
-| 比较基因程序 | 26 → 27 → 32 → 34 | 34 读取 `32_profiles.csv`。根据发育标志和 33 的结果人工设定 `WINDOWS`。效应方向用于筛选候选基因。 |
-| 用不同证据核对细胞对应 | 原物种 05 + 蛋白序列 → 29 SAMap，或原物种 05 + 蛋白向量 → 30 SATURN | 两条可单独选，均跳过 26。29 输出对应分数，30 输出宏基因和低维表示。31 和 32 尚未自动读取这两类结果。 |
+| 10x 计数和样本信息 | 01 → 02 | 按样本检查 QC 和双细胞，再检查聚类与 marker。 |
+| 已完成 02、03 或 04 | [05 注释](notebooks/05_annotate.ipynb) | 将 `IN_FILE` 指向 `02_processed.h5ad`、`03_integrated.h5ad`（默认）或 `04_scvi.h5ad`。 |
+| 单份 `05_annotated.h5ad` | 06–21、23、24 中按需选 | 13 另需剪接计数，14 读取 11 或 13 并切换相应的核，18 另需 VDJ。21 先运行 21a，24 先运行 24a 导出块。 |
+| 多份原物种 05 | 同物种从 27 开始。人鼠比较选 26、29a 或 30 | 保留全基因 log1p 和原始 counts。先核对 [ID、供体和阶段字段](docs/atlas.md)。 |
+| RNA + ATAC 或甲基化 | 22 或 25 | 直接从相应测定数据开始。 |
 
-**人鼠胚胎造血实例。** 先分别完成 05，按[数据准备说明](docs/atlas.md)补齐供体、组织、阶段、技术批次和 Ensembl ID。先跑 26 → 27，检查技术校正是否抹去发育差异。只想看细胞对应就跑到 32。研究发育时再做 33，核对阶段后做 34。有 iPSC 时另开同物种项目，运行 27 → 28 → 31。映射相似性不能证明谱系来源。
+#### 人鼠图谱怎么选路线
 
-**运行前注意**　31 完整运行同时读取 `27_atlas.h5ad` 和 `28_transfer.csv`。没有查询时，在 31 的留出验证块前停止，单独执行末尾的日志块。不同图谱请用不同项目目录，避免同名输出覆盖。29 和 30 尚未完成端到端测试，环境要求见[运行指南](docs/atlas.md)。
+- **比较细胞和表达。** 用 26 建立一对一同源基因子集，27 训练联合 scVI。检查 31 的分离度与批次指标后，用 32 比较相同发育窗口的供体表达。研究发育顺序再跑 33。34 读取 32 的表达表，需结合生物学标志和 33 的结果手动设定阶段。
+- **映射新供体或 iPSC。** 把参考与查询都纳入 27，在 28 的 `HOLDOUT` 列出全部查询供体。28 从 counts 重新训练独立参考。31 完整运行需要 27 的图谱和 28 的预测表。没有查询时跳过 31 的留出评估块，单独执行末尾的日志块。
+- **比较序列同源关系。** 直接从两份原物种 05 运行 29a–c。保存 29c 模型后，29d 做标签转移，29e 找基因对，两者可独立重跑。已有 32 或 26 的结果时可以加入对照。若使用预计算蛋白向量和 CUDA，可另选 30 SATURN。
 
-![分析流程](docs/workflow_zh.svg)
+| SAMap | 输入 | 主要输出 |
+|---|---|---|
+| [29a 准备数据](notebooks/29a_samap_prepare.ipynb) | 05 原始 counts、Ensembl FASTA | 基因与蛋白 ID 对照、覆盖情况 |
+| [29b 双向搜索](notebooks/29b_samap_homology.ipynb) | 29a 的两份蛋白序列 | BLAST 表与双向命中 |
+| [29c 对齐](notebooks/29c_samap_alignment.ipynb) | 29a counts + 29b 命中 | 模型、联合图、两张 UMAP |
+| [29d 标签转移](notebooks/29d_samap_transfer.ipynb) | 29c 模型，可选 32 相关性 | 方向性分数、细胞标签、分类概率与拒识 |
+| [29e 基因对](notebooks/29e_samap_gene_pairs.ipynb) | 29c 模型、两侧细胞类型，可选 26 同源表 | 候选标志基因对与替代伙伴 |
 
 ### 步骤总表
 
@@ -129,14 +74,13 @@ flowchart TD
 | 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | 审计一对一直系同源基因 |
 | 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | 同物种或人鼠联合图谱 |
 | 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | 固定参考图谱与查询映射 |
-| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | SAMap 同源网络与对应分数 |
+| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | 旧版单步 SAMap，仅输出对应分数和图。[分步版 29a–e](docs/samap.md) |
 | 30 | [`30_cross_species_saturn`](notebooks/30_cross_species_saturn.ipynb) | sc-saturn | SATURN 蛋白嵌入与宏基因 |
 | 31 | [`31_atlas_benchmark`](notebooks/31_atlas_benchmark.ipynb) | sc-scvi | 整合评估与留出验证 |
 | 32 | [`32_celltype_correspondence`](notebooks/32_celltype_correspondence.ipynb) | sc-core | 供体伪批量表达与细胞对应 |
 | 33 | [`33_trajectory_alignment`](notebooks/33_trajectory_alignment.ipynb) | sc-atlas | 独立拟时序与动态时间规整 |
 | 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | 保守与分化的基因程序 |
 
-**图谱分析**　先读[人鼠胚胎造血实例](docs/atlas.md)和[论文源码笔记](docs/atlas_sources.md)。独立完成各研究的 02 和 05，按问题选择 26–34。29、30 直接读取原物种数据。
 
 ### 每一步详解
 
@@ -1183,8 +1127,11 @@ my_project/
 
 | 环境 | 用于步骤 | 关键包 |
 |---|---|---|
-| sc-core | 01–03、05、08a/08c、12、15–17、19–21a、25 | scanpy 1.10.2、harmonypy 0.0.10、bbknn 1.6.0、celltypist、infercnvpy、drug2cell、hotspotsc、scdrs |
-| sc-scvi | 04 | scvi-tools、scib-metrics |
+| sc-core | 01–03、05、08a/08c、12、15–17、19–21a、25、26、32、34 | scanpy 1.10.2、harmonypy 0.0.10、bbknn 1.6.0、celltypist、infercnvpy、drug2cell、hotspotsc、scdrs |
+| [sc-samap](envs/sc-samap.yml) | 29, 29a–e | SAMap 3.0.1, BLAST+, Biopython |
+| [sc-saturn](envs/sc-saturn.yml) | 30 | SATURN, PyTorch, CUDA |
+| [sc-atlas](envs/sc-atlas.yml) | 33 | Palantir, dtaidistance |
+| sc-scvi | 04, 27, 28, 31 | scvi-tools、scib-metrics |
 | sc-sccoda | 06 | sccoda、tf-keras、pertpy |
 | gseapy | 07 | gseapy |
 | pyscenic | 08b | Python 3.7、pyscenic |
@@ -1269,6 +1216,8 @@ zip -r pysc.zip pysc -x "pysc/.git/*"
 
 ### 测试
 
+[29a–e 合成数据验证](docs/samap.md#tests)需要先准备固定版本的搜索脚本。
+
 `tests/run_all_tests.py` 用公开的 PBMC 3k 数据生成 4 个样本的测试数据（ctrl、stim 各 2 个，stim 里人为上调一组干扰素基因），用每个 notebook 对应的 kernel 依次执行，结果写入 `tests/test_report.md`。
 ```bash
 conda activate base
@@ -1294,82 +1243,43 @@ Mac 上也可以直接双击 `tests/run_tests.command`。需要外部大数据�
 
 ## English
 
-### What this is
-
-A set of **Python single-cell RNA-seq analysis templates** covering 34 steps from data loading to gene regulatory networks. The repo is also a **Claude skill** (`SKILL.md`).
-
-- **One template per step**, in two identical formats: `.py` for Spyder and `.ipynb` for Jupyter.
-- **Every template opens with a header** covering what the code does, where it sits in the pipeline, which conda environment to use, the input data, the outputs, how to interpret the results, and caveats.
-- **Every code block starts with three comment lines**: step, input, output. All parameters sit at the top of the script as UPPERCASE variables.
-- **15 conda environments, split by tool**, so packages that need conflicting versions never share an environment. Each environment has an `envs/*.yml` file and installs with one command.
-- **FAIR-style outputs**: one results folder per step, with figures, tables, objects and logs kept apart. File names carry the step number. Parameters and all package versions are recorded automatically, and each step writes its own README.
-- **As a Claude skill**: Claude first says which environment and packages a step needs, checks the state of the input data, and then adapts the template's parameters.
-
-This project collects the Python single-cell analysis code summarised by Yueling Peng, now organised as a skill. The goal is to run the whole single-cell workflow in Python without switching to R.
-
-In R, Seurat's move from v4 to v5 changed the object structure (Assay5, layers), and many downstream packages built on Seurat objects are still not compatible with v5, which makes environments hard to maintain.
-
-This project uses the scanpy / AnnData ecosystem instead, covering QC, integration and annotation through cell-cell communication, trajectories and regulatory networks, all in Python.
+Curated by Yueling Peng, pysc provides [Jupyter notebooks](notebooks), [Spyder scripts](templates) and an [AI skill](SKILL.md) for single-cell analysis. Edit the parameters at the top. Each step records outputs, settings and package versions under `results/`.
 
 ### Workflow
 
-**Choose a question first.** The numbers identify templates. Start with 01 → 02 → 05 for a single study. If batch correction is needed, insert either 03 or 04 before 05. With an annotated object that meets the data contract, start at the relevant branch below.
+**Start at 01 for raw RNA data. With annotated cells, choose one row by question.** Before using 03 or 04, check that batch can be distinguished from disease, tissue and stage. Keep separate project directories for different studies and atlas runs.
 
-#### From raw data to annotated cells
+![Sample processing and routes from annotated cells to specific research outputs](docs/workflow_en.svg)
 
-Run 01 and 02 separately per study and species. Check QC, doublets, donor composition and markers before deciding on batch correction. Set `IN_FILE` in [05 annotation](notebooks/05_annotate.ipynb) to the output you chose.
+**[Cross-species figure gallery · 26–34](docs/figure_gallery.md)** Find notebooks, simulations and published examples. The simulated views show cell positions and population scores.
 
-| Decision after 02 | Input to 05 |
-|---|---|
-| No correction needed | `results/02_qc_cluster/objects/02_processed.h5ad` |
-| 03 for Harmony or BBKNN | `results/03_integrate/objects/03_integrated.h5ad` (default) |
-| 04 for count-based scVI | `results/04_scvi/objects/04_scvi.h5ad` |
+[<img src="docs/gallery/demo/29c_umap_species.png" width="350" alt="SAMap umap_species">](docs/figure_gallery.md#step-29c) [<img src="docs/gallery/demo/29d_correspondence.png" width="350" alt="SAMap correspondence">](docs/figure_gallery.md#step-29d)
 
-Verify labels against markers and keep each study's native full-gene `results/05_annotate/objects/05_annotated.h5ad`. This is the 05 input below. Step 04 integrates batches within a study. Step 27 combines annotated studies and can run without 04.
+[Steps and environments](#steps) · [Quick start](#quick-start) · [Hematopoiesis example](docs/atlas.md) · [SAMap guide](docs/samap.md)
 
-#### Choose downstream analyses
+#### Choose the next input
 
-| Question | Order and extra inputs |
-|---|---|
-| Composition or expression changes? | 05 → 06 for composition or 05 → 07 for differential expression and enrichment. Check donor replication first. |
-| Coexpression or regulation? | 05 → 19 for modules or 05 → 08a → 08b → 08c for pySCENIC. For CellOracle run the 24a export block in 24 before Docker. |
-| Cell communication? | 05 → 09 CellPhoneDB or 10 LIANA. Match the interaction resource to the species. |
-| Within-species differentiation? | 05 → 11 Palantir → 14 CellRank. With splicing counts use 05 + loom → 13 → 14 and switch both the input and kernel in 14. Steps 12 PHATE and 16 MAGIC are optional for visualization. |
-| Specialized RNA applications? | From 05 choose 15 CNV, 17 drug targets, 18 clonotypes with VDJ, 20 disease scores with gene sets, 21a → 21 metabolism or 23 metacells. |
-| Other assays? | 22 starts with multiome data. 25 starts with methylation data. Each has its own entry point. |
-
-#### From annotated studies to atlas comparisons
-
-```mermaid
-flowchart TD
-    A["05 Native studies"] -->|Same species| B["27 scVI"]
-    A -->|Human and mouse| C["26 Orthologs"]
-    C --> B
-    A --> D["29 SAMap"]
-    A --> E["30 SATURN"]
-    B --> F["28 scArches"]
-    B --> G["31 Evaluation"]
-    F --> G
-    B --> H["32 Correspondence"]
-    B --> I["33 Palantir + DTW"]
-    H --> J["34 Programs"]
-    I -. Manual windows .-> J
-```
-
-| Goal | Recommended order | What to check |
+| Available data | Open | Setup |
 |---|---|---|
-| Same-species atlas | Multiple 05 files → 27 → integration blocks of 31 | Set `FILES` to datasets with identical gene sets. Check stage by batch, then rare-class separation in PCA and scVI. |
-| New donors or iPSC | Reference and query 05 files → 27 → 28 → 31 | List every query donor in `HOLDOUT`. Use `Unknown` for unlabeled cells. Step 28 refits a reference from 27 counts after excluding queries. Direct loading of arbitrary external references is unsupported. |
-| Human–mouse cell types | Both native 05 files + ortholog table → 26 → 27 → 32 | Inspect gene retention. Step 32 aggregates 27 counts by donor and reports reciprocal and unmatched populations. |
-| Developmental order | 26 → 27 → 33 | Use 32 to guide lineage selection. Choose endpoints separately. Step 33 recomputes Palantir independently before DTW and does not read 11 or 14 outputs. |
-| Gene programs | 26 → 27 → 32 → 34 | Step 34 reads `32_profiles.csv`. Set `WINDOWS` manually using landmarks and the alignment from 33. Effects are descriptive. |
-| Independent evidence | Native 05 + proteins → 29 SAMap, or native 05 + protein vectors → 30 SATURN | Both bypass 26. Compare 29 scores or 30 macrogenes and coordinates separately. Neither output feeds 31 or 32 automatically. |
+| 10x counts and sample metadata | 01 → 02 | Check QC and doublets by sample, then review clusters and markers. |
+| Output from 02, 03 or 04 | [05 annotation](notebooks/05_annotate.ipynb) | Point `IN_FILE` to `02_processed.h5ad`, `03_integrated.h5ad` (default) or `04_scvi.h5ad`. |
+| One `05_annotated.h5ad` | Choose from 06–21, 23 and 24 | 13 needs splicing counts, 14 needs the matching 11 or 13 file and kernel, 18 needs VDJ. Export via 21a before 21 and the 24a block before 24. |
+| Multiple native 05 files | 27 within species, 26, 29a or 30 across species | Retain full-gene log expression and raw counts. Check [gene IDs, donors and stages](docs/atlas.md). |
+| Multiome or methylation | 22 or 25 | Start from the corresponding assay directly. |
 
-**Embryonic hematopoiesis example.** Complete 05 independently and follow the [input guide](docs/atlas.md) for donor, tissue, stage, batch and Ensembl IDs. Run 26 → 27 and check preservation of developmental differences. Stop at 32 for cell correspondence. For developmental questions add 33, review landmarks and then run 34. Map iPSC in a separate same-species project with 27 → 28 → 31. Similarity alone cannot establish lineage.
+#### Choose an atlas analysis
 
-**Before running**　The full 31 notebook needs both `27_atlas.h5ad` and `28_transfer.csv`. Without queries skip the holdout block and run the final logging block separately. Use separate project folders for different atlases to avoid replacing outputs. See [runtime requirements](docs/atlas.md) for 29 and 30, which have not been tested end to end.
+- **Expression comparisons.** Build a shared subset with 26 and a joint scVI atlas with 27. Review batch mixing and cell separation in 31. Compare donor profiles within matched windows in 32. For developmental order add 33. Step 34 reads 32 profiles and requires manual selection of windows using developmental landmarks and 33.
+- **New donors or iPSC.** Include reference and query files in 27. List all query donors in 28's `HOLDOUT`. Step 28 fits a separate reference from counts. The full 31 workflow reads both the 27 atlas and 28 predictions. Without a query skip the holdout block and run the final logging block separately.
+- **Sequence homology.** Run 29a–c on native 05 files. Reuse 29c for transfer in 29d and gene pairs in 29e independently. Optionally compare with 32 or 26. With precomputed protein vectors and CUDA, 30 SATURN is a separate route.
 
-![Workflow](docs/workflow_en.svg)
+| SAMap | Input | Main output |
+|---|---|---|
+| [29a Prepare](notebooks/29a_samap_prepare.ipynb) | Native counts and Ensembl FASTA | Protein ID audit and coverage |
+| [29b Reciprocal search](notebooks/29b_samap_homology.ipynb) | Two 29a proteomes | BLAST tables and reciprocal pairs |
+| [29c Align](notebooks/29c_samap_alignment.ipynb) | 29a counts and 29b hits | Checkpoint, joint graph and two UMAPs |
+| [29d Transfer](notebooks/29d_samap_transfer.ipynb) | 29c and optional 32 correlations | Directional scores, labels, probabilities and rejection |
+| [29e Gene pairs](notebooks/29e_samap_gene_pairs.ipynb) | 29c, cell types and optional 26 pairs | Marker pairs and alternative partners |
 
 ### Steps
 
@@ -1403,14 +1313,13 @@ flowchart TD
 | 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | One-to-one ortholog audit |
 | 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | Multi-study or joint atlas |
 | 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | Fixed-reference mapping |
-| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | SAMap homology graph and scores |
+| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | Legacy single-step scores and heatmap. [Modular 29a–e](docs/samap.md) |
 | 30 | [`30_cross_species_saturn`](notebooks/30_cross_species_saturn.ipynb) | sc-saturn | SATURN protein embeddings and macrogenes |
 | 31 | [`31_atlas_benchmark`](notebooks/31_atlas_benchmark.ipynb) | sc-scvi | Integration and holdout diagnostics |
 | 32 | [`32_celltype_correspondence`](notebooks/32_celltype_correspondence.ipynb) | sc-core | Donor pseudobulk correspondence |
 | 33 | [`33_trajectory_alignment`](notebooks/33_trajectory_alignment.ipynb) | sc-atlas | Independent trajectories and DTW |
 | 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | Conserved and divergent gene programs |
 
-**Atlas analysis**　See the [worked example](docs/atlas.md) and [source audit](docs/atlas_sources.md). Run 02 and 05 per study. Steps 29 and 30 start from native data.
 
 Each template opens with a detailed header (what it does, inputs, outputs, how to read the results). A Chinese version of these notes is collected under [每一步详解](#每一步详解) above.
 
@@ -1465,8 +1374,11 @@ Why so many environments: pySCENIC needs Python 3.7, scVI needs PyTorch and scCO
 
 | Env | Steps | Key packages |
 |---|---|---|
-| sc-core | 01–03, 05, 08a/08c, 12, 15–17, 19–21a, 25 | scanpy 1.10.2, harmonypy 0.0.10, bbknn 1.6.0, celltypist, infercnvpy, drug2cell, hotspotsc, scdrs |
-| sc-scvi | 04 | scvi-tools, scib-metrics |
+| sc-core | 01–03, 05, 08a/08c, 12, 15–17, 19–21a, 25, 26, 32, 34 | scanpy 1.10.2, harmonypy 0.0.10, bbknn 1.6.0, celltypist, infercnvpy, drug2cell, hotspotsc, scdrs |
+| [sc-samap](envs/sc-samap.yml) | 29, 29a–e | SAMap 3.0.1, BLAST+, Biopython |
+| [sc-saturn](envs/sc-saturn.yml) | 30 | SATURN, PyTorch, CUDA |
+| [sc-atlas](envs/sc-atlas.yml) | 33 | Palantir, dtaidistance |
+| sc-scvi | 04, 27, 28, 31 | scvi-tools, scib-metrics |
 | sc-sccoda | 06 | sccoda, tf-keras, pertpy |
 | gseapy | 07 | gseapy |
 | pyscenic | 08b | Python 3.7, pyscenic |
@@ -1550,6 +1462,8 @@ Once installed as above, when you ask it to "run QC" or "run CellPhoneDB", it wi
 ![How the skill works](docs/skill_en.svg)
 
 ### Testing
+
+[29a–e synthetic validation](docs/samap.md#tests) requires the pinned search script.
 
 `tests/run_all_tests.py` builds a 4-sample test dataset from the public PBMC 3k data (2 ctrl and 2 stim, with a set of interferon genes artificially up-regulated in stim). It runs each notebook with its own kernel and writes the results to `tests/test_report.md`.
 ```bash

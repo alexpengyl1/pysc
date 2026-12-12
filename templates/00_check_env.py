@@ -20,7 +20,7 @@ from importlib.metadata import version, PackageNotFoundError
 # Output: PACKAGES (environment name -> list of packages)
 PACKAGES = {
     "sc-atlas": ["scanpy", "palantir", "dtaidistance"],
-    "sc-samap": ["sc-samap", "hnswlib", "seaborn"],
+    "sc-samap": ["sc-samap", "hnswlib", "seaborn", "biopython", "dill"],
     "sc-saturn": ["scanpy", "torch", "torchvision", "scvi-tools", "scikit-misc", "record-keeper"],
     "sc-core": ["scanpy", "anndata", "leidenalg", "scikit-misc", "harmonypy", "bbknn", "celltypist",
                 "phate", "scprep", "magic-impute", "infercnvpy", "drug2cell", "blitzgsea",
