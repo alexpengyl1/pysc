@@ -6,9 +6,9 @@
 
 **原始数据从 01 开始。已有结果时先[检查对象](#inspect)，再按问题选一行。** 选择 03 或 04 做批次校正时，先确认技术批次与疾病、组织或发育阶段能区分。不同研究和不同图谱分别使用独立项目目录。
 
-![从原始计数到细胞注释，以及 A、B、C 三条可选路线的思维导图](workflow_zh.svg)
+![从原始计数到注释、常规单细胞下游分析和 A、B、C 图谱路线](workflow_zh.svg)
 
-先按研究从 01 做到 05。随后按顺序完成 [A 同物种建图与评估](../README.md#route-a-zh)，或按数据选择 [B 接入公共图谱](../README.md#resume-zh) 或 [C 跨物种建图](../README.md#route-c-zh)。B 和 C 内的分支可独立选择。[按结果核查可靠性](../README.md#evaluate-zh)。
+先按研究从 01 做到 05。可直接选做[常规下游分析](../README.md#native-zh)。需要建图时，按顺序完成 [A 同物种建图与评估](../README.md#route-a-zh)，或按数据选择 [B 接入公共图谱](../README.md#resume-zh) 或 [C 跨物种建图](../README.md#route-c-zh)。B 和 C 内的分支可独立选择。[按结果核查可靠性](../README.md#evaluate-zh)。
 
 <a id="inspect"></a>
 

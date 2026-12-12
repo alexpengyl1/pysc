@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="1296" viewBox="0 0 1350 1296" font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, sans-serif">
-<title>从单细胞计数到图谱构建、映射与验证</title>
-<rect x="0" y="0" width="1350" height="1296" rx="0" fill="#faf9f5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="1723" viewBox="0 0 1350 1723" font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, sans-serif">
+<title>从单细胞计数到常规下游分析、图谱构建与跨物种比较</title>
+<rect x="0" y="0" width="1350" height="1723" rx="0" fill="#faf9f5"/>
 <text x="675" y="55" text-anchor="middle" fill="#282825" font-weight="700" font-size="33">从单细胞计数开始</text>
 <text x="675" y="98" text-anchor="middle" fill="#55554e" font-weight="400" font-size="22">每项研究、每个物种分别处理，保留供体、样本和技术批次</text>
 <rect x="248" y="126" width="854" height="60" rx="30" fill="#31312d"/>
@@ -17,7 +17,53 @@
 <rect x="238" y="332" width="874" height="89" rx="17" fill="#ebe7dd"/>
 <text x="675" y="367" text-anchor="middle" fill="#282825" font-weight="700" font-size="23">05   用标志基因核对细胞类型   →   每项研究保存一份注释文件</text>
 <text x="675" y="400" text-anchor="middle" fill="#55554e" font-weight="400" font-size="20">05_annotated.h5ad    ·    原始计数、标准化表达、细胞标签和样本信息</text>
-<path d="M675 421C675 449 230 449 230 478" fill="none" stroke="#ba795d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M675 421C675 448 454 448 454 475" fill="none" stroke="#9883ac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M675 421C675 448 1120 448 1120 475" fill="none" stroke="#a29889" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="454" y="508" text-anchor="middle" fill="#664e80" font-weight="700" font-size="27">常规单细胞下游分析</text>
+<text x="454" y="541" text-anchor="middle" fill="#55554e" font-weight="400" font-size="21">用 05 按问题选做，可直接从整合和注释后的数据开始</text>
+<text x="1120" y="508" text-anchor="middle" fill="#282825" font-weight="700" font-size="27">图谱构建与映射</text>
+<text x="1120" y="541" text-anchor="middle" fill="#55554e" font-weight="400" font-size="21">根据研究目标选 A、B 或 C</text>
+<path d="M454 555C454 573 34 573 34 591" fill="none" stroke="#9883ac" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 591V759" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 589q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="55" cy="609" r="4" fill="#664e80"/>
+<text x="70" y="614" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">06   细胞组成</text>
+<text x="70" y="646" text-anchor="start" fill="#282825" font-weight="400" font-size="20">按样本计数 → 比较组间细胞比例</text>
+<path d="M34 674q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="55" cy="694" r="4" fill="#664e80"/>
+<text x="70" y="699" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">07   差异表达与通路</text>
+<text x="70" y="731" text-anchor="start" fill="#282825" font-weight="400" font-size="20">同类细胞内比较条件 → 基因与通路</text>
+<path d="M34 759q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="55" cy="779" r="4" fill="#664e80"/>
+<text x="70" y="784" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">08   转录调控网络</text>
+<text x="70" y="816" text-anchor="start" fill="#282825" font-weight="400" font-size="20">08a 导出 → 08b 推断 → 08c 活性图</text>
+<path d="M454 555C454 573 484 573 484 591" fill="none" stroke="#9883ac" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M484 591V759" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M484 589q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="505" cy="609" r="4" fill="#664e80"/>
+<text x="520" y="614" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">09 / 10   细胞通讯</text>
+<text x="520" y="646" text-anchor="start" fill="#282825" font-weight="400" font-size="20">CellPhoneDB 或 LIANA → 配体受体对</text>
+<path d="M484 674q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="505" cy="694" r="4" fill="#664e80"/>
+<text x="520" y="699" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">11 / 13   发育轨迹与命运</text>
+<text x="520" y="731" text-anchor="start" fill="#282825" font-weight="400" font-size="20">拟时序或 RNA 速度 → 可选 14 命运分析</text>
+<path d="M484 759q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="505" cy="779" r="4" fill="#664e80"/>
+<text x="520" y="784" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">19   基因共表达</text>
+<text x="520" y="816" text-anchor="start" fill="#282825" font-weight="400" font-size="20">选定细胞群 → Hotspot 共表达模块</text>
+<text x="952" y="614" text-anchor="start" fill="#904426" font-weight="700" font-size="22">A   同物种的多项研究</text>
+<text x="952" y="646" text-anchor="start" fill="#282825" font-weight="400" font-size="19">各研究的 05 → 同物种图谱</text>
+<text x="952" y="699" text-anchor="start" fill="#17635b" font-weight="700" font-size="22">B   新样本和公共参考</text>
+<text x="952" y="731" text-anchor="start" fill="#282825" font-weight="400" font-size="19">新 05 + 公共计数或参考模型</text>
+<text x="952" y="784" text-anchor="start" fill="#405c91" font-weight="700" font-size="22">C   两个物种独立测序</text>
+<text x="952" y="816" text-anchor="start" fill="#282825" font-weight="400" font-size="19">两份原物种 05 → 跨物种比较</text>
+<path d="M919 584V848" fill="none" stroke="#a29889" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1120 556C1120 570 919 555 919 584" fill="none" stroke="#a29889" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M919 590q0 19 20 19" fill="none" stroke="#a29889" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M919 675q0 19 20 19" fill="none" stroke="#a29889" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M919 760q0 19 20 19" fill="none" stroke="#a29889" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 427)">
+<path d="M919 421C919 449 230 449 230 478" fill="none" stroke="#ba795d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="230" y="512" text-anchor="middle" fill="#904426" font-weight="700" font-size="26">A   从零建同物种图谱</text>
 <text x="230" y="547" text-anchor="middle" fill="#55554e" font-weight="400" font-size="20">同一物种的多个样本或研究</text>
 <circle cx="57" cy="593" r="6" fill="#904426"/>
@@ -39,9 +85,9 @@
 <text x="84" y="1032" text-anchor="start" fill="#55554e" font-weight="400" font-size="20">群体消失时回查原始表达</text>
 <rect x="25" y="1090" width="410" height="142" rx="17" fill="#f4e9e1"/>
 <text x="230" y="1129" text-anchor="middle" fill="#904426" font-weight="700" font-size="23">得到可复用的同物种图谱</text>
-<text x="230" y="1166" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">从 05 选做组成、差异或轨迹分析</text>
-<text x="230" y="1197" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">想给新样本注释可接 B2</text>
-<path d="M675 421C675 449 675 449 675 478" fill="none" stroke="#5b988e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230" y="1166" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">按细胞 ID 将核实的标签带回 05</text>
+<text x="230" y="1197" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">用原始计数或标准化表达做下游分析</text>
+<path d="M919 421C919 449 675 449 675 478" fill="none" stroke="#5b988e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="675" y="512" text-anchor="middle" fill="#17635b" font-weight="700" font-size="26">B   新样本接入公共图谱</text>
 <text x="675" y="547" text-anchor="middle" fill="#55554e" font-weight="400" font-size="20">新样本 + 公共计数或模型，选一条</text>
 <path d="M488 573V565Q488 593 514 593" fill="none" stroke="#5b988e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -66,7 +112,7 @@
 <text x="675" y="1129" text-anchor="middle" fill="#17635b" font-weight="700" font-size="23">B2 / B3   检查映射</text>
 <text x="675" y="1166" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">有独立标签 → 31 看宏 F1 和召回率</text>
 <text x="675" y="1197" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">无标签 → 查距离、拒识和标志基因</text>
-<path d="M675 421C675 449 1120 449 1120 478" fill="none" stroke="#8298bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M919 421C919 449 1120 449 1120 478" fill="none" stroke="#8298bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="1120" y="512" text-anchor="middle" fill="#405c91" font-weight="700" font-size="26">C   从零建跨物种图谱</text>
 <text x="1120" y="547" text-anchor="middle" fill="#55554e" font-weight="400" font-size="20">人和小鼠的 05，按可用资源选一种</text>
 <path d="M933 573V565Q933 593 959 593" fill="none" stroke="#8298bd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -76,9 +122,12 @@
 <path d="M933 573V905Q933 933 959 933" fill="none" stroke="#8298bd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="959" cy="933" r="4.3" fill="#405c91"/>
 <text x="974" y="601" text-anchor="start" fill="#405c91" font-weight="700" font-size="23">C1   scVI · 一对一同源表</text>
-<text x="974" y="634" text-anchor="start" fill="#282825" font-weight="400" font-size="20">26 筛共享基因 → 27 建联合图谱</text>
-<text x="974" y="663" text-anchor="start" fill="#282825" font-weight="400" font-size="20">31 分物种评估，32 比供体表达</text>
-<text x="974" y="692" text-anchor="start" fill="#55554e" font-weight="400" font-size="20">另可用 33 比轨迹，32 → 34 比阶段</text>
+<text x="974" y="633" text-anchor="start" fill="#282825" font-weight="400" font-size="20">26 筛共享基因 → 27 建图 → 31 评估</text>
+<path d="M986 649V689" fill="none" stroke="#8298bd" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M986 650q0 14 15 14" fill="none" stroke="#8298bd" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1009" y="670" text-anchor="start" fill="#282825" font-weight="400" font-size="19">32 供体表达 → 34 保守与分化基因</text>
+<path d="M986 689q0 14 15 14" fill="none" stroke="#8298bd" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1009" y="709" text-anchor="start" fill="#282825" font-weight="400" font-size="19">33 分物种拟时序 → 轨迹对齐</text>
 <text x="974" y="771" text-anchor="start" fill="#405c91" font-weight="700" font-size="23">C2   SAMap · 蛋白序列</text>
 <text x="974" y="804" text-anchor="start" fill="#282825" font-weight="400" font-size="20">29a 备序列 → 29b 双向比对</text>
 <text x="974" y="833" text-anchor="start" fill="#282825" font-weight="400" font-size="20">29c 对齐细胞 → 得到图和模型</text>
@@ -91,5 +140,6 @@
 <text x="1120" y="1129" text-anchor="middle" fill="#405c91" font-weight="700" font-size="23">得到候选跨物种对应关系</text>
 <text x="1120" y="1166" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">回到两物种原始表达检查标志基因</text>
 <text x="1120" y="1197" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">换供体复核，保留未匹配的细胞群</text>
-<text x="675" y="1274" text-anchor="middle" fill="#55554e" font-weight="400" font-size="20">沿箭头依次做，分叉处按目标选。数字 01–34 对应 Notebook 文件名。</text>
+</g>
+<text x="675" y="1702" text-anchor="middle" fill="#55554e" font-weight="400" font-size="20">沿箭头依次做，分叉处按目标选。数字 01–34 对应 Notebook 文件名。</text>
 </svg>

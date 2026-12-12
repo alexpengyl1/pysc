@@ -8,7 +8,7 @@
 
 ![Sample processing and routes from annotated cells to specific research outputs](workflow_en.svg)
 
-Process each study through 01–05. Continue in order through [A for a single-species atlas](../README.md#route-a-en), or select a branch in [B for a public reference](../README.md#resume-en) or [C for cross-species integration](../README.md#route-c-en). [Evaluate the results](../README.md#evaluate-en).
+Process each study through 01–05. Go directly to [standard downstream analyses](../README.md#native-en) or continue in order through [A for a single-species atlas](../README.md#route-a-en), or select a branch in [B for a public reference](../README.md#resume-en) or [C for cross-species integration](../README.md#route-c-en). [Evaluate the results](../README.md#evaluate-en).
 
 <a id="inspect"></a>
 
