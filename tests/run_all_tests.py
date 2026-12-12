@@ -63,11 +63,27 @@ STEPS = [
     ("23_metacells", ["05_annotate"], None),
     ("24_grn_celloracle", ["05_annotate"], "DOCKER"),
     ("25_methylation_scage", [], "data/scage/sc_data_raw/*"),
+    ("26_fixture", [], None),
+    ("26_ortholog_mapping", ["26_fixture"], None),
+    ("27_atlas_integration", ["26_ortholog_mapping"], None),
+    ("28_reference_mapping_scarches", ["27_atlas_integration"], None),
+    ("29_cross_species_samap", [], "data/proteins/hs.fa"),
+    ("30_cross_species_saturn", [], "data/embeddings/human.pt"),
+    ("31_atlas_benchmark", ["28_reference_mapping_scarches"], None),
+    ("32_celltype_correspondence", ["27_atlas_integration"], None),
+    ("33_trajectory_alignment", ["27_atlas_integration"], None),
+    ("34_conserved_gene_programs", ["32_celltype_correspondence"], None),
+    ("34_contract", ["31_atlas_benchmark", "33_trajectory_alignment", "34_conserved_gene_programs"], None),
 ]
 
 # Parameters replaced for testing (a whole line or a whole multi-line dict/list) and code snippets
 FIRST_TYPE = 'sc.read_h5ad(IN_FILE).obs.query("cell_type == \'{}\'").index[0]'
 PARAMS = {
+    "27_atlas_integration": {"EPOCHS": "2"},
+    "28_reference_mapping_scarches": {"EPOCHS": "2", "QUERY_EPOCHS": "2", "MIN_VOTE": "1.0"},
+    "29_cross_species_samap": {"FILES": '{"hs": "data/external/human.h5ad", "mm": "data/external/mouse.h5ad"}'},
+    "30_cross_species_saturn": {"FILES": '{"human": "data/external/human.h5ad", "mouse": "data/external/mouse.h5ad"}'},
+    "34_conserved_gene_programs": {"PROGRAM": '[f"ENSG{i:011}" for i in range(6, 10)]'},
     "01_read_data": {"SAMPLES": '{s: RAW_DIR / s for s in ["S1", "S2", "S3", "S4"]}'},
     "05_annotate": {"MARKERS": '{"T": ["CD3D", "IL7R"], "CD8_T": ["CD8A"], "B": ["MS4A1", "CD79A"], '
                                '"NK": ["GNLY", "NKG7"], "Mono": ["CD14", "LYZ", "FCGR3A"], "DC": ["FCER1A"], "Mk": ["PPBP"]}'},
@@ -121,6 +137,12 @@ def make_test_data_notebook():
 
 def prepare(step):
     """Read a notebook, apply test parameters and code replacements, return (notebook, replacements not found)."""
+    if step in ("26_fixture", "34_contract"):
+        script = "make_atlas_data.py" if step == "26_fixture" else "check_atlas.py"
+        nb = nbformat.v4.new_notebook()
+        nb.cells = [nbformat.v4.new_code_cell((TESTS_DIR / script).read_text())]
+        nb.metadata["kernelspec"] = {"name": "sc-core", "display_name": "sc-core", "language": "python"}
+        return nb, []
     if step == "make_test_data":
         return make_test_data_notebook(), []
     nb = nbformat.read(SKILL_DIR / "notebooks" / f"{step}.ipynb", as_version=4)
@@ -195,6 +217,7 @@ def write_report(results):
 # Main: prepare the test project folder, run steps in order, update the report after each step
 (PROJECT / "executed").mkdir(parents=True, exist_ok=True)
 shutil.copy(SKILL_DIR / "templates" / "fair_utils.py", PROJECT / "fair_utils.py")
+shutil.copy(SKILL_DIR / "templates" / "style_utils.py", PROJECT / "style_utils.py")
 kernels = KernelSpecManager().find_kernel_specs()
 selected = sys.argv[1:]
 report_file = TESTS_DIR / "test_report.json"

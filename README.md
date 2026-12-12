@@ -8,11 +8,11 @@
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
 ![scanpy](https://img.shields.io/badge/scanpy-1.10.2-1f77b4)
 ![Jupyter](https://img.shields.io/badge/Jupyter-notebooks-F37626?logo=jupyter&logoColor=white)
-![conda](https://img.shields.io/badge/conda-12%20envs-44A833?logo=anaconda&logoColor=white)
+![conda](https://img.shields.io/badge/conda-15%20envs-44A833?logo=anaconda&logoColor=white)
 ![Claude skill](https://img.shields.io/badge/Claude-skill-D97757)
 ![Codex skill](https://img.shields.io/badge/Codex-skill-412991)
 
-[中文](#中文) · [English](#english)
+[中文](#中文) · [分析流程](#分析流程) · [English](#english) · [Workflow](#workflow)
 
 </div>
 
@@ -22,12 +22,12 @@
 
 ### 这是什么
 
-一套从数据读取到基因调控网络的 **Python 单细胞转录组分析模板**，共 25 个步骤，同时也是一个 **Claude skill**（`SKILL.md`）。
+一套从数据读取到基因调控网络的 **Python 单细胞转录组分析模板**，共 34 个步骤，同时也是一个 **Claude skill**（`SKILL.md`）。
 
 - **每一步一个模板**：`.py` 给 Spyder 用，`.ipynb` 给 Jupyter 用，两种内容完全相同。
 - **每个模板开头都写清楚**（英文）：这份代码做什么、在流程中的位置、用哪个 conda 环境、输入数据、输出结果、怎么解读结果、注意事项。
 - **每个代码块开头三行注释**：`# Step:`、`# Input:`、`# Output:`（模板内注释均为英文）。参数全部集中在脚本顶部，用大写变量名。
-- **按工具拆分 conda 环境（共 12 个）**：避免不同工具互相要求不同版本的包，每个环境都有 `envs/*.yml`，一条命令就能装好。
+- **按工具拆分 conda 环境（共 15 个）**：避免不同工具互相要求不同版本的包，每个环境都有 `envs/*.yml`，一条命令就能装好。
 - **输出按 FAIR 原则组织**：每个步骤一个结果文件夹，图、表、对象、日志分开存放，文件名带步骤号；自动记录参数和全部包版本，并生成 README。
 - **作为 Claude skill 使用时**：Claude 会先提示这一步需要哪个环境、要装哪些包，检查输入数据状态，再基于模板改参数。
 
@@ -38,6 +38,62 @@ R 里的 Seurat 从 v4 升级到 v5 后，对象结构变了（Assay5、layers�
 这里改用 scanpy / AnnData 体系，从质控、整合、注释到细胞通讯、拟时序、调控网络都在 Python 中完成。
 
 ### 分析流程
+
+**先选研究问题，再选步骤。** 编号用于查找模板。第一次做常规单细胞分析，先完成 01 → 02 → 05。需要校正批次时，在 02 和 05 之间选 03 或 04。已有合格的注释对象，可以从下表直接选下游。
+
+#### 从原始数据到注释对象
+
+每个研究、物种分别运行 01 读取样本，02 质控、去双细胞、标准化和聚类。检查样本、供体和 marker，判断是否需要整合。打开 [05 注释](notebooks/05_annotate.ipynb)，按所选路线修改顶部的 `IN_FILE`。
+
+| 02 之后怎么选 | 05 读取的文件 |
+|---|---|
+| 无明显批次问题，直接注释 | `results/02_qc_cluster/objects/02_processed.h5ad` |
+| 选 03，用 Harmony 或 BBKNN 处理批次 | `results/03_integrate/objects/03_integrated.h5ad`（默认） |
+| 选 04，用原始 counts 训练 scVI | `results/04_scvi/objects/04_scvi.h5ad` |
+
+核对 05 的细胞类型和 marker 后，保留每个研究的 `results/05_annotate/objects/05_annotated.h5ad`。下表中的 05 都指这份原物种全基因对象。04 负责研究内整合，27 用多份已注释数据建立图谱，运行 27 不要求先跑 04。
+
+#### 从 05 选择下游
+
+| 想回答的问题 | 推荐顺序与额外输入 |
+|---|---|
+| 哪些细胞比例或表达发生变化？ | 05 → 06 看组成，05 → 07 看差异和富集。两条可独立运行，先检查各组供体数。 |
+| 哪些基因共同变化，可能受谁调控？ | 05 → 19 找模块，或 05 → 08a → 08b → 08c 做 pySCENIC。做 CellOracle 时先运行 24 中的 24a 导出块，再进 Docker。 |
+| 细胞之间如何通讯？ | 05 → 09 CellPhoneDB 或 10 LIANA。先核对物种和配体受体库。 |
+| 同一物种内细胞往哪里分化？ | 05 → 11 Palantir → 14 CellRank。另有剪接计数时可走 05 + loom → 13 → 14，同时更换 14 的输入和速度核。12 PHATE 和 16 MAGIC 可独立用于展示。 |
+| 有特定数据或应用需求？ | 从 05 按需选 15 CNV、17 药物靶点、18 免疫克隆（加 VDJ）、20 疾病评分（加基因集）、21a → 21 代谢或 23 元细胞。 |
+| 有 RNA + ATAC 或甲基化数据？ | 22 直接读 multiome 数据，25 使用甲基化数据。两者各有独立入口。 |
+
+#### 从多份 05 到图谱与跨物种比较
+
+```mermaid
+flowchart TD
+    A["05 各研究原始注释对象"] -->|同物种| B["27 scVI"]
+    A -->|人鼠| C["26 一对一同源基因"]
+    C --> B
+    A --> D["29 SAMap"]
+    A --> E["30 SATURN"]
+    B --> F["28 scArches"]
+    B --> G["31 质量评估"]
+    F --> G
+    B --> H["32 细胞类型对应"]
+    B --> I["33 Palantir + DTW"]
+    H --> J["34 基因程序"]
+    I -. 人工设定阶段 .-> J
+```
+
+| 研究目标 | 建议运行顺序 | 如何读结果 |
+|---|---|---|
+| 建同物种图谱 | 多份 05 → 27 → 31 的整合评估部分 | 将 27 的 `FILES` 指向相同基因集合的文件。先看批次与阶段交叉表，再比较 PCA 和 scVI 中稀有群的分离度。 |
+| 映射新供体或 iPSC | 参考与查询的 05 → 27 → 28 → 31 | 在 28 的 `HOLDOUT` 列出全部查询供体，未知标签写 `Unknown`。28 从 27 读取 counts，排除查询后重训参考。不能直接加载任意外部模型。 |
+| 比较人鼠细胞类型 | 两物种的 05 + 同源表 → 26 → 27 → 32 | 先看 26 的基因保留率。32 用 27 的原始 counts 按供体汇总，检查双向匹配和未匹配群。 |
+| 比较发育顺序 | 26 → 27 → 33 | 用 32 的对应关系辅助选谱系，按物种选根和终点。33 独立重算 Palantir，再用 DTW 对齐。它不读取 11 或 14 的对象。 |
+| 比较基因程序 | 26 → 27 → 32 → 34 | 34 读取 `32_profiles.csv`。根据发育标志和 33 的结果人工设定 `WINDOWS`。效应方向用于筛选候选基因。 |
+| 用不同证据核对细胞对应 | 原物种 05 + 蛋白序列 → 29 SAMap，或原物种 05 + 蛋白向量 → 30 SATURN | 两条可单独选，均跳过 26。29 输出对应分数，30 输出宏基因和低维表示。31 和 32 尚未自动读取这两类结果。 |
+
+**人鼠胚胎造血实例。** 先分别完成 05，按[数据准备说明](docs/atlas.md)补齐供体、组织、阶段、技术批次和 Ensembl ID。先跑 26 → 27，检查技术校正是否抹去发育差异。只想看细胞对应就跑到 32。研究发育时再做 33，核对阶段后做 34。有 iPSC 时另开同物种项目，运行 27 → 28 → 31。映射相似性不能证明谱系来源。
+
+**运行前注意**　31 完整运行同时读取 `27_atlas.h5ad` 和 `28_transfer.csv`。没有查询时，在 31 的留出验证块前停止，单独执行末尾的日志块。不同图谱请用不同项目目录，避免同名输出覆盖。29 和 30 尚未完成端到端测试，环境要求见[运行指南](docs/atlas.md)。
 
 ![分析流程](docs/workflow_zh.svg)
 
@@ -70,6 +126,17 @@ R 里的 Seurat 从 v4 升级到 v5 后，对象结构变了（Assay5、layers�
 | 23 | `23_metacells` | sc-metacell | 元细胞（metacells） |
 | 24 | `24_grn_celloracle` | Docker | 按细胞群构建 GRN（CellOracle） |
 | 25 | `25_methylation_scage` | sc-core | 单细胞甲基化表观年龄（scAge，非转录组） |
+| 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | 审计一对一直系同源基因 |
+| 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | 同物种或人鼠联合图谱 |
+| 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | 固定参考图谱与查询映射 |
+| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | SAMap 同源网络与对应分数 |
+| 30 | [`30_cross_species_saturn`](notebooks/30_cross_species_saturn.ipynb) | sc-saturn | SATURN 蛋白嵌入与宏基因 |
+| 31 | [`31_atlas_benchmark`](notebooks/31_atlas_benchmark.ipynb) | sc-scvi | 整合评估与留出验证 |
+| 32 | [`32_celltype_correspondence`](notebooks/32_celltype_correspondence.ipynb) | sc-core | 供体伪批量表达与细胞对应 |
+| 33 | [`33_trajectory_alignment`](notebooks/33_trajectory_alignment.ipynb) | sc-atlas | 独立拟时序与动态时间规整 |
+| 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | 保守与分化的基因程序 |
+
+**图谱分析**　先读[人鼠胚胎造血实例](docs/atlas.md)和[论文源码笔记](docs/atlas_sources.md)。独立完成各研究的 02 和 05，按问题选择 26–34。29、30 直接读取原物种数据。
 
 ### 每一步详解
 
@@ -225,7 +292,7 @@ R 里的 Seurat 从 v4 升级到 v5 后，对象结构变了（Assay5、layers�
 两者对照后手动写出 群 → 细胞类型 的对照表，生成后续所有分析都要用的 obs['cell_type']。  
 流程：marker dotplot → CellTypist 自动注释 → 与聚类对照 → 手动填写对照表 → 注释结果作图 → 保存  
 
-**在流程中的位置**：上游 03 或 04 → 本步 → 下游 06–24 全部分析（都读 05_annotated.h5ad）
+**在流程中的位置**：上游 03 或 04 → 本步 → 按研究问题选择下游，见[分析流程](#分析流程)
 
 **运行环境**：sc-core（课程 ps2/ps6 手动注释、ps9 CellTypist）
 
@@ -1071,9 +1138,9 @@ conda activate scFEA && bash 21_metabolism_scfea.sh（课程 ps27）
 pysc/
 ├── README.md          本文件
 ├── SKILL.md           Claude skill 说明（环境、步骤、数据约定、已知问题）
-├── envs/              12 个 conda 环境文件（*.yml）
-├── templates/         00_check_env.py（环境检查）、fair_utils.py（输出辅助）、01–25 步骤模板（.py）
-├── notebooks/         01–25 步骤模板的 Jupyter 版本（.ipynb，kernel 已预设为对应环境名）
+├── envs/              15 个 conda 环境文件（*.yml）
+├── templates/         00_check_env.py（环境检查）、fair_utils.py（输出辅助）、01–34 步骤模板（.py）
+├── notebooks/         01–34 步骤模板的 Jupyter 版本（.ipynb，kernel 已预设为对应环境名）
 └── tests/             make_test_data.py（生成测试数据）、run_all_tests.py（批量测试）、run_tests.command（Mac）
 ```
 
@@ -1150,7 +1217,7 @@ results/02_qc_cluster/
 
 ![AnnData 对象变化](docs/anndata_zh.svg)
 
-**每个工具要求的矩阵状态不同，这是最容易出错的地方。** `05_annotated.h5ad` 是所有下游分析的入口，结构固定：
+**每个工具要求的矩阵状态不同，这是最容易出错的地方。** `05_annotated.h5ad` 是多数 RNA 下游分析的入口，结构固定：
 - `X` = log1p 标准化（每细胞总量 1e4 后取 log），全部基因，未 scale
 - `layers["counts"]` = 原始 counts；`layers["log1p"]` = 同 X
 - `obs`：`sample`、`condition` 等样本信息（01 从 `data/sample_info.csv` 合并）、QC 指标、`leiden`、`cell_type`
@@ -1229,12 +1296,12 @@ Mac 上也可以直接双击 `tests/run_tests.command`。需要外部大数据�
 
 ### What this is
 
-A set of **Python single-cell RNA-seq analysis templates** covering 25 steps from data loading to gene regulatory networks. The repo is also a **Claude skill** (`SKILL.md`).
+A set of **Python single-cell RNA-seq analysis templates** covering 34 steps from data loading to gene regulatory networks. The repo is also a **Claude skill** (`SKILL.md`).
 
 - **One template per step**, in two identical formats: `.py` for Spyder and `.ipynb` for Jupyter.
 - **Every template opens with a header** covering what the code does, where it sits in the pipeline, which conda environment to use, the input data, the outputs, how to interpret the results, and caveats.
 - **Every code block starts with three comment lines**: step, input, output. All parameters sit at the top of the script as UPPERCASE variables.
-- **12 conda environments, split by tool**, so packages that need conflicting versions never share an environment. Each environment has an `envs/*.yml` file and installs with one command.
+- **15 conda environments, split by tool**, so packages that need conflicting versions never share an environment. Each environment has an `envs/*.yml` file and installs with one command.
 - **FAIR-style outputs**: one results folder per step, with figures, tables, objects and logs kept apart. File names carry the step number. Parameters and all package versions are recorded automatically, and each step writes its own README.
 - **As a Claude skill**: Claude first says which environment and packages a step needs, checks the state of the input data, and then adapts the template's parameters.
 
@@ -1245,6 +1312,62 @@ In R, Seurat's move from v4 to v5 changed the object structure (Assay5, layers),
 This project uses the scanpy / AnnData ecosystem instead, covering QC, integration and annotation through cell-cell communication, trajectories and regulatory networks, all in Python.
 
 ### Workflow
+
+**Choose a question first.** The numbers identify templates. Start with 01 → 02 → 05 for a single study. If batch correction is needed, insert either 03 or 04 before 05. With an annotated object that meets the data contract, start at the relevant branch below.
+
+#### From raw data to annotated cells
+
+Run 01 and 02 separately per study and species. Check QC, doublets, donor composition and markers before deciding on batch correction. Set `IN_FILE` in [05 annotation](notebooks/05_annotate.ipynb) to the output you chose.
+
+| Decision after 02 | Input to 05 |
+|---|---|
+| No correction needed | `results/02_qc_cluster/objects/02_processed.h5ad` |
+| 03 for Harmony or BBKNN | `results/03_integrate/objects/03_integrated.h5ad` (default) |
+| 04 for count-based scVI | `results/04_scvi/objects/04_scvi.h5ad` |
+
+Verify labels against markers and keep each study's native full-gene `results/05_annotate/objects/05_annotated.h5ad`. This is the 05 input below. Step 04 integrates batches within a study. Step 27 combines annotated studies and can run without 04.
+
+#### Choose downstream analyses
+
+| Question | Order and extra inputs |
+|---|---|
+| Composition or expression changes? | 05 → 06 for composition or 05 → 07 for differential expression and enrichment. Check donor replication first. |
+| Coexpression or regulation? | 05 → 19 for modules or 05 → 08a → 08b → 08c for pySCENIC. For CellOracle run the 24a export block in 24 before Docker. |
+| Cell communication? | 05 → 09 CellPhoneDB or 10 LIANA. Match the interaction resource to the species. |
+| Within-species differentiation? | 05 → 11 Palantir → 14 CellRank. With splicing counts use 05 + loom → 13 → 14 and switch both the input and kernel in 14. Steps 12 PHATE and 16 MAGIC are optional for visualization. |
+| Specialized RNA applications? | From 05 choose 15 CNV, 17 drug targets, 18 clonotypes with VDJ, 20 disease scores with gene sets, 21a → 21 metabolism or 23 metacells. |
+| Other assays? | 22 starts with multiome data. 25 starts with methylation data. Each has its own entry point. |
+
+#### From annotated studies to atlas comparisons
+
+```mermaid
+flowchart TD
+    A["05 Native studies"] -->|Same species| B["27 scVI"]
+    A -->|Human and mouse| C["26 Orthologs"]
+    C --> B
+    A --> D["29 SAMap"]
+    A --> E["30 SATURN"]
+    B --> F["28 scArches"]
+    B --> G["31 Evaluation"]
+    F --> G
+    B --> H["32 Correspondence"]
+    B --> I["33 Palantir + DTW"]
+    H --> J["34 Programs"]
+    I -. Manual windows .-> J
+```
+
+| Goal | Recommended order | What to check |
+|---|---|---|
+| Same-species atlas | Multiple 05 files → 27 → integration blocks of 31 | Set `FILES` to datasets with identical gene sets. Check stage by batch, then rare-class separation in PCA and scVI. |
+| New donors or iPSC | Reference and query 05 files → 27 → 28 → 31 | List every query donor in `HOLDOUT`. Use `Unknown` for unlabeled cells. Step 28 refits a reference from 27 counts after excluding queries. Direct loading of arbitrary external references is unsupported. |
+| Human–mouse cell types | Both native 05 files + ortholog table → 26 → 27 → 32 | Inspect gene retention. Step 32 aggregates 27 counts by donor and reports reciprocal and unmatched populations. |
+| Developmental order | 26 → 27 → 33 | Use 32 to guide lineage selection. Choose endpoints separately. Step 33 recomputes Palantir independently before DTW and does not read 11 or 14 outputs. |
+| Gene programs | 26 → 27 → 32 → 34 | Step 34 reads `32_profiles.csv`. Set `WINDOWS` manually using landmarks and the alignment from 33. Effects are descriptive. |
+| Independent evidence | Native 05 + proteins → 29 SAMap, or native 05 + protein vectors → 30 SATURN | Both bypass 26. Compare 29 scores or 30 macrogenes and coordinates separately. Neither output feeds 31 or 32 automatically. |
+
+**Embryonic hematopoiesis example.** Complete 05 independently and follow the [input guide](docs/atlas.md) for donor, tissue, stage, batch and Ensembl IDs. Run 26 → 27 and check preservation of developmental differences. Stop at 32 for cell correspondence. For developmental questions add 33, review landmarks and then run 34. Map iPSC in a separate same-species project with 27 → 28 → 31. Similarity alone cannot establish lineage.
+
+**Before running**　The full 31 notebook needs both `27_atlas.h5ad` and `28_transfer.csv`. Without queries skip the holdout block and run the final logging block separately. Use separate project folders for different atlases to avoid replacing outputs. See [runtime requirements](docs/atlas.md) for 29 and 30, which have not been tested end to end.
 
 ![Workflow](docs/workflow_en.svg)
 
@@ -1277,6 +1400,17 @@ This project uses the scanpy / AnnData ecosystem instead, covering QC, integrati
 | 23 | `23_metacells` | sc-metacell | Metacells |
 | 24 | `24_grn_celloracle` | Docker | Cluster-specific GRNs (CellOracle) |
 | 25 | `25_methylation_scage` | sc-core | Epigenetic age from single-cell methylation (scAge; not RNA-seq) |
+| 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | One-to-one ortholog audit |
+| 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | Multi-study or joint atlas |
+| 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | Fixed-reference mapping |
+| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | SAMap homology graph and scores |
+| 30 | [`30_cross_species_saturn`](notebooks/30_cross_species_saturn.ipynb) | sc-saturn | SATURN protein embeddings and macrogenes |
+| 31 | [`31_atlas_benchmark`](notebooks/31_atlas_benchmark.ipynb) | sc-scvi | Integration and holdout diagnostics |
+| 32 | [`32_celltype_correspondence`](notebooks/32_celltype_correspondence.ipynb) | sc-core | Donor pseudobulk correspondence |
+| 33 | [`33_trajectory_alignment`](notebooks/33_trajectory_alignment.ipynb) | sc-atlas | Independent trajectories and DTW |
+| 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | Conserved and divergent gene programs |
+
+**Atlas analysis**　See the [worked example](docs/atlas.md) and [source audit](docs/atlas_sources.md). Run 02 and 05 per study. Steps 29 and 30 start from native data.
 
 Each template opens with a detailed header (what it does, inputs, outputs, how to read the results). A Chinese version of these notes is collected under [每一步详解](#每一步详解) above.
 
@@ -1286,9 +1420,9 @@ Each template opens with a detailed header (what it does, inputs, outputs, how t
 pysc/
 ├── README.md          this file
 ├── SKILL.md           Claude skill instructions (environments, steps, data contract, pitfalls)
-├── envs/              12 conda environment files (*.yml)
-├── templates/         00_check_env.py, fair_utils.py (output helpers), step templates 01–25 (.py)
-├── notebooks/         Jupyter versions of steps 01–25 (.ipynb, kernel preset to the env name)
+├── envs/              15 conda environment files (*.yml)
+├── templates/         00_check_env.py, fair_utils.py (output helpers), step templates 01–34 (.py)
+├── notebooks/         Jupyter versions of steps 01–34 (.ipynb, kernel preset to the env name)
 └── tests/             make_test_data.py, run_all_tests.py, run_tests.command (macOS double-click runner)
 ```
 
@@ -1365,7 +1499,7 @@ results/02_qc_cluster/
 
 ![AnnData changes](docs/anndata_en.svg)
 
-**Each tool expects the matrix in a specific state, and getting this wrong is the most common source of errors.** `05_annotated.h5ad` is the entry point for every downstream step and has a fixed structure:
+**Each tool expects the matrix in a specific state, and getting this wrong is the most common source of errors.** `05_annotated.h5ad` is the starting point for most downstream RNA analyses and has a fixed structure:
 - `X` = log1p-normalised (total counts scaled to 1e4 per cell, then log), all genes, not scaled
 - `layers["counts"]` = raw counts; `layers["log1p"]` = same as X
 - `obs`: `sample`, sample metadata such as `condition` (merged from `data/sample_info.csv` in step 01), QC metrics, `leiden`, `cell_type`

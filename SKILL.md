@@ -1,6 +1,6 @@
 ---
 name: pysc
-description: Python/scanpy single-cell RNA-seq analysis (QC, integration, annotation, scCODA, GSEApy, pySCENIC, CellPhoneDB, LIANA, Palantir, scVelo, CellRank, inferCNVpy, Scirpy, scDRS, muon, metacells, CellOracle). Tells which conda environment and packages each step needs, the input data state it expects, and provides step-by-step templates.
+description: Python/scanpy single-cell RNA-seq analysis (QC, integration, annotation, scCODA, GSEApy, pySCENIC, CellPhoneDB, LIANA, Palantir, scVelo, CellRank, inferCNVpy, Scirpy, scDRS, muon, metacells, CellOracle, atlas construction, scArches, SAMap, SATURN and cross-species comparisons). Tells which conda environment and packages each step needs, the input data state it expects, and provides step-by-step templates.
 ---
 
 # Python 单细胞转录组分析 / Python single-cell RNA-seq
@@ -165,8 +165,19 @@ fig = style.heatmap(style.zscore(matrix), group_order=CELL_TYPES, sub_order=TIME
 | 元细胞 metacells | 23_metacells.py | sc-metacell | ps29 |
 | GRN CellOracle | 24_grn_celloracle.py | Docker | ps30 |
 | 甲基化年龄 scAge（非转录组） | 25_methylation_scage.py | sc-core | ps25 |
+| 审计一对一直系同源基因 | 26_ortholog_mapping.py | sc-core | atlas |
+| 同物种或人鼠联合图谱 | 27_atlas_integration.py | sc-scvi | atlas |
+| 固定参考图谱与查询映射 | 28_reference_mapping_scarches.py | sc-scvi | atlas |
+| SAMap 同源网络与对应分数 | 29_cross_species_samap.py | sc-samap | atlas |
+| SATURN 蛋白嵌入与宏基因 | 30_cross_species_saturn.py | sc-saturn | atlas |
+| 整合评估与留出验证 | 31_atlas_benchmark.py | sc-scvi | atlas |
+| 供体伪批量表达与细胞对应 | 32_celltype_correspondence.py | sc-core | atlas |
+| 独立拟时序与动态时间规整 | 33_trajectory_alignment.py | sc-atlas | atlas |
+| 保守与分化的基因程序 | 34_conserved_gene_programs.py | sc-core | atlas |
 
-上下游关系：01 → 02 → 03 或 04 → **05（05_annotated.h5ad 是所有下游的入口）** → 06–24 按需选择。
+**图谱分析**　先读[人鼠胚胎造血实例](docs/atlas.md)和[论文源码笔记](docs/atlas_sources.md)。独立完成各研究的 02 和 05，按问题选择 26–34。29、30 直接读取原物种数据。
+
+按[研究问题选择路线](README.md#分析流程)。01 → 02 → 可选 03 或 04 → 05。按上游输出设置 05 的 IN_FILE。多研究图谱从各自的 05 开始，29 和 30 使用原物种数据。
 Palantir（11）或 scVelo（13）的结果再进入 CellRank（14）。
 
 ## 环境安装 / Environments
@@ -310,7 +321,7 @@ scAge 数据）缺文件时跳过，CellOracle 需在 Docker 里手动测。用�
 | results/02_qc_cluster/objects/02_processed.h5ad | 02 | 03、04 |
 | results/03_integrate/objects/03_integrated.h5ad | 03 | 05 |
 | results/04_scvi/objects/04_scvi.h5ad | 04 | 05（替代 03 时改 IN_FILE） |
-| **results/05_annotate/objects/05_annotated.h5ad** | 05 | 06–24 全部下游 |
+| **results/05_annotate/objects/05_annotated.h5ad** | 05 | 多数 RNA 下游，以及准备好元数据后的 26、27、29、30 |
 | results/08_scenic/objects/08_expr_counts.csv | 08a | 08b |
 | results/08_scenic/tables/08_auc_matrix.csv | 08b | 08c |
 | results/11_palantir/objects/11_palantir.h5ad | 11 | 14 |
@@ -372,11 +383,11 @@ scAge 数据）缺文件时跳过，CellOracle 需在 Docker 里手动测。用�
 ```
 pysc/
 ├── SKILL.md
-├── envs/          # 12 个 conda yml（sc-core, sc-scvi, sc-sccoda, gseapy, pyscenic, cpdb, liana,
-│                  #   sc-palantir, sc-velo, sc-multi, sc-metacell, scfea）
-├── notebooks/     # 01–25 步骤模板的 Jupyter 版（.ipynb，kernel 预设为对应环境）
+├── envs/          # 15 个 conda yml（sc-core, sc-scvi, sc-sccoda, gseapy, pyscenic, cpdb, liana,
+│                  #   sc-palantir, sc-velo, sc-multi, sc-metacell, scfea, sc-atlas, sc-samap, sc-saturn）
+├── notebooks/     # 01–34 步骤模板的 Jupyter 版（.ipynb，kernel 预设为对应环境）
 ├── tests/         # make_test_data.py（PBMC 3k 测试数据）+ run_all_tests.py（按各自 kernel 跑全部 notebook，出 test_report.md）
-└── templates/     # fair_utils.py（输出辅助）+ style_utils.py（作图风格）+ 00_check_env.py + 01–25 步骤模板（.py，Spyder 用）
+└── templates/     # fair_utils.py（输出辅助）+ style_utils.py（作图风格）+ 00_check_env.py + 01–34 步骤模板（.py，Spyder 用）
 ```
 .py 和 .ipynb 内容一致：notebook 由 .py 按 `# %%` 分块转换而来，文件开头说明变成 markdown，每个步骤前加小标题。
 改了 .py 想同步到 notebook 时，可用 `jupytext --to ipynb 文件.py`（开头说明会留在代码注释里），或直接改 notebook。
