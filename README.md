@@ -10,13 +10,27 @@
 
 **从单个样本到跨物种图谱。** pysc 将单细胞分析拆成独立的 Notebook 和 Python 脚本。每一步都写明读入什么、生成什么，以及怎样判断结果是否可信。
 
-[快速开始](docs/guide.zh-CN.md#快速开始)　 · 　[全部步骤](docs/guide.zh-CN.md#步骤总表)　 · 　[流程图](docs/workflow_zh.svg)　 · 　[安装 Skill](docs/guide.zh-CN.md#skill-zh)
+[快速开始](docs/guide.zh-CN.md#快速开始)　 · 　[全部步骤](docs/guide.zh-CN.md#步骤总表)　 · 　[思维导图](docs/workflow_zh.svg)　 · 　[安装 Skill](docs/guide.zh-CN.md#skill-zh)
 
-**从你已有的文件开始。** 原始 10x 数据看图顶端。单物种数据看 A，已有联合图谱看 B，手里是两个物种各自的表达矩阵看 C。横向跟随箭头阅读，每行是一条可选路线。
+### 我该走哪条路线？
 
-[已有整合数据，下一步做什么？](#resume-zh)　 · 　[检查自己的 H5AD](docs/guide.zh-CN.md#inspect)
+**先看手里的数据，再看你要回答的问题。** A、B、C 是三个入口，选一个就能开始。只有 10x 计数时，先完成[基础处理](#start-zh)。
 
-[![单细胞分析流程，从样本读取、质控和注释，到下游分析与跨物种图谱](docs/workflow_zh.svg)](docs/workflow_zh.svg)
+| 假设你有 | 你想知道 | 从这里开始 |
+|---|---|---|
+| 已整合、已注释的病例和对照样本 | 哪些细胞变多了？同类细胞里哪些基因变了？ | [A · 单物种分析](#route-a-zh) → A2 或 A3 |
+| 多个研究各自注释好的人类数据 | 能否放进同一张图谱，再检查稀有群有没有保留？ | [A8 联合建图](#route-a-zh) → [B1 评估](#resume-zh) |
+| 同一对象中有人类参考与待注释的 iPSC 计数，可重训参考 | iPSC 最像参考中的哪类细胞？ | [B · 参考映射](#resume-zh) → B2 |
+| 已经对齐到同源基因的人鼠联合图谱 | 哪些细胞表达相似？发育顺序是否一致？ | [B · 图谱比较](#resume-zh) → B3 或 B4 |
+| 人和小鼠各有一份独立图谱 | 怎样建立跨物种对应关系？ | [C · 跨物种整合](#route-c-zh) → 选 C1、C2 或 C3 |
+
+**从左向右读图。** 曲线分叉表示按需选择，同级编号不用依次跑。箭头表示先后顺序。例如选 SAMap 后，先做 C2.1 → C2.2 → C2.3。已有 C2.3 模型，直接选 C2.4a、C2.4b 或两者。[检查自己的 H5AD](docs/guide.zh-CN.md#inspect)
+
+[![单细胞分析思维导图。A 按研究问题选单物种分析，B 复用已有图谱，C 按同源表、蛋白序列或向量选跨物种方法](docs/workflow_zh.svg)](docs/workflow_zh.svg)
+
+[基础处理](#start-zh)　 · 　[A　单物种分析](#route-a-zh)　 · 　[B　复用图谱](#resume-zh)　 · 　[C　跨物种建图](#route-c-zh)
+
+<a id="start-zh"></a>
 
 ### 第一次分析
 
@@ -27,56 +41,61 @@
 
 第 4 步的 `IN_FILE` 指向实际采用的文件。未校正用 `02_processed.h5ad`，Harmony 或 BBKNN 用 `03_integrated.h5ad`，scVI 用 `04_scvi.h5ad`。
 
-### A · 单物种数据
+<a id="route-a-zh"></a>
 
-下表与图中路线逐行对应。已有注释时，直接选你想回答的问题。
+### A · 在同一物种内分析
 
-| 路线 | 已有数据 | 操作与结果 |
+**已有多个样本，也可以只走 A。** 例如 8 名供体已在同一份 H5AD 中完成注释，只比较病例和对照，直接选 A2 或 A3。仅有聚类时先做 A1。只有希望不同研究共同定义细胞群时才选 A8。
+
+| 路线 | 适用条件与目标 | 按箭头操作 |
 |---|---|---|
-| **A1** | 只有聚类 | 检查标志基因 → [注释细胞](notebooks/05_annotate.ipynb) |
-| **A2** | 注释 + 样本分组 | [按样本计数](notebooks/06_composition_sccoda.ipynb) → 比较细胞比例 |
-| **A3** | 注释 + 条件分组 | 选定细胞类型 → [差异表达与通路富集](notebooks/07_de_gsea_gseapy.ipynb) |
-| **A4** | 单物种表达矩阵 | [导出表达](notebooks/08a_export_for_scenic.ipynb) → [推断调控关系](notebooks/08b_pyscenic.ipynb) → [画调控活性图](notebooks/08c_scenic_plot.ipynb) |
-| **A5** | 表达矩阵 + 注释 | [CellPhoneDB](notebooks/09_ccc_cellphonedb.ipynb) 或 [LIANA](notebooks/10_ccc_liana.ipynb) → 筛选候选配体与受体 |
-| **A6** | 一条发育谱系 | [计算拟时序](notebooks/11_trajectory_palantir.ipynb) → [估计命运概率](notebooks/14_fate_cellrank.ipynb) |
-| **A7** | 剪接与未剪接计数 | [估计 RNA 速度](notebooks/13_velocity_scvelo.ipynb) → [估计命运概率](notebooks/14_fate_cellrank.ipynb) |
-| **A8** | 多份同物种注释数据 | 对齐基因 → [联合训练 scVI](notebooks/27_atlas_integration.ipynb) → 联合图谱，接 B |
+| **A1** | 只有细胞簇，想确定细胞身份 | 核对标志基因 → [注释细胞](notebooks/05_annotate.ipynb) |
+| **A2** | 有样本分组，想比较组成 | [按样本计数](notebooks/06_composition_sccoda.ipynb) → 比较各类细胞比例 |
+| **A3** | 有条件标签，想比较同类细胞的表达 | 选定细胞类型 → [探索差异基因和通路](notebooks/07_de_gsea_gseapy.ipynb) |
+| **A4** | 有原始计数、注释和调控数据库，想找调控因子 | [A4.1 导出](notebooks/08a_export_for_scenic.ipynb) → [A4.2 推断调控关系](notebooks/08b_pyscenic.ipynb) → [A4.3 画活性图](notebooks/08c_scenic_plot.ipynb) |
+| **A5** | 有表达和标签，想找细胞通讯候选 | [A5a CellPhoneDB](notebooks/09_ccc_cellphonedb.ipynb) 或 [A5b LIANA](notebooks/10_ccc_liana.ipynb) → 筛选配体与受体 |
+| **A6** | 已选谱系和起点，想推断分化顺序 | [A6.1 计算拟时序](notebooks/11_trajectory_palantir.ipynb) → [A6.2 可选命运分析](notebooks/14_fate_cellrank.ipynb) |
+| **A7** | 另有剪接和未剪接计数，想估计变化方向 | [A7.1 估计 RNA 速度](notebooks/13_velocity_scvelo.ipynb) → [A7.2 可选速度核命运分析](notebooks/14_fate_cellrank.ipynb) |
+| **A8** | 多个研究基因集一致，有原始计数，想联合建图 | A8.1 核对基因和批次 → [A8.2 联合训练 scVI](notebooks/27_atlas_integration.ipynb) → 可接 B1 |
+| **A9** | 有原始计数，想找共表达模块 | 选定一种细胞 → [Hotspot 共表达分析](notebooks/19_modules_hotspot.ipynb) |
 
-想看一类细胞中哪些基因一起变化？选定细胞类型 → [Hotspot 共表达模块](notebooks/19_modules_hotspot.ipynb)。
+A3 的逐细胞检验用于探索。正式比较条件时，以独立供体为重复。
 
 <a id="resume-zh"></a>
 
-### B · 已有图谱或预测结果
+### B · 复用已有图谱
 
-若已经整合并注释了 8 名供体，只想比较病例和对照，直接选 A2 或 A3。已有联合图谱时，可以从下面任意一行接着做。
+**先确定要复用的是坐标、模型，还是表达矩阵。** B1 检查整合，B2 用参考预测标签。B3 和 B4 只适用于已对齐同源基因的人鼠表达数据，两者可独立运行。
 
-| 路线 | 已有数据 | 操作与结果 |
+| 路线 | 适用条件与目标 | 按箭头操作 |
 |---|---|---|
-| **B1** | `27_atlas.h5ad` | [对比 PCA 和 scVI](notebooks/31_atlas_benchmark.ipynb) → 检查批次混合与稀有群保留 |
-| **B2** | 图谱已含查询供体 | [留出供体](notebooks/28_reference_mapping_scarches.ipynb) → 重训参考 → 映射查询，查看预测和距离 |
-| **B3** | `28_transfer.csv` + 独立真值 | [对照独立标签](notebooks/31_atlas_benchmark.ipynb) → 逐类召回率与拒识比例 |
-| **B4** | 人鼠共享基因 + 供体信息 | [按供体汇总计数](notebooks/32_celltype_correspondence.ipynb) → 比较表达 → `32_profiles.csv` |
-| **B5** | 供体表达谱 + 早晚阶段 | [计算各物种内阶段差值](notebooks/34_conserved_gene_programs.ipynb) → 比较变化方向 |
-| **B6** | 人鼠共享基因 + 匹配谱系 | [分别计算拟时序](notebooks/33_trajectory_alignment.ipynb) → 对齐发育轨迹 |
+| **B1** | 有 PCA、scVI 坐标和供体标签，想检查整合质量 | [对比校正前后](notebooks/31_atlas_benchmark.ipynb) → 检查批次混合与稀有群保留 |
+| **B2** | 图谱已包含待查询供体，想给它们注释 | [B2.1 留出供体，重训参考并映射](notebooks/28_reference_mapping_scarches.ipynb) → [B2.2 有独立真值才验证](notebooks/31_atlas_benchmark.ipynb) |
+| **B3** | 有供体、阶段和共享基因计数，想比较表达 | [B3.1 按供体汇总，比较细胞群](notebooks/32_celltype_correspondence.ipynb) → [B3.2 有早晚阶段再比较变化](notebooks/34_conserved_gene_programs.ipynb) |
+| **B4** | 有同一谱系的表达与起止细胞，想比较顺序 | [B4.1 分物种计算拟时序](notebooks/33_trajectory_alignment.ipynb) → B4.2 用 DTW 对齐轨迹 |
 
-B4 → B5 使用同一份供体表达表。B6 可以独立运行。B1 与 B3 分别用同一本评估 Notebook 的整合和预测验证部分。
+**从中途接着做。** 有 `28_transfer.csv` 和独立标签，直接做 B2.2。有 `32_profiles.csv` 和可比的早晚阶段，直接做 B3.2。B1 与 B2.2 用同一本评估 Notebook 的不同小节。只有 UMAP 图片时，先找回原始表达或模型。
 
-**新供体后来才加入？** 当前映射模板会重训参考，不能直接追加到旧模型。[比较三种处理方式](docs/guide.zh-CN.md#new-query)
+**如果新供体还没进入图谱**，先决定能否重训参考。允许重训时，准备包含参考和查询的联合对象再走 B2。若必须保持旧模型不动，当前 B2 模板无法直接追加样本。[查看 8 名老供体与 2 名新供体的例子](docs/guide.zh-CN.md#new-query)
 
-### C · 两个物种分别整合过
+<a id="route-c-zh"></a>
 
-从各物种的全基因表达和原始计数出发。独立训练的 scVI 坐标不能直接拼接。C1、C2 和 C6 是三种入口。
+### C · 在两个物种间建立对应关系
 
-| 路线 | 已有数据 | 操作与结果 |
+**人和小鼠各有一份已注释的图谱。** 保留各自的全基因表达和原始计数。分别训练的 scVI 坐标不能直接拼接。根据可用的基因或蛋白信息选一条路线。
+
+| 路线 | 适用条件与目标 | 按箭头操作 |
 |---|---|---|
-| **C1** | 原物种数据 + 同源表 | [筛一对一同源基因](notebooks/26_ortholog_mapping.ipynb) → [联合建图](notebooks/27_atlas_integration.ipynb) → 按目的选 B4 或 B6 |
-| **C2** | Ensembl ID + 蛋白序列 | [准备序列和计数](notebooks/29a_samap_prepare.ipynb) → [双向比对](notebooks/29b_samap_homology.ipynb) |
-| **C3** | 计数 + 双向命中 | [用 SAMap 对齐细胞](notebooks/29c_samap_alignment.ipynb) → 保存联合图和模型 |
-| **C4** | SAMap 模型 + 参考标签 | [汇总邻居权重并投票](notebooks/29d_samap_transfer.ipynb) → 查看对应分数与预测 |
-| **C5** | SAMap 模型 + 两侧标签 | [比较基因伙伴排名](notebooks/29e_samap_gene_pairs.ipynb) → 筛选同源基因对 |
-| **C6** | 蛋白向量 + 标签 + CUDA | [训练 SATURN](notebooks/30_cross_species_saturn.ipynb) → 查看宏基因活性和细胞坐标 |
+| **C1 · scVI** | 有一对一同源表，想比较表达或发育 | [C1.1 筛一对一同源基因](notebooks/26_ortholog_mapping.ipynb) → [C1.2 联合建图](notebooks/27_atlas_integration.ipynb) → B3 比表达或 B4 比轨迹 |
+| **C2 · SAMap** | 有 Ensembl ID 和蛋白序列，想保留多对多关系 | [C2.1 准备序列和计数](notebooks/29a_samap_prepare.ipynb) → [C2.2 双向比对](notebooks/29b_samap_homology.ipynb) → [C2.3 对齐细胞](notebooks/29c_samap_alignment.ipynb) |
+| **C3 · SATURN** | 有预计算蛋白向量、细胞标签和 CUDA，想比较宏基因 | C3.1 核对向量覆盖率 → [C3.2 训练 SATURN](notebooks/30_cross_species_saturn.ipynb) → C3.3 读取宏基因活性和坐标 |
 
-C2 → C3 后，C4 和 C5 可分别复用 `29c_alignment.pkl`。只看联合图可打开 `29c_joint.h5ad`。SATURN 的 `X_SATURN` 用于构建邻居图，`X` 表示宏基因活性，单基因表达仍从原物种读取。
+**已有 SAMap 模型？** 直接复用可信来源的 `29c_alignment.pkl`，可任选一项或两项。
+
+- [C2.4a 标签转移](notebooks/29d_samap_transfer.ipynb)　有可信参考标签 → 汇总邻居权重 → 查看对应分数与预测。
+- [C2.4b 基因对分析](notebooks/29e_samap_gene_pairs.ipynb)　两侧都有注释 → 选一对细胞群 → 比较序列和表达排名。
+
+只看 SAMap 联合图可打开 `29c_joint.h5ad`。C3.1–C3.3 在同一本 Notebook 中，需自备蛋白向量。用 `X_SATURN` 看细胞分布，`X` 查看宏基因活性。若想做 B3 或 B4，需另备共享基因表达矩阵。
 
 ### 跨物种比较
 
@@ -90,17 +109,15 @@ C2 → C3 后，C4 和 C5 可分别复用 `29c_alignment.pkl`。只看联合图�
 
 <sub>据 [Tarashansky 等，eLife 2021](https://doi.org/10.7554/eLife.66747) [补充表 3](https://cdn.elifesciences.org/articles/66747/elife-66747-supp3-v2.xlsx) 的原始映射重绘，选取 [6 个斑马鱼细胞群](docs/gallery/samap_pairs.tsv) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)</sub>
 
-#### 沿分析顺序看结果图
+#### 按路线看结果图
 
-**建图与映射**　[人鼠同源基因](docs/figure_gallery.zh-CN.md#step-26) → [scVI 整合](docs/figure_gallery.zh-CN.md#step-27) → [留出映射](docs/figure_gallery.zh-CN.md#step-28) → [验证预测](docs/figure_gallery.zh-CN.md#step-31)
-
-**SAMap 对齐**　[准备蛋白](docs/figure_gallery.zh-CN.md#step-29a) → [双向比对](docs/figure_gallery.zh-CN.md#step-29b) → [联合图谱](docs/figure_gallery.zh-CN.md#step-29c) → [标签转移](docs/figure_gallery.zh-CN.md#step-29d) 或 [基因对](docs/figure_gallery.zh-CN.md#step-29e)
-
-**比较阶段变化**　共享基因图谱 → [供体表达](docs/figure_gallery.zh-CN.md#step-32) → [基因变化](docs/figure_gallery.zh-CN.md#step-34)
-
-**对齐发育轨迹**　共享基因图谱 → [独立拟时序与对齐](docs/figure_gallery.zh-CN.md#step-33)
-
-**比较蛋白特征**　原物种数据 → [SATURN 论文图](docs/figure_gallery.zh-CN.md#step-30)
+- **B1**　[整合评估](docs/figure_gallery.zh-CN.md#step-31)
+- **B2**　[留出映射](docs/figure_gallery.zh-CN.md#step-28) → [有真值时验证](docs/figure_gallery.zh-CN.md#step-31)
+- **B3**　[供体表达](docs/figure_gallery.zh-CN.md#step-32) → [可选阶段变化](docs/figure_gallery.zh-CN.md#step-34)
+- **B4**　[发育轨迹对齐](docs/figure_gallery.zh-CN.md#step-33)
+- **C1**　[同源基因](docs/figure_gallery.zh-CN.md#step-26) → [scVI 整合](docs/figure_gallery.zh-CN.md#step-27)
+- **C2**　[蛋白序列](docs/figure_gallery.zh-CN.md#step-29a) → [双向比对](docs/figure_gallery.zh-CN.md#step-29b) → [联合图谱](docs/figure_gallery.zh-CN.md#step-29c) → [标签转移](docs/figure_gallery.zh-CN.md#step-29d) 或 [基因对](docs/figure_gallery.zh-CN.md#step-29e)
+- **C3**　[SATURN 论文图](docs/figure_gallery.zh-CN.md#step-30)
 
 [完整图集](docs/figure_gallery.zh-CN.md)　 · 　[人鼠造血实例](docs/atlas.md)　 · 　[SAMap 指南](docs/samap.md)　 · 　[使用手册](docs/guide.zh-CN.md)
 
@@ -112,13 +129,27 @@ C2 → C3 后，C4 和 C5 可分别复用 `29c_alignment.pkl`。只看联合图�
 
 **From one sample to a cross-species atlas.** Each pysc notebook and Python script describes its inputs, the files it produces and what to check before using the results.
 
-[Quick start](docs/guide.md#quick-start) · [All steps](docs/guide.md#steps) · [Workflow diagram](docs/workflow_en.svg) · [Install the skill](docs/guide.md#skill-en)
+[Quick start](docs/guide.md#quick-start) · [All steps](docs/guide.md#steps) · [Mind map](docs/workflow_en.svg) · [Install the skill](docs/guide.md#skill-en)
 
-**Start with the file you have.** For raw counts, start at the top. Use A for single-species datasets, B for an existing atlas and C for separate species matrices. Follow the arrows across a row. Each row is a separate route.
+### Where should I start?
 
-[Resume an integrated dataset](#resume-en) · [Inspect your H5AD](docs/guide.md#inspect)
+**Match your data to your question.** A, B and C are alternative entry points. If you have raw 10x counts, start with [preprocessing](#start-en).
 
-[![Single-cell workflow from sample import and QC to annotation, downstream analysis and cross-species atlases](docs/workflow_en.svg)](docs/workflow_en.svg)
+| Suppose you have | What do you want to know? | Start here |
+|---|---|---|
+| Annotated cases and controls integrated together | Which populations expanded? What changed within a type? | [A · One species](#route-a-en) → A2 or A3 |
+| Separate annotated human studies | Can I build a shared atlas and check rare populations? | [A8 Joint fit](#route-a-en) → [B1 Evaluation](#resume-en) |
+| Human reference and iPSC counts in one object, with refitting allowed | Which reference types resemble the iPSCs? | [B · Reference mapping](#resume-en) → B2 |
+| A joint human–mouse atlas on matching orthologs | Which populations or developmental trajectories correspond? | [B · Atlas comparisons](#resume-en) → B3 or B4 |
+| Separate human and mouse atlases | How do I establish cross-species matches? | [C · Cross-species alignment](#route-c-en) → Choose C1, C2 or C3 |
+
+**Read from left to right.** Curves show choices. Numbers on sibling branches identify alternatives. Follow arrows in order. For SAMap, run C2.1 → C2.2 → C2.3. With the saved C2.3 model, jump to C2.4a, C2.4b or both. [Inspect an H5AD](docs/guide.md#inspect)
+
+[![Mind map of A, analysis within one species, B, reuse of an atlas, and C, alignment across species](docs/workflow_en.svg)](docs/workflow_en.svg)
+
+[Preprocessing](#start-en) · [A　One species](#route-a-en) · [B　Reuse an atlas](#resume-en) · [C　Align species](#route-c-en)
+
+<a id="start-en"></a>
 
 ### Your first dataset
 
@@ -129,56 +160,61 @@ C2 → C3 后，C4 和 C5 可分别复用 `29c_alignment.pkl`。只看联合图�
 
 In step 4, set `IN_FILE` to the chosen file. Without correction use `02_processed.h5ad`, with Harmony or BBKNN use `03_integrated.h5ad`, and with scVI use `04_scvi.h5ad`.
 
-### A · Within a species
+<a id="route-a-en"></a>
 
-The route IDs match the diagram. With annotated cells, choose a question directly.
+### A · Within one species
 
-| Route | Available data | Actions and results |
+**Multiple samples can stay in A.** For eight donors already annotated in one H5AD, go straight to A2 or A3 for case–control comparisons. If you only have clusters, start at A1. Choose A8 if separate studies should define populations together.
+
+| Route | Input and goal | Follow the arrows |
 |---|---|---|
-| **A1** | Clusters only | Review markers → [Assign labels](notebooks/05_annotate.ipynb) |
-| **A2** | Labels + groups | [Count cells by sample](notebooks/06_composition_sccoda.ipynb) → Compare proportions |
-| **A3** | Labels + conditions | Select one cell type → [Test expression and enrichment](notebooks/07_de_gsea_gseapy.ipynb) |
-| **A4** | RNA expression | [Export](notebooks/08a_export_for_scenic.ipynb) → [Infer regulons](notebooks/08b_pyscenic.ipynb) → [Plot activity](notebooks/08c_scenic_plot.ipynb) |
-| **A5** | Expression + labels | [CellPhoneDB](notebooks/09_ccc_cellphonedb.ipynb) or [LIANA](notebooks/10_ccc_liana.ipynb) → Inspect ligand–receptor pairs |
-| **A6** | One lineage | [Infer pseudotime](notebooks/11_trajectory_palantir.ipynb) → [Estimate fate probabilities](notebooks/14_fate_cellrank.ipynb) |
-| **A7** | Splicing counts | [Fit RNA velocity](notebooks/13_velocity_scvelo.ipynb) → [Estimate fate probabilities](notebooks/14_fate_cellrank.ipynb) |
-| **A8** | Several annotated studies | Match genes → [Fit a joint scVI model](notebooks/27_atlas_integration.ipynb) → Joint atlas, see B |
+| **A1** | Clusters without cell labels | Review markers → [Assign labels](notebooks/05_annotate.ipynb) |
+| **A2** | Sample groups and labels | [Count cells per sample](notebooks/06_composition_sccoda.ipynb) → Compare proportions |
+| **A3** | Conditions within one cell type | Select the population → [Explore DE and enrichment](notebooks/07_de_gsea_gseapy.ipynb) |
+| **A4** | Counts, labels and regulatory databases | [A4.1 Export](notebooks/08a_export_for_scenic.ipynb) → [A4.2 Infer regulons](notebooks/08b_pyscenic.ipynb) → [A4.3 Plot activity](notebooks/08c_scenic_plot.ipynb) |
+| **A5** | Expression and labels for signaling | [A5a CellPhoneDB](notebooks/09_ccc_cellphonedb.ipynb) or [A5b LIANA](notebooks/10_ccc_liana.ipynb) → Inspect ligand–receptor pairs |
+| **A6** | Lineage and root for pseudotime | [A6.1 Order cells](notebooks/11_trajectory_palantir.ipynb) → [A6.2 Optional fate analysis](notebooks/14_fate_cellrank.ipynb) |
+| **A7** | Spliced and unspliced counts | [A7.1 Fit RNA velocity](notebooks/13_velocity_scvelo.ipynb) → [A7.2 Optional velocity-based fates](notebooks/14_fate_cellrank.ipynb) |
+| **A8** | Multiple studies with counts on matching genes | A8.1 Check genes and batches → [A8.2 Fit joint scVI](notebooks/27_atlas_integration.ipynb) → Optional B1 |
+| **A9** | Counts for gene modules | Select one cell type → [Find modules with Hotspot](notebooks/19_modules_hotspot.ipynb) |
 
-Which genes vary together? Select one cell type → [Hotspot gene modules](notebooks/19_modules_hotspot.ipynb).
+Use A3 for exploration. For inference across conditions, use independent donors as replicates.
 
 <a id="resume-en"></a>
 
-### B · Existing atlas or predictions
+### B · Reuse an atlas
 
-For a case–control comparison of eight donors already annotated together, use A2 or A3. For an existing joint atlas, pick the relevant row below.
+**Check whether you have coordinates, a model or expression.** B1 checks integration and B2 predicts labels. B3 and B4 run independently on human and mouse expression with matched orthologs.
 
-| Route | Available data | Actions and results |
+| Route | Input and goal | Follow the arrows |
 |---|---|---|
-| **B1** | `27_atlas.h5ad` | [Compare PCA and scVI](notebooks/31_atlas_benchmark.ipynb) → Check batch mixing and rare types |
-| **B2** | Atlas includes queries | [Hold out donors](notebooks/28_reference_mapping_scarches.ipynb) → Refit reference → Map queries and check distances |
-| **B3** | `28_transfer.csv` + true labels | [Check known labels](notebooks/31_atlas_benchmark.ipynb) → Recall and rejection |
-| **B4** | Orthologs + donors | [Pool counts by donor](notebooks/32_celltype_correspondence.ipynb) → Compare expression → `32_profiles.csv` |
-| **B5** | Profiles at two stages | [Contrast stages per species](notebooks/34_conserved_gene_programs.ipynb) → Compare directions |
-| **B6** | Orthologs + lineages | [Order cells per species](notebooks/33_trajectory_alignment.ipynb) → Align trajectories |
+| **B1** | PCA, scVI, donor and cell labels | [Compare embeddings](notebooks/31_atlas_benchmark.ipynb) → Inspect mixing and rare types |
+| **B2** | Reference and query counts together | [B2.1 Hold out, refit and map](notebooks/28_reference_mapping_scarches.ipynb) → [B2.2 Validate only with known truth](notebooks/31_atlas_benchmark.ipynb) |
+| **B3** | Counts, donors and matched stages | [B3.1 Pool by donor and compare types](notebooks/32_celltype_correspondence.ipynb) → [B3.2 Compare changes if two stages exist](notebooks/34_conserved_gene_programs.ipynb) |
+| **B4** | Matched lineage, log expression and endpoints | [B4.1 Infer pseudotime separately](notebooks/33_trajectory_alignment.ipynb) → B4.2 Align trajectories with DTW |
 
-B4 → B5 uses the saved donor profiles. B6 runs independently. B1 and B3 use separate sections of the same evaluation notebook.
+**Resume from saved results.** With `28_transfer.csv` and independent labels, start at B2.2. With `32_profiles.csv` and matched early and late stages, start at B3.2. B1 and B2.2 use different blocks of the same evaluation notebook. A UMAP image alone cannot recover expression or model weights.
 
-**New donors arrived later?** The mapping template refits the reference. [Compare options for an existing model](docs/guide.md#new-query)
+**If new donors arrived later**, decide whether the reference can be refitted. If so, prepare a joint object containing reference and query cells before B2. If the original model must stay fixed, B2 cannot append samples directly. [See the eight-plus-two donor example](docs/guide.md#new-query)
 
-### C · Separately integrated species
+<a id="route-c-en"></a>
 
-Start with native expression and counts. Independently trained scVI spaces do not share axes. Choose C1, C2 or C6 to start.
+### C · Establish matches across species
 
-| Route | Available data | Actions and results |
+**Start with a human atlas and a mouse atlas annotated separately.** Keep native expression and raw counts. Separately trained scVI spaces do not share axes. Choose one route based on the features you have.
+
+| Route | Input and goal | Follow the arrows |
 |---|---|---|
-| **C1** | Native data + orthologs | [Select 1:1 pairs](notebooks/26_ortholog_mapping.ipynb) → [Fit atlas](notebooks/27_atlas_integration.ipynb) → Choose B4 or B6 |
-| **C2** | Ensembl IDs + proteins | [Prepare proteins and counts](notebooks/29a_samap_prepare.ipynb) → [Search both ways](notebooks/29b_samap_homology.ipynb) |
-| **C3** | Counts + reciprocal hits | [Align cells with SAMap](notebooks/29c_samap_alignment.ipynb) → Save graph and model |
-| **C4** | SAMap + reference labels | [Aggregate weights and vote](notebooks/29d_samap_transfer.ipynb) → Check matches and predictions |
-| **C5** | SAMap + both label sets | [Compare partner ranks](notebooks/29e_samap_gene_pairs.ipynb) → Inspect gene pairs |
-| **C6** | Protein vectors + labels + CUDA | [Train SATURN](notebooks/30_cross_species_saturn.ipynb) → Explore macrogenes and cell positions |
+| **C1 · scVI** | Ortholog table for expression or development | [C1.1 Match orthologs](notebooks/26_ortholog_mapping.ipynb) → [C1.2 Fit atlas](notebooks/27_atlas_integration.ipynb) → B3 expression or B4 trajectories |
+| **C2 · SAMap** | Ensembl IDs and sequences for many-to-many links | [C2.1 Prepare sequences and counts](notebooks/29a_samap_prepare.ipynb) → [C2.2 Reciprocal search](notebooks/29b_samap_homology.ipynb) → [C2.3 Align cells](notebooks/29c_samap_alignment.ipynb) |
+| **C3 · SATURN** | Protein vectors, labels and CUDA for macrogene analysis | C3.1 Check vector coverage → [C3.2 Train SATURN](notebooks/30_cross_species_saturn.ipynb) → C3.3 Read activities and coordinates |
 
-After C2 → C3, C4 and C5 independently reuse `29c_alignment.pkl`. Open `29c_joint.h5ad` to view the graph. Use SATURN’s `X_SATURN` for neighbors and `X` for macrogene activity. Inspect RNA in the native files.
+**Already have the SAMap model?** Reuse a trusted `29c_alignment.pkl` for either or both branches.
+
+- [C2.4a Transfer labels](notebooks/29d_samap_transfer.ipynb)　Known reference labels → aggregate neighbor weights → inspect scores and predictions.
+- [C2.4b Analyze gene pairs](notebooks/29e_samap_gene_pairs.ipynb)　Labels on both sides → select a pair of populations → compare sequence and expression ranks.
+
+View the SAMap graph in `29c_joint.h5ad`. C3.1–C3.3 share one notebook and require precomputed protein vectors. Use `X_SATURN` for cell positions and `X` for macrogene activities. B3 and B4 require a separate shared gene expression matrix.
 
 ### Cross-species comparisons
 
@@ -192,17 +228,15 @@ Each line marks a reported match. Color indicates whether the labels agree. All 
 
 <sub>Redrawn from [Tarashansky et al., eLife 2021](https://doi.org/10.7554/eLife.66747), [Supplementary file 3](https://cdn.elifesciences.org/articles/66747/elife-66747-supp3-v2.xlsx), original mappings for [six zebrafish populations](docs/gallery/samap_pairs.tsv) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)</sub>
 
-#### Follow the results by step
+#### Results by route
 
-**Build and map**　[Human–mouse orthologs](docs/figure_gallery.md#step-26) → [Joint scVI](docs/figure_gallery.md#step-27) → [Holdout mapping](docs/figure_gallery.md#step-28) → [Validation](docs/figure_gallery.md#step-31)
-
-**SAMap alignment**　[Proteins](docs/figure_gallery.md#step-29a) → [Reciprocal hits](docs/figure_gallery.md#step-29b) → [Joint atlas](docs/figure_gallery.md#step-29c) → [Label transfer](docs/figure_gallery.md#step-29d) or [Gene pairs](docs/figure_gallery.md#step-29e)
-
-**Stage contrasts**　Ortholog atlas → [Donor profiles](docs/figure_gallery.md#step-32) → [Gene changes](docs/figure_gallery.md#step-34)
-
-**Trajectory alignment**　Ortholog atlas → [Align pseudotime](docs/figure_gallery.md#step-33)
-
-**Protein features**　Native data → [SATURN figures](docs/figure_gallery.md#step-30)
+- **B1**　[Integration checks](docs/figure_gallery.md#step-31)
+- **B2**　[Holdout mapping](docs/figure_gallery.md#step-28) → [Validate with known truth](docs/figure_gallery.md#step-31)
+- **B3**　[Donor profiles](docs/figure_gallery.md#step-32) → [Optional stage contrasts](docs/figure_gallery.md#step-34)
+- **B4**　[Trajectory alignment](docs/figure_gallery.md#step-33)
+- **C1**　[Orthologs](docs/figure_gallery.md#step-26) → [Joint scVI](docs/figure_gallery.md#step-27)
+- **C2**　[Proteins](docs/figure_gallery.md#step-29a) → [Reciprocal hits](docs/figure_gallery.md#step-29b) → [Joint atlas](docs/figure_gallery.md#step-29c) → [Label transfer](docs/figure_gallery.md#step-29d) or [Gene pairs](docs/figure_gallery.md#step-29e)
+- **C3**　[SATURN figures](docs/figure_gallery.md#step-30)
 
 [Figure gallery](docs/figure_gallery.md) · [Hematopoiesis example](docs/atlas.md) · [SAMap walkthrough](docs/samap.md) · [User guide](docs/guide.md)
 

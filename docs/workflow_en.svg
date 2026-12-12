@@ -1,167 +1,170 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1345" viewBox="0 0 1120 1345" font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, sans-serif">
-<title>From samples to annotated cells</title>
-<rect width="1120" height="1345" fill="#f7f5ef"/>
-<text x="32" y="46" font-size="29" fill="#292723" font-weight="700">From samples to annotated cells</text>
-<text x="967" y="44" font-size="21" fill="#58554e" font-weight="400">pysc</text>
-<text x="32" y="94" font-size="24" fill="#994426" font-weight="600">1</text>
-<text x="32" y="129" font-size="21" fill="#292723" font-weight="600">Import counts</text>
-<text x="248" y="94" font-size="24" fill="#994426" font-weight="600">2</text>
-<text x="248" y="129" font-size="21" fill="#292723" font-weight="600">QC and clustering</text>
-<text x="523" y="94" font-size="24" fill="#994426" font-weight="600">3</text>
-<text x="523" y="129" font-size="21" fill="#292723" font-weight="600">Assess batch effects</text>
-<text x="888" y="94" font-size="24" fill="#994426" font-weight="600">4</text>
-<text x="888" y="129" font-size="21" fill="#292723" font-weight="600">Label cell types</text>
-<path d="M188 113h35m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M465 113h35m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M832 113h35m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="169" font-size="18" fill="#58554e" font-weight="400">At step 3, keep the current result or correct batch effects with Harmony, BBKNN or scVI.</text>
-<path d="M32 188H1088" fill="none" stroke="#aaa297" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="220" font-size="20" fill="#58554e" font-weight="600">Existing data</text>
-<text x="380" y="220" font-size="20" fill="#58554e" font-weight="600">Choose a step or route</text>
-<text x="784" y="220" font-size="20" fill="#58554e" font-weight="600">Result</text>
-<rect x="22" y="239" width="1076" height="43" rx="6" fill="#ebe7dc"/>
-<text x="32" y="268" font-size="21" fill="#292723" font-weight="600">A  Within a species</text>
-<text x="32" y="311" font-size="17" fill="#58554e" font-weight="600">A1</text>
-<text x="78" y="311" font-size="18" fill="#292723" font-weight="500">Clustered cells</text>
-<path d="M321 304h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="311" font-size="18" fill="#994426" font-weight="600">Review markers → assign labels</text>
-<path d="M726 304h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="311" font-size="18" fill="#58554e" font-weight="400">Annotated expression matrix</text>
-<path d="M32 327H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="356" font-size="17" fill="#58554e" font-weight="600">A2</text>
-<text x="78" y="356" font-size="18" fill="#292723" font-weight="500">Labels + sample groups</text>
-<path d="M321 349h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="356" font-size="18" fill="#994426" font-weight="600">Count cells → compare proportions</text>
-<path d="M726 349h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="356" font-size="18" fill="#58554e" font-weight="400">Changes in cell composition</text>
-<path d="M32 372H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="401" font-size="17" fill="#58554e" font-weight="600">A3</text>
-<text x="78" y="401" font-size="18" fill="#292723" font-weight="500">Labels + conditions</text>
-<path d="M321 394h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="401" font-size="18" fill="#994426" font-weight="600">Test expression → run enrichment</text>
-<path d="M726 394h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="401" font-size="18" fill="#58554e" font-weight="400">Genes and enriched pathways</text>
-<path d="M32 417H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="446" font-size="17" fill="#58554e" font-weight="600">A4</text>
-<text x="78" y="446" font-size="18" fill="#292723" font-weight="500">Gene expression</text>
-<path d="M321 439h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="446" font-size="18" fill="#994426" font-weight="600">Export → infer regulons → plot</text>
-<path d="M726 439h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="446" font-size="18" fill="#58554e" font-weight="400">Regulon activity</text>
-<path d="M32 462H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="491" font-size="17" fill="#58554e" font-weight="600">A5</text>
-<text x="78" y="491" font-size="18" fill="#292723" font-weight="500">Expression + labels</text>
-<path d="M321 484h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="491" font-size="18" fill="#994426" font-weight="600">Run CellPhoneDB or LIANA</text>
-<path d="M726 484h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="491" font-size="18" fill="#58554e" font-weight="400">Candidate ligand–receptor pairs</text>
-<path d="M32 507H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="536" font-size="17" fill="#58554e" font-weight="600">A6</text>
-<text x="78" y="536" font-size="18" fill="#292723" font-weight="500">One lineage</text>
-<path d="M321 529h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="536" font-size="18" fill="#994426" font-weight="600">Order cells → infer fates</text>
-<path d="M726 529h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="536" font-size="18" fill="#58554e" font-weight="400">Pseudotime and fate probabilities</text>
-<path d="M32 552H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="581" font-size="17" fill="#58554e" font-weight="600">A7</text>
-<text x="78" y="581" font-size="18" fill="#292723" font-weight="500">Spliced/unspliced counts</text>
-<path d="M321 574h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="581" font-size="18" fill="#994426" font-weight="600">Fit velocity → infer fates</text>
-<path d="M726 574h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="581" font-size="18" fill="#58554e" font-weight="400">Velocity and fate probabilities</text>
-<path d="M32 597H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="626" font-size="17" fill="#58554e" font-weight="600">A8</text>
-<text x="78" y="626" font-size="18" fill="#292723" font-weight="500">Several labeled studies</text>
-<path d="M321 619h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="626" font-size="18" fill="#994426" font-weight="600">Match genes → fit scVI on counts</text>
-<path d="M726 619h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="626" font-size="18" fill="#58554e" font-weight="400">Joint atlas · continue in B</text>
-<rect x="22" y="650" width="1076" height="43" rx="6" fill="#ebe7dc"/>
-<text x="32" y="679" font-size="21" fill="#292723" font-weight="600">B  Existing atlas or predictions</text>
-<text x="32" y="722" font-size="17" fill="#58554e" font-weight="600">B1</text>
-<text x="78" y="722" font-size="18" fill="#292723" font-weight="500">scVI atlas + PCA</text>
-<path d="M321 715h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="722" font-size="18" fill="#994426" font-weight="600">Compare PCA with scVI</text>
-<path d="M726 715h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="722" font-size="18" fill="#58554e" font-weight="400">Batch mixing and cell identity</text>
-<path d="M32 738H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="767" font-size="17" fill="#58554e" font-weight="600">B2</text>
-<text x="78" y="767" font-size="18" fill="#292723" font-weight="500">Atlas includes queries</text>
-<path d="M321 760h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="767" font-size="18" fill="#994426" font-weight="600">Hold out donors → refit → map</text>
-<path d="M726 760h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="767" font-size="18" fill="#58554e" font-weight="400">Predicted labels and vote support</text>
-<path d="M32 783H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="812" font-size="17" fill="#58554e" font-weight="600">B3</text>
-<text x="78" y="812" font-size="18" fill="#292723" font-weight="500">Predictions + true labels</text>
-<path d="M321 805h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="812" font-size="18" fill="#994426" font-weight="600">Check held-out predictions</text>
-<path d="M726 805h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="812" font-size="18" fill="#58554e" font-weight="400">Recall and rejection</text>
-<path d="M32 828H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="857" font-size="17" fill="#58554e" font-weight="600">B4</text>
-<text x="78" y="857" font-size="18" fill="#292723" font-weight="500">Orthologs + donors</text>
-<path d="M321 850h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="857" font-size="18" fill="#994426" font-weight="600">Pool counts by donor and type</text>
-<path d="M726 850h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="857" font-size="18" fill="#58554e" font-weight="400">Type matches and donor profiles</text>
-<path d="M32 873H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="902" font-size="17" fill="#58554e" font-weight="600">B5</text>
-<text x="78" y="902" font-size="18" fill="#292723" font-weight="500">Profiles at two stages</text>
-<path d="M321 895h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="902" font-size="18" fill="#994426" font-weight="600">Subtract early from late</text>
-<path d="M726 895h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="902" font-size="18" fill="#58554e" font-weight="400">Compare changes across species</text>
-<path d="M32 918H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="947" font-size="17" fill="#58554e" font-weight="600">B6</text>
-<text x="78" y="947" font-size="18" fill="#292723" font-weight="500">Orthologs + lineages</text>
-<path d="M321 940h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="947" font-size="18" fill="#994426" font-weight="600">Order each species → align</text>
-<path d="M726 940h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="947" font-size="18" fill="#58554e" font-weight="400">Matched pseudotime bins</text>
-<rect x="22" y="971" width="1076" height="43" rx="6" fill="#ebe7dc"/>
-<text x="32" y="1000" font-size="21" fill="#292723" font-weight="600">C  Separately integrated species</text>
-<text x="32" y="1043" font-size="17" fill="#58554e" font-weight="600">C1</text>
-<text x="78" y="1043" font-size="18" fill="#292723" font-weight="500">Native data + orthologs</text>
-<path d="M321 1036h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="1043" font-size="18" fill="#994426" font-weight="600">Select 1:1 pairs → fit scVI</text>
-<path d="M726 1036h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="1043" font-size="18" fill="#58554e" font-weight="400">Shared gene atlas · continue in B</text>
-<path d="M32 1059H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="1088" font-size="17" fill="#58554e" font-weight="600">C2</text>
-<text x="78" y="1088" font-size="18" fill="#292723" font-weight="500">Native data + proteins</text>
-<path d="M321 1081h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="1088" font-size="18" fill="#994426" font-weight="600">Match IDs → run reciprocal BLAST</text>
-<path d="M726 1081h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="1088" font-size="18" fill="#58554e" font-weight="400">Counts and reciprocal hits</text>
-<path d="M32 1104H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="1133" font-size="17" fill="#58554e" font-weight="600">C3</text>
-<text x="78" y="1133" font-size="18" fill="#292723" font-weight="500">Counts + reciprocal hits</text>
-<path d="M321 1126h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="1133" font-size="18" fill="#994426" font-weight="600">Align cells with SAMap</text>
-<path d="M726 1126h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="1133" font-size="18" fill="#58554e" font-weight="400">Joint graph and SAMap model</text>
-<path d="M32 1149H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="1178" font-size="17" fill="#58554e" font-weight="600">C4</text>
-<text x="78" y="1178" font-size="18" fill="#292723" font-weight="500">SAMap + reference labels</text>
-<path d="M321 1171h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="1178" font-size="18" fill="#994426" font-weight="600">Aggregate weights → vote</text>
-<path d="M726 1171h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="1178" font-size="18" fill="#58554e" font-weight="400">Mapping scores and predicted labels</text>
-<path d="M32 1194H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="1223" font-size="17" fill="#58554e" font-weight="600">C5</text>
-<text x="78" y="1223" font-size="18" fill="#292723" font-weight="500">SAMap + both label sets</text>
-<path d="M321 1216h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="1223" font-size="18" fill="#994426" font-weight="600">Compare partner ranks</text>
-<path d="M726 1216h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="1223" font-size="18" fill="#58554e" font-weight="400">Candidate gene pairs</text>
-<path d="M32 1239H1088" fill="none" stroke="#e3ddd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="1268" font-size="17" fill="#58554e" font-weight="600">C6</text>
-<text x="78" y="1268" font-size="18" fill="#292723" font-weight="500">Native data + embeddings</text>
-<path d="M321 1261h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="380" y="1268" font-size="18" fill="#994426" font-weight="600">Train SATURN</text>
-<path d="M726 1261h31m-7 -6l7 6 -7 6" fill="none" stroke="#a08c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="784" y="1268" font-size="18" fill="#58554e" font-weight="400">Macrogene activities and coordinates</text>
-<path d="M32 1292H1088" fill="none" stroke="#aaa297" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="32" y="1322" font-size="17" fill="#58554e" font-weight="400">Choose a row in A, B or C and follow its arrows. Each row describes a separate route.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1630" viewBox="0 0 1320 1630" font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, sans-serif">
+<title>Choose a workflow by data and question</title>
+<rect width="1320" height="1630" fill="#f9f8f4"/>
+<text x="34" y="50" text-anchor="start" fill="#282825" font-weight="700" font-size="29">Starting from raw counts</text>
+<text x="1274" y="48" text-anchor="middle" fill="#58554e" font-weight="400" font-size="21">pysc</text>
+<text x="36" y="108" text-anchor="start" fill="#995031" font-weight="700" font-size="23">1   Import samples</text>
+<text x="326" y="108" text-anchor="start" fill="#995031" font-weight="700" font-size="23">2   QC and clustering</text>
+<text x="637" y="108" text-anchor="start" fill="#995031" font-weight="700" font-size="23">3   Assess batch effects</text>
+<text x="1038" y="108" text-anchor="start" fill="#995031" font-weight="700" font-size="23">4   Label cell types</text>
+<path d="M263 100h27m-6 -5l6 5 -6 5" fill="none" stroke="#995031" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M574 100h27m-6 -5l6 5 -6 5" fill="none" stroke="#995031" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M975 100h27m-6 -5l6 5 -6 5" fill="none" stroke="#995031" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="36" y="152" text-anchor="start" fill="#58554e" font-weight="400" font-size="20">At step 3, keep the current data or choose Harmony, BBKNN or scVI. With processed data, start below.</text>
+<path d="M36 184 H1284" fill="none" stroke="#d8d6cd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="233" text-anchor="start" fill="#282825" font-weight="700" font-size="28">Choose a branch</text>
+<text x="534" y="232" text-anchor="start" fill="#58554e" font-weight="400" font-size="20">Curves show choices. Arrows show order. Resume from any saved result.</text>
+<path d="M112 828 C151 828 151 610 190 610" fill="none" stroke="#c58565" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190" cy="610" r="5" fill="#9a472b"/>
+<text x="269" y="583" text-anchor="middle" fill="#9a472b" font-weight="700" font-size="36">A</text>
+<text x="269" y="617" text-anchor="middle" fill="#282825" font-weight="700" font-size="22">One species</text>
+<text x="269" y="647" text-anchor="middle" fill="#58554e" font-weight="400" font-size="18">Choose a goal</text>
+<text x="269" y="672" text-anchor="middle" fill="#58554e" font-weight="400" font-size="18">Pick one or more</text>
+<path d="M345 610 C386 610 386 300 427 300" fill="none" stroke="#c58565" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="300" r="4" fill="#9a472b"/>
+<text x="443" y="297" text-anchor="start" fill="#9a472b" font-weight="700" font-size="21">A1</text>
+<text x="488" y="297" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Identify cells</text>
+<text x="443" y="324" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Clusters without labels</text>
+<path d="M714 300h27m-6 -5l6 5 -6 5" fill="none" stroke="#9a472b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="307" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Check markers → label cell types</text>
+<path d="M345 610 C386 610 386 375 427 375" fill="none" stroke="#c58565" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="375" r="4" fill="#9a472b"/>
+<text x="443" y="372" text-anchor="start" fill="#9a472b" font-weight="700" font-size="21">A2</text>
+<text x="488" y="372" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Compare fractions</text>
+<text x="443" y="399" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Labels and sample groups</text>
+<path d="M714 375h27m-6 -5l6 5 -6 5" fill="none" stroke="#9a472b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="382" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Count by sample → compare cases and controls</text>
+<path d="M345 610 C386 610 386 450 427 450" fill="none" stroke="#c58565" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="450" r="4" fill="#9a472b"/>
+<text x="443" y="447" text-anchor="start" fill="#9a472b" font-weight="700" font-size="21">A3</text>
+<text x="488" y="447" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Compare expression</text>
+<text x="443" y="474" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">One type across conditions</text>
+<path d="M714 450h27m-6 -5l6 5 -6 5" fill="none" stroke="#9a472b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="457" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Subset one type → explore genes and pathways</text>
+<path d="M345 610 C386 610 386 525 427 525" fill="none" stroke="#c58565" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="525" r="4" fill="#9a472b"/>
+<text x="443" y="522" text-anchor="start" fill="#9a472b" font-weight="700" font-size="21">A4</text>
+<text x="488" y="522" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Find regulators</text>
+<text x="443" y="549" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Counts and TF resources</text>
+<path d="M714 525h27m-6 -5l6 5 -6 5" fill="none" stroke="#9a472b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="532" text-anchor="start" fill="#282825" font-weight="400" font-size="20">A4.1 Export → A4.2 Infer regulons → A4.3 Plot activity</text>
+<path d="M345 610 C386 610 386 610 427 610" fill="none" stroke="#c58565" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="610" r="4" fill="#9a472b"/>
+<text x="443" y="607" text-anchor="start" fill="#9a472b" font-weight="700" font-size="21">A5</text>
+<text x="488" y="607" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Study signaling</text>
+<text x="443" y="634" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Expression and labels</text>
+<path d="M714 610 C754 610 754 587 795 587" fill="none" stroke="#c58565" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="795" cy="587" r="3.8" fill="#9a472b"/>
+<text x="809" y="594" text-anchor="start" fill="#282825" font-weight="400" font-size="20">A5a   Screen pairs with CellPhoneDB</text>
+<path d="M714 610 C754 610 754 633 795 633" fill="none" stroke="#c58565" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="795" cy="633" r="3.8" fill="#9a472b"/>
+<text x="809" y="640" text-anchor="start" fill="#282825" font-weight="400" font-size="20">A5b   Screen pairs with LIANA</text>
+<path d="M345 610 C386 610 386 695 427 695" fill="none" stroke="#c58565" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="695" r="4" fill="#9a472b"/>
+<text x="443" y="692" text-anchor="start" fill="#9a472b" font-weight="700" font-size="21">A6</text>
+<text x="488" y="692" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Order cells</text>
+<text x="443" y="719" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">A lineage and a root cell</text>
+<path d="M714 695h27m-6 -5l6 5 -6 5" fill="none" stroke="#9a472b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="702" text-anchor="start" fill="#282825" font-weight="400" font-size="20">A6.1 Infer pseudotime → optional A6.2 Estimate fates</text>
+<path d="M345 610 C386 610 386 770 427 770" fill="none" stroke="#c58565" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="770" r="4" fill="#9a472b"/>
+<text x="443" y="767" text-anchor="start" fill="#9a472b" font-weight="700" font-size="21">A7</text>
+<text x="488" y="767" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Estimate direction</text>
+<text x="443" y="794" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Spliced and unspliced counts</text>
+<path d="M714 770h27m-6 -5l6 5 -6 5" fill="none" stroke="#9a472b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="777" text-anchor="start" fill="#282825" font-weight="400" font-size="20">A7.1 Fit RNA velocity → optional A7.2 Estimate fates</text>
+<path d="M345 610 C386 610 386 845 427 845" fill="none" stroke="#c58565" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="845" r="4" fill="#9a472b"/>
+<text x="443" y="842" text-anchor="start" fill="#9a472b" font-weight="700" font-size="21">A8</text>
+<text x="488" y="842" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Build an atlas</text>
+<text x="443" y="869" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Studies with matching genes</text>
+<path d="M714 845h27m-6 -5l6 5 -6 5" fill="none" stroke="#9a472b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="852" text-anchor="start" fill="#282825" font-weight="400" font-size="20">A8.1 Check genes → A8.2 Fit scVI → optional B1</text>
+<path d="M345 610 C386 610 386 920 427 920" fill="none" stroke="#c58565" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="920" r="4" fill="#9a472b"/>
+<text x="443" y="917" text-anchor="start" fill="#9a472b" font-weight="700" font-size="21">A9</text>
+<text x="488" y="917" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Find gene modules</text>
+<text x="443" y="944" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Counts within one type</text>
+<path d="M714 920h27m-6 -5l6 5 -6 5" fill="none" stroke="#9a472b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="927" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Select a population → find modules with Hotspot</text>
+<path d="M112 828 C151 828 151 1120 190 1120" fill="none" stroke="#68a39a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190" cy="1120" r="5" fill="#216760"/>
+<text x="269" y="1093" text-anchor="middle" fill="#216760" font-weight="700" font-size="36">B</text>
+<text x="269" y="1127" text-anchor="middle" fill="#282825" font-weight="700" font-size="22">Reuse atlas</text>
+<text x="269" y="1157" text-anchor="middle" fill="#58554e" font-weight="400" font-size="18">Coordinates,</text>
+<text x="269" y="1182" text-anchor="middle" fill="#58554e" font-weight="400" font-size="18">counts or labels</text>
+<path d="M345 1120 C386 1120 386 1000 427 1000" fill="none" stroke="#68a39a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="1000" r="4" fill="#216760"/>
+<text x="443" y="997" text-anchor="start" fill="#216760" font-weight="700" font-size="21">B1</text>
+<text x="488" y="997" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Check integration</text>
+<text x="443" y="1024" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">PCA, scVI and labels</text>
+<path d="M714 1000h27m-6 -5l6 5 -6 5" fill="none" stroke="#216760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="1007" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Compare batch mixing and rare types before and after</text>
+<path d="M345 1120 C386 1120 386 1080 427 1080" fill="none" stroke="#68a39a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="1080" r="4" fill="#216760"/>
+<text x="443" y="1077" text-anchor="start" fill="#216760" font-weight="700" font-size="21">B2</text>
+<text x="488" y="1077" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Predict labels</text>
+<text x="443" y="1104" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Reference and query counts</text>
+<path d="M714 1080h27m-6 -5l6 5 -6 5" fill="none" stroke="#216760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="1076" text-anchor="start" fill="#282825" font-weight="400" font-size="20">B2.1 Hold out query donors → refit reference and map</text>
+<text x="756" y="1105" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">With independent labels → optional B2.2 Validate predictions</text>
+<path d="M345 1120 C386 1120 386 1160 427 1160" fill="none" stroke="#68a39a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="1160" r="4" fill="#216760"/>
+<text x="443" y="1157" text-anchor="start" fill="#216760" font-weight="700" font-size="21">B3</text>
+<text x="488" y="1157" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Compare profiles</text>
+<text x="443" y="1184" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Shared counts, donors, stages</text>
+<path d="M714 1160h27m-6 -5l6 5 -6 5" fill="none" stroke="#216760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="1156" text-anchor="start" fill="#282825" font-weight="400" font-size="20">B3.1 Pool by donor → compare human and mouse types</text>
+<text x="756" y="1185" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">With matched stages → optional B3.2 Compare changes</text>
+<path d="M345 1120 C386 1120 386 1240 427 1240" fill="none" stroke="#68a39a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="1240" r="4" fill="#216760"/>
+<text x="443" y="1237" text-anchor="start" fill="#216760" font-weight="700" font-size="21">B4</text>
+<text x="488" y="1237" text-anchor="start" fill="#282825" font-weight="700" font-size="21">Compare trajectories</text>
+<text x="443" y="1264" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Shared genes and endpoints</text>
+<path d="M714 1240h27m-6 -5l6 5 -6 5" fill="none" stroke="#216760" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="1247" text-anchor="start" fill="#282825" font-weight="400" font-size="20">B4.1 Order each species → B4.2 Align using DTW</text>
+<path d="M112 828 C151 828 151 1440 190 1440" fill="none" stroke="#8099c3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="190" cy="1440" r="5" fill="#415d92"/>
+<text x="269" y="1413" text-anchor="middle" fill="#415d92" font-weight="700" font-size="36">C</text>
+<text x="269" y="1447" text-anchor="middle" fill="#282825" font-weight="700" font-size="22">Two species</text>
+<text x="269" y="1477" text-anchor="middle" fill="#58554e" font-weight="400" font-size="18">Separate atlases</text>
+<text x="269" y="1502" text-anchor="middle" fill="#58554e" font-weight="400" font-size="18">Native counts</text>
+<path d="M345 1440 C386 1440 386 1338 427 1338" fill="none" stroke="#8099c3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="1338" r="4" fill="#415d92"/>
+<text x="443" y="1335" text-anchor="start" fill="#415d92" font-weight="700" font-size="21">C1</text>
+<text x="488" y="1335" text-anchor="start" fill="#282825" font-weight="700" font-size="21">scVI</text>
+<text x="443" y="1362" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">One-to-one orthologs</text>
+<path d="M714 1338h27m-6 -5l6 5 -6 5" fill="none" stroke="#415d92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="1345" text-anchor="start" fill="#282825" font-weight="400" font-size="20">C1.1 Pair genes → C1.2 Fit</text>
+<path d="M1039 1338 C1065 1338 1065 1315 1091 1315" fill="none" stroke="#8099c3" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1091" cy="1315" r="3.8" fill="#415d92"/>
+<text x="1105" y="1322" text-anchor="start" fill="#282825" font-weight="400" font-size="20">B3   Expression</text>
+<path d="M1039 1338 C1065 1338 1065 1361 1091 1361" fill="none" stroke="#8099c3" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1091" cy="1361" r="3.8" fill="#415d92"/>
+<text x="1105" y="1368" text-anchor="start" fill="#282825" font-weight="400" font-size="20">B4   Trajectories</text>
+<path d="M345 1440 C386 1440 386 1440 427 1440" fill="none" stroke="#8099c3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="1440" r="4" fill="#415d92"/>
+<text x="443" y="1437" text-anchor="start" fill="#415d92" font-weight="700" font-size="21">C2</text>
+<text x="488" y="1437" text-anchor="start" fill="#282825" font-weight="700" font-size="21">SAMap</text>
+<text x="443" y="1464" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Sequences and Ensembl IDs</text>
+<path d="M714 1440h27m-6 -5l6 5 -6 5" fill="none" stroke="#415d92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="1435" text-anchor="start" fill="#282825" font-weight="400" font-size="19">C2.1 Prepare → C2.2 BLAST</text>
+<text x="756" y="1464" text-anchor="start" fill="#282825" font-weight="400" font-size="19">→ C2.3 Align cells</text>
+<path d="M1025 1440 C1049 1440 1049 1417 1074 1417" fill="none" stroke="#8099c3" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1074" cy="1417" r="3.8" fill="#415d92"/>
+<text x="1088" y="1424" text-anchor="start" fill="#282825" font-weight="400" font-size="20">C2.4a   Transfer labels</text>
+<path d="M1025 1440 C1049 1440 1049 1463 1074 1463" fill="none" stroke="#8099c3" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1074" cy="1463" r="3.8" fill="#415d92"/>
+<text x="1088" y="1470" text-anchor="start" fill="#282825" font-weight="400" font-size="20">C2.4b   Gene pairs</text>
+<path d="M345 1440 C386 1440 386 1542 427 1542" fill="none" stroke="#8099c3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="427" cy="1542" r="4" fill="#415d92"/>
+<text x="443" y="1539" text-anchor="start" fill="#415d92" font-weight="700" font-size="21">C3</text>
+<text x="488" y="1539" text-anchor="start" fill="#282825" font-weight="700" font-size="21">SATURN</text>
+<text x="443" y="1566" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">Protein vectors, labels, CUDA</text>
+<path d="M714 1542h27m-6 -5l6 5 -6 5" fill="none" stroke="#415d92" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="756" y="1549" text-anchor="start" fill="#282825" font-weight="400" font-size="20">C3.1 Check vectors → C3.2 Train → C3.3 Read activities</text>
+<rect x="17" y="785" width="145" height="86" rx="43" fill="#33332f"/>
+<text x="89" y="822" text-anchor="middle" fill="#fff" font-weight="700" font-size="23">Your data</text>
+<text x="89" y="849" text-anchor="middle" fill="#eae6dc" font-weight="400" font-size="17">Start here</text>
+<text x="36" y="1605" text-anchor="start" fill="#58554e" font-weight="400" font-size="18">B3 and B4 need matched human–mouse expression. Reuse C2.3 for either or both branches.</text>
 </svg>

@@ -8,6 +8,8 @@
 
 ![Sample processing and routes from annotated cells to specific research outputs](workflow_en.svg)
 
+Choose [A for one species](../README.md#route-a-en), [B to reuse an atlas](../README.md#resume-en) or [C to align species](../README.md#route-c-en). Curves show choices and arrows show execution order. Numbers 01–34 below refer to filenames. For example, C2.3 is notebook 29c. From there, choose 29d, 29e or both.
+
 <a id="inspect"></a>
 
 ## Inspect an existing H5AD
