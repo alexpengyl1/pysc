@@ -1,65 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="814" viewBox="0 0 1080 814" font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, sans-serif">
 <title>单细胞分析路径</title>
-<rect width="1080" height="814" fill="white"/>
-<path d="M0 3H1080" stroke="#142d42" stroke-width="6"/>
-<text x="32" y="50" font-size="29" fill="#142d42" font-weight="700">从原始样本到细胞注释</text>
-<text x="891" y="49" font-size="19" fill="#44596a" font-weight="400">pysc  /  01–34</text>
-<text x="32" y="101" font-size="20" fill="#006c68" font-weight="700">01</text>
-<text x="32" y="132" font-size="21" fill="#142d42" font-weight="600">读取样本</text>
-<text x="250" y="101" font-size="20" fill="#006c68" font-weight="700">02</text>
-<text x="250" y="132" font-size="21" fill="#142d42" font-weight="600">质控与聚类</text>
-<text x="550" y="101" font-size="20" fill="#006c68" font-weight="700">03 / 04</text>
-<text x="550" y="132" font-size="21" fill="#142d42" font-weight="600">可选整合</text>
-<text x="871" y="101" font-size="20" fill="#006c68" font-weight="700">05</text>
-<text x="871" y="132" font-size="21" fill="#142d42" font-weight="600">注释</text>
-<path d="M173 115h45m-8 -7l8 7 -8 7" fill="none" stroke="#718491" stroke-width="2"/>
-<path d="M469 115h45m-8 -7l8 7 -8 7" fill="none" stroke="#718491" stroke-width="2"/>
-<path d="M794 115h45m-8 -7l8 7 -8 7" fill="none" stroke="#718491" stroke-width="2"/>
-<text x="32" y="175" font-size="20" fill="#44596a" font-weight="400">每个研究、物种分别处理。无须校正批次时，从 02 直接到 05。</text>
-<path d="M32 199H1048" stroke="#142d42" stroke-width="2"/>
-<text x="32" y="234" font-size="19" fill="#006c68" font-weight="700">分析目的</text>
-<text x="344" y="234" font-size="19" fill="#006c68" font-weight="700">执行顺序</text>
-<text x="727" y="234" font-size="19" fill="#006c68" font-weight="700">主要结果</text>
-<path d="M32 252H1048" stroke="#cdd7db" stroke-width="1"/>
-<text x="32" y="283" font-size="20" fill="#142d42" font-weight="600">组成或差异表达</text>
-<text x="344" y="283" font-size="20" fill="#006c68" font-weight="600">05 → 06   /   05 → 07</text>
-<text x="727" y="283" font-size="19" fill="#44596a" font-weight="400">细胞比例或基因富集</text>
-<path d="M32 300H1048" stroke="#cdd7db" stroke-width="1"/>
-<text x="32" y="331" font-size="20" fill="#142d42" font-weight="600">调控或细胞通讯</text>
-<text x="344" y="331" font-size="20" fill="#006c68" font-weight="600">05 → 08a–c   /   09 或 10</text>
-<text x="727" y="331" font-size="19" fill="#44596a" font-weight="400">调控网络或配体受体对</text>
-<path d="M32 348H1048" stroke="#cdd7db" stroke-width="1"/>
-<text x="32" y="379" font-size="20" fill="#142d42" font-weight="600">单物种分化</text>
-<text x="344" y="379" font-size="20" fill="#006c68" font-weight="600">05 → 11 或 13 → 14</text>
-<text x="727" y="379" font-size="19" fill="#44596a" font-weight="400">拟时序或速度与命运概率</text>
-<path d="M32 396H1048" stroke="#142d42" stroke-width="1"/>
-<text x="32" y="427" font-size="20" fill="#142d42" font-weight="600">同物种图谱</text>
-<text x="344" y="427" font-size="20" fill="#006c68" font-weight="600">05 × n → 27</text>
-<text x="727" y="427" font-size="19" fill="#44596a" font-weight="400">跨研究的 scVI 坐标</text>
-<path d="M32 444H1048" stroke="#cdd7db" stroke-width="1"/>
-<text x="32" y="475" font-size="20" fill="#142d42" font-weight="600">新供体或 iPSC 映射</text>
-<text x="344" y="475" font-size="20" fill="#006c68" font-weight="600">05 × n → 27 → 28 → 31</text>
-<text x="727" y="475" font-size="19" fill="#44596a" font-weight="400">预测标签与留出验证</text>
-<path d="M32 492H1048" stroke="#cdd7db" stroke-width="1"/>
-<text x="32" y="523" font-size="20" fill="#142d42" font-weight="600">人鼠表达比较</text>
-<text x="344" y="523" font-size="20" fill="#006c68" font-weight="600">05 × 2 → 26 → 27 → 32 → 34</text>
-<text x="727" y="523" font-size="19" fill="#44596a" font-weight="400">细胞对应与基因变化</text>
-<path d="M32 540H1048" stroke="#cdd7db" stroke-width="1"/>
-<text x="32" y="571" font-size="20" fill="#142d42" font-weight="600">跨物种发育顺序</text>
-<text x="344" y="571" font-size="20" fill="#006c68" font-weight="600">05 × 2 → 26 → 27 → 33</text>
-<text x="727" y="571" font-size="19" fill="#44596a" font-weight="400">拟时序区间对应表</text>
-<path d="M32 588H1048" stroke="#142d42" stroke-width="1"/>
-<text x="32" y="619" font-size="20" fill="#142d42" font-weight="600">序列同源关系</text>
-<text x="344" y="619" font-size="20" fill="#006c68" font-weight="600">05 × 2 → 29a → 29b → 29c</text>
-<text x="727" y="619" font-size="19" fill="#44596a" font-weight="400">SAMap 联合图与模型</text>
-<path d="M32 636H1048" stroke="#cdd7db" stroke-width="1"/>
-<text x="32" y="667" font-size="20" fill="#142d42" font-weight="600">映射与基因对</text>
-<text x="344" y="667" font-size="20" fill="#006c68" font-weight="600">29c → 29d   /   29c → 29e</text>
-<text x="727" y="667" font-size="19" fill="#44596a" font-weight="400">标签支持度或候选基因对</text>
-<path d="M32 684H1048" stroke="#cdd7db" stroke-width="1"/>
-<text x="32" y="715" font-size="20" fill="#142d42" font-weight="600">蛋白向量整合</text>
-<text x="344" y="715" font-size="20" fill="#006c68" font-weight="600">05 × 2 → 30</text>
-<text x="727" y="715" font-size="19" fill="#44596a" font-weight="400">SATURN 宏基因与低维坐标</text>
-<path d="M32 732H1048" stroke="#142d42" stroke-width="2"/>
-<text x="32" y="775" font-size="18" fill="#44596a" font-weight="400">× n 表示多份输入，斜线表示任选一条路线。22 多组学与 25 甲基化使用独立输入。</text>
+<rect width="1080" height="814" fill="#f7f5ef"/>
+<path d="M0 3H1080" stroke="#292723" stroke-width="2"/>
+<text x="32" y="50" font-size="29" fill="#292723" font-weight="700">从原始样本到细胞注释</text>
+<text x="891" y="49" font-size="19" fill="#58554e" font-weight="400">pysc  /  01–34</text>
+<text x="32" y="101" font-size="20" fill="#994426" font-weight="700">01</text>
+<text x="32" y="132" font-size="21" fill="#292723" font-weight="600">读取样本</text>
+<text x="250" y="101" font-size="20" fill="#994426" font-weight="700">02</text>
+<text x="250" y="132" font-size="21" fill="#292723" font-weight="600">质控与聚类</text>
+<text x="550" y="101" font-size="20" fill="#994426" font-weight="700">03 / 04</text>
+<text x="550" y="132" font-size="21" fill="#292723" font-weight="600">可选整合</text>
+<text x="871" y="101" font-size="20" fill="#994426" font-weight="700">05</text>
+<text x="871" y="132" font-size="21" fill="#292723" font-weight="600">注释</text>
+<path d="M173 115h45m-8 -7l8 7 -8 7" fill="none" stroke="#837c72" stroke-width="2"/>
+<path d="M469 115h45m-8 -7l8 7 -8 7" fill="none" stroke="#837c72" stroke-width="2"/>
+<path d="M794 115h45m-8 -7l8 7 -8 7" fill="none" stroke="#837c72" stroke-width="2"/>
+<text x="32" y="175" font-size="20" fill="#58554e" font-weight="400">每个研究、物种分别处理。无须校正批次时，从 02 直接到 05。</text>
+<path d="M32 199H1048" stroke="#292723" stroke-width="2"/>
+<text x="32" y="234" font-size="19" fill="#994426" font-weight="700">分析目的</text>
+<text x="344" y="234" font-size="19" fill="#994426" font-weight="700">执行顺序</text>
+<text x="727" y="234" font-size="19" fill="#994426" font-weight="700">主要结果</text>
+<path d="M32 252H1048" stroke="#d9d4ca" stroke-width="1"/>
+<text x="32" y="283" font-size="20" fill="#292723" font-weight="600">组成或差异表达</text>
+<text x="344" y="283" font-size="20" fill="#994426" font-weight="600">05 → 06   /   05 → 07</text>
+<text x="727" y="283" font-size="19" fill="#58554e" font-weight="400">细胞比例或基因富集</text>
+<path d="M32 300H1048" stroke="#d9d4ca" stroke-width="1"/>
+<text x="32" y="331" font-size="20" fill="#292723" font-weight="600">调控或细胞通讯</text>
+<text x="344" y="331" font-size="20" fill="#994426" font-weight="600">05 → 08a–c   /   09 或 10</text>
+<text x="727" y="331" font-size="19" fill="#58554e" font-weight="400">调控网络或配体受体对</text>
+<path d="M32 348H1048" stroke="#d9d4ca" stroke-width="1"/>
+<text x="32" y="379" font-size="20" fill="#292723" font-weight="600">单物种分化</text>
+<text x="344" y="379" font-size="20" fill="#994426" font-weight="600">05 → 11 或 13 → 14</text>
+<text x="727" y="379" font-size="19" fill="#58554e" font-weight="400">拟时序或速度与命运概率</text>
+<path d="M32 396H1048" stroke="#292723" stroke-width="1"/>
+<text x="32" y="427" font-size="20" fill="#292723" font-weight="600">同物种图谱</text>
+<text x="344" y="427" font-size="20" fill="#994426" font-weight="600">05 × n → 27</text>
+<text x="727" y="427" font-size="19" fill="#58554e" font-weight="400">跨研究的 scVI 坐标</text>
+<path d="M32 444H1048" stroke="#d9d4ca" stroke-width="1"/>
+<text x="32" y="475" font-size="20" fill="#292723" font-weight="600">新供体或 iPSC 映射</text>
+<text x="344" y="475" font-size="20" fill="#994426" font-weight="600">05 × n → 27 → 28 → 31</text>
+<text x="727" y="475" font-size="19" fill="#58554e" font-weight="400">预测标签与留出验证</text>
+<path d="M32 492H1048" stroke="#d9d4ca" stroke-width="1"/>
+<text x="32" y="523" font-size="20" fill="#292723" font-weight="600">人鼠表达比较</text>
+<text x="344" y="523" font-size="20" fill="#994426" font-weight="600">05 × 2 → 26 → 27 → 32 → 34</text>
+<text x="727" y="523" font-size="19" fill="#58554e" font-weight="400">细胞对应与基因变化</text>
+<path d="M32 540H1048" stroke="#d9d4ca" stroke-width="1"/>
+<text x="32" y="571" font-size="20" fill="#292723" font-weight="600">跨物种发育顺序</text>
+<text x="344" y="571" font-size="20" fill="#994426" font-weight="600">05 × 2 → 26 → 27 → 33</text>
+<text x="727" y="571" font-size="19" fill="#58554e" font-weight="400">拟时序区间对应表</text>
+<path d="M32 588H1048" stroke="#292723" stroke-width="1"/>
+<text x="32" y="619" font-size="20" fill="#292723" font-weight="600">序列同源关系</text>
+<text x="344" y="619" font-size="20" fill="#994426" font-weight="600">05 × 2 → 29a → 29b → 29c</text>
+<text x="727" y="619" font-size="19" fill="#58554e" font-weight="400">SAMap 联合图与模型</text>
+<path d="M32 636H1048" stroke="#d9d4ca" stroke-width="1"/>
+<text x="32" y="667" font-size="20" fill="#292723" font-weight="600">映射与基因对</text>
+<text x="344" y="667" font-size="20" fill="#994426" font-weight="600">29c → 29d   /   29c → 29e</text>
+<text x="727" y="667" font-size="19" fill="#58554e" font-weight="400">标签支持度或候选基因对</text>
+<path d="M32 684H1048" stroke="#d9d4ca" stroke-width="1"/>
+<text x="32" y="715" font-size="20" fill="#292723" font-weight="600">蛋白向量整合</text>
+<text x="344" y="715" font-size="20" fill="#994426" font-weight="600">05 × 2 → 30</text>
+<text x="727" y="715" font-size="19" fill="#58554e" font-weight="400">SATURN 宏基因与低维坐标</text>
+<path d="M32 732H1048" stroke="#292723" stroke-width="2"/>
+<text x="32" y="775" font-size="18" fill="#58554e" font-weight="400">× n 表示多份输入，斜线表示任选一条路线。22 多组学与 25 甲基化使用独立输入。</text>
 </svg>

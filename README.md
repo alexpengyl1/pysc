@@ -1,22 +1,39 @@
-# pysc
+<p align="center">
+  <a href="#分析流程"><strong>中文</strong></a>　 · 　<a href="#workflow"><strong>English</strong></a>　 · 　<a href="notebooks">Notebooks</a>　 · 　<a href="templates">Python</a>　 · 　<a href="SKILL.md">Skill</a>
+</p>
 
-[中文分析流程](#分析流程) · [English workflow](#workflow) · [SKILL.md](SKILL.md)
+<a href="#分析流程"><img src="docs/cover.svg" width="100%" alt="pysc · Python workflows for cell atlases · scArches UMAP of 480 simulated cells"></a>
 
-## 中文
+<a id="中文"></a>
 
-Yueling Peng 整理的 pysc 提供单细胞分析的 [Jupyter Notebook](notebooks)、[Spyder 脚本](templates) 和 [AI skill](SKILL.md)。每个模板在顶部集中设置参数，结果按步骤保存在 `results/`，并记录运行环境、参数和软件版本。
+## 分析流程
 
-### 分析流程
+从一份 10x 计数矩阵开始，完成质控、聚类和细胞注释。已有注释数据，可以直接比较样本、映射新供体，或研究两个物种的细胞对应关系。
+
+**[快速开始](#快速开始)**　 · 　[步骤总表](#步骤总表)　 · 　[每一步详解](#每一步详解)　 · 　[结果图集](docs/figure_gallery.zh-CN.md)　 · 　[安装 Skill](#skill-zh)
+
+| 手头的数据 | 从这里开始 |
+| :--- | :--- |
+| 原始 10x 数据 | [01 读取](notebooks/01_read_data.ipynb) → [02 质控与聚类](notebooks/02_qc_cluster.ipynb) → [05 注释](notebooks/05_annotate.ipynb) |
+| 多批次样本 | 需要校正时，在 02 和 05 之间选 [03 Harmony / BBKNN](notebooks/03_integrate_harmony_bbknn.ipynb) 或 [04 scVI](notebooks/04_integrate_scvi.ipynb) |
+| 已注释的细胞 | [06 组成](notebooks/06_composition_sccoda.ipynb) · [07 差异与富集](notebooks/07_de_gsea_gseapy.ipynb) · [10 通讯](notebooks/10_ccc_liana.ipynb) · [11 轨迹](notebooks/11_trajectory_palantir.ipynb) |
+| 多份图谱 | [27 建图](docs/figure_gallery.zh-CN.md#step-27) · [28 映射](docs/figure_gallery.zh-CN.md#step-28) · [29 跨物种对齐](docs/samap.md) · [31 评估](docs/figure_gallery.zh-CN.md#step-31) |
+
+### 从结果图选分析
+
+| 哪些细胞靠得近？ | 哪些细胞群相互对应？ |
+| :---: | :---: |
+| [<img src="docs/gallery/demo/29c_umap_species.png" width="350" alt="SAMap umap_species">](docs/figure_gallery.zh-CN.md#step-29c) | [<img src="docs/gallery/demo/29d_correspondence.png" width="350" alt="SAMap correspondence">](docs/figure_gallery.zh-CN.md#step-29d) |
+| 29c · 联合 UMAP | 29d · 对应分数 |
+
+两图均为模拟数据。点击图片对照论文原图与绘图代码。　[scVI](docs/figure_gallery.zh-CN.md#step-27) · [SATURN](docs/figure_gallery.zh-CN.md#step-30) · [DTW](docs/figure_gallery.zh-CN.md#step-33)
+
+<details>
+<summary><strong>完整流程图与输入文件</strong></summary>
 
 **第一次分析从 01 开始。已有注释数据，直接按问题选一行。** 选择 03 或 04 做批次校正时，先确认技术批次与疾病、组织或发育阶段能区分。不同研究和不同图谱分别使用独立项目目录。
 
 ![从 01 到 05 的主线及从注释数据出发的可选分析路径](docs/workflow_zh.svg)
-
-**[跨物种图谱结果图集 · 26–34](docs/figure_gallery.zh-CN.md)** 按问题找 Notebook、模拟图和论文原图。下方左图显示细胞位置，右图汇总细胞群对应分数。两图均为模拟数据。
-
-[<img src="docs/gallery/demo/29c_umap_species.png" width="350" alt="SAMap umap_species">](docs/figure_gallery.zh-CN.md#step-29c) [<img src="docs/gallery/demo/29d_correspondence.png" width="350" alt="SAMap correspondence">](docs/figure_gallery.zh-CN.md#step-29d)
-
-[步骤与环境](#步骤总表) · [各步输入输出](#每一步详解) · [数据约定](#数据约定) · [人鼠造血实例](docs/atlas.md) · [SAMap 分步指南](docs/samap.md)
 
 #### 先确认从哪个文件接着做
 
@@ -28,7 +45,11 @@ Yueling Peng 整理的 pysc 提供单细胞分析的 [Jupyter Notebook](notebook
 | 多份原物种 05 | 同物种从 27 开始。人鼠比较选 26、29a 或 30 | 保留全基因 log1p 和原始 counts。先核对 [ID、供体和阶段字段](docs/atlas.md)。 |
 | RNA + ATAC 或甲基化 | 22 或 25 | 直接从相应测定数据开始。 |
 
-#### 人鼠图谱怎么选路线
+</details>
+
+[人鼠造血实例](docs/atlas.md) · [SAMap 分步指南](docs/samap.md) · [数据约定](#数据约定)
+
+### 人鼠图谱怎么选路线
 
 - **比较细胞和表达。** 用 [26](docs/figure_gallery.zh-CN.md#step-26) 建立一对一同源基因子集，[27](docs/figure_gallery.zh-CN.md#step-27) 训练联合 scVI。检查 [31](docs/figure_gallery.zh-CN.md#step-31) 的分离度与批次指标后，用 [32](docs/figure_gallery.zh-CN.md#step-32) 比较相同发育窗口的供体表达。研究发育顺序再跑 [33](docs/figure_gallery.zh-CN.md#step-33)。[34](docs/figure_gallery.zh-CN.md#step-34) 读取 32 的表达表，需结合生物学标志和 33 的结果手动设定阶段。
 - **映射新供体或 iPSC。** 把参考与查询都纳入 [27](docs/figure_gallery.zh-CN.md#step-27)，在 [28](docs/figure_gallery.zh-CN.md#step-28) 的 `HOLDOUT` 列出全部查询供体。28 从 counts 重新训练独立参考。[31](docs/figure_gallery.zh-CN.md#step-31) 完整运行需要 27 的图谱和 28 的预测表。没有查询时跳过 31 的留出评估块，单独执行末尾的日志块。
@@ -42,35 +63,38 @@ Yueling Peng 整理的 pysc 提供单细胞分析的 [Jupyter Notebook](notebook
 | [29d 标签转移](notebooks/29d_samap_transfer.ipynb) | 29c 模型，可选 32 相关性 | 方向性分数、细胞标签、分类概率与拒识 · [看图](docs/figure_gallery.zh-CN.md#step-29d) |
 | [29e 基因对](notebooks/29e_samap_gene_pairs.ipynb) | 29c 模型、两侧细胞类型，可选 26 同源表 | 候选标志基因对与替代伙伴 · [看图](docs/figure_gallery.zh-CN.md#step-29e) |
 
-### 步骤总表
+<a id="步骤总表"></a>
+
+<details>
+<summary><strong>步骤总表</strong></summary>
 
 | 步骤 | 模板 | conda 环境 | 做什么 |
 |---|---|---|---|
-| 01 | `01_read_data` | sc-core | 读取 10x 数据，合并样本，加入样本分组信息 |
-| 02 | `02_qc_cluster` | sc-core | 质控、去双细胞、标准化、高变基因、PCA、Leiden 聚类、UMAP、marker |
-| 03 | `03_integrate_harmony_bbknn` | sc-core | 多样本整合：Harmony / BBKNN / ingest |
-| 04 | `04_integrate_scvi` | sc-scvi | scVI / scANVI 整合 + scib-metrics 评估 |
-| 05 | `05_annotate` | sc-core | marker 手动注释 + CellTypist 自动注释 |
-| 06 | `06_composition_sccoda` | sc-sccoda | 细胞组成变化（scCODA） |
-| 07 | `07_de_gsea_gseapy` | gseapy | 条件间差异基因 + GSEA prerank + Enrichr |
-| 08 | `08a` → `08b_pyscenic` → `08c` | sc-core → pyscenic → sc-core | 转录因子调控网络（pySCENIC） |
-| 09 | `09_ccc_cellphonedb` | cpdb | 细胞通讯（CellPhoneDB v5） |
-| 10 | `10_ccc_liana` | liana | 细胞通讯多方法共识（LIANA+） |
-| 11 | `11_trajectory_palantir` | sc-palantir | 拟时序、分化潜能、命运概率（Palantir） |
-| 12 | `12_embedding_phate` | sc-core | PHATE 降维可视化 |
-| 13 | `13_velocity_scvelo` | sc-velo | RNA velocity（scVelo） |
-| 14 | `14_fate_cellrank` | sc-palantir / sc-velo | 终末状态、命运概率、谱系驱动基因（CellRank） |
-| 15 | `15_cnv_infercnvpy` | sc-core | 拷贝数变异推断，区分恶性/正常细胞 |
-| 16 | `16_impute_magic` | sc-core | MAGIC 表达插补 |
-| 17 | `17_drug2cell` | sc-core | 细胞类型特异的药物靶点信号 |
-| 18 | `18_tcr_bcr_scirpy` | sc-multi | TCR / BCR 免疫受体库（Scirpy） |
-| 19 | `19_modules_hotspot` | sc-core | 细胞类型内的基因模块（Hotspot） |
-| 20 | `20_disease_scdrs` | sc-core | GWAS 疾病相关细胞（scDRS） |
-| 21 | `21a` → `21_metabolism_scfea.sh` | sc-core → scFEA | 代谢通量（scFEA） |
-| 22 | `22_multiome_muon` | sc-multi | 10x Multiome RNA + ATAC 整合（muon、MOFA+、WNN） |
-| 23 | `23_metacells` | sc-metacell | 元细胞（metacells） |
-| 24 | `24_grn_celloracle` | Docker | 按细胞群构建 GRN（CellOracle） |
-| 25 | `25_methylation_scage` | sc-core | 单细胞甲基化表观年龄（scAge，非转录组） |
+| 01 | [`01_read_data`](notebooks/01_read_data.ipynb) | sc-core | 读取 10x 数据，合并样本，加入样本分组信息 |
+| 02 | [`02_qc_cluster`](notebooks/02_qc_cluster.ipynb) | sc-core | 质控、去双细胞、标准化、高变基因、PCA、Leiden 聚类、UMAP、marker |
+| 03 | [`03_integrate_harmony_bbknn`](notebooks/03_integrate_harmony_bbknn.ipynb) | sc-core | 多样本整合：Harmony / BBKNN / ingest |
+| 04 | [`04_integrate_scvi`](notebooks/04_integrate_scvi.ipynb) | sc-scvi | scVI / scANVI 整合 + scib-metrics 评估 |
+| 05 | [`05_annotate`](notebooks/05_annotate.ipynb) | sc-core | marker 手动注释 + CellTypist 自动注释 |
+| 06 | [`06_composition_sccoda`](notebooks/06_composition_sccoda.ipynb) | sc-sccoda | 细胞组成变化（scCODA） |
+| 07 | [`07_de_gsea_gseapy`](notebooks/07_de_gsea_gseapy.ipynb) | gseapy | 条件间差异基因 + GSEA prerank + Enrichr |
+| 08 | [`08a`](notebooks/08a_export_for_scenic.ipynb) → [`08b_pyscenic`](notebooks/08b_pyscenic.ipynb) → [`08c`](notebooks/08c_scenic_plot.ipynb) | sc-core → pyscenic → sc-core | 转录因子调控网络（pySCENIC） |
+| 09 | [`09_ccc_cellphonedb`](notebooks/09_ccc_cellphonedb.ipynb) | cpdb | 细胞通讯（CellPhoneDB v5） |
+| 10 | [`10_ccc_liana`](notebooks/10_ccc_liana.ipynb) | liana | 细胞通讯多方法共识（LIANA+） |
+| 11 | [`11_trajectory_palantir`](notebooks/11_trajectory_palantir.ipynb) | sc-palantir | 拟时序、分化潜能、命运概率（Palantir） |
+| 12 | [`12_embedding_phate`](notebooks/12_embedding_phate.ipynb) | sc-core | PHATE 降维可视化 |
+| 13 | [`13_velocity_scvelo`](notebooks/13_velocity_scvelo.ipynb) | sc-velo | RNA velocity（scVelo） |
+| 14 | [`14_fate_cellrank`](notebooks/14_fate_cellrank.ipynb) | sc-palantir / sc-velo | 终末状态、命运概率、谱系驱动基因（CellRank） |
+| 15 | [`15_cnv_infercnvpy`](notebooks/15_cnv_infercnvpy.ipynb) | sc-core | 拷贝数变异推断，区分恶性/正常细胞 |
+| 16 | [`16_impute_magic`](notebooks/16_impute_magic.ipynb) | sc-core | MAGIC 表达插补 |
+| 17 | [`17_drug2cell`](notebooks/17_drug2cell.ipynb) | sc-core | 细胞类型特异的药物靶点信号 |
+| 18 | [`18_tcr_bcr_scirpy`](notebooks/18_tcr_bcr_scirpy.ipynb) | sc-multi | TCR / BCR 免疫受体库（Scirpy） |
+| 19 | [`19_modules_hotspot`](notebooks/19_modules_hotspot.ipynb) | sc-core | 细胞类型内的基因模块（Hotspot） |
+| 20 | [`20_disease_scdrs`](notebooks/20_disease_scdrs.ipynb) | sc-core | GWAS 疾病相关细胞（scDRS） |
+| 21 | [`21a`](notebooks/21a_export_for_scfea.ipynb) → `21_metabolism_scfea.sh` | sc-core → scFEA | 代谢通量（scFEA） |
+| 22 | [`22_multiome_muon`](notebooks/22_multiome_muon.ipynb) | sc-multi | 10x Multiome RNA + ATAC 整合（muon、MOFA+、WNN） |
+| 23 | [`23_metacells`](notebooks/23_metacells.ipynb) | sc-metacell | 元细胞（metacells） |
+| 24 | [`24_grn_celloracle`](notebooks/24_grn_celloracle.ipynb) | Docker | 按细胞群构建 GRN（CellOracle） |
+| 25 | [`25_methylation_scage`](notebooks/25_methylation_scage.ipynb) | sc-core | 单细胞甲基化表观年龄（scAge，非转录组） |
 | 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | 审计一对一直系同源基因 · [看图](docs/figure_gallery.zh-CN.md#step-26) |
 | 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | 同物种或人鼠联合图谱 · [看图](docs/figure_gallery.zh-CN.md#step-27) |
 | 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | 固定参考图谱与查询映射 · [看图](docs/figure_gallery.zh-CN.md#step-28) |
@@ -81,10 +105,11 @@ Yueling Peng 整理的 pysc 提供单细胞分析的 [Jupyter Notebook](notebook
 | 33 | [`33_trajectory_alignment`](notebooks/33_trajectory_alignment.ipynb) | sc-atlas | 独立拟时序与动态时间规整 · [看图](docs/figure_gallery.zh-CN.md#step-33) |
 | 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | 保守与分化的基因程序 · [看图](docs/figure_gallery.zh-CN.md#step-34) |
 
+</details>
 
 ### 每一步详解
 
-点开每一步，可以看到这份代码做什么、输入、输出、怎么解读。模板文件开头是对应的英文说明。
+展开 01–25 查看输入、输出和解读。26–34 见[图谱分析图集](docs/figure_gallery.zh-CN.md)。
 
 <details>
 <summary><b>01 读取单细胞数据并合并样本</b></summary>
@@ -1076,7 +1101,10 @@ conda activate scFEA && bash 21_metabolism_scfea.sh（课程 ps27）
 
 </details>
 
-### 文件结构
+<a id="文件结构"></a>
+
+<details>
+<summary><strong>文件结构</strong></summary>
 
 ```
 pysc/
@@ -1087,6 +1115,8 @@ pysc/
 ├── notebooks/         01–34 步骤模板的 Jupyter 版本（.ipynb，kernel 已预设为对应环境名）
 └── tests/             make_test_data.py（生成测试数据）、run_all_tests.py（批量测试）、run_tests.command（Mac）
 ```
+
+</details>
 
 ### 快速开始
 
@@ -1121,7 +1151,12 @@ my_project/
 
 **5. 运行**：从项目文件夹打开 notebook，只改顶部参数块（路径、物种、阈值、细胞类型名），从上到下逐块运行。
 
-### conda 环境
+### 运行与配置
+
+<a id="conda-环境"></a>
+
+<details>
+<summary><strong>conda 环境</strong></summary>
 
 为什么要分这么多环境：pySCENIC 需要 Python 3.7；scVI 依赖 PyTorch；scCODA 依赖 TensorFlow；scVelo、LIANA、scFEA 需要固定旧版本的包。全装在一个环境里，包之间会互相降级。
 
@@ -1146,7 +1181,12 @@ my_project/
 
 Apple Silicon（M 芯片）Mac：pyscenic 环境可能需要加 `CONDA_SUBDIR=osx-64`，CellOracle 的 Docker 需要加 `--platform linux/amd64`。详见 `SKILL.md`。
 
-### 输出规范（FAIR）
+</details>
+
+<a id="输出规范fair"></a>
+
+<details>
+<summary><strong>输出规范（FAIR）</strong></summary>
 
 每个步骤运行后都会生成：
 ```
@@ -1160,7 +1200,12 @@ results/02_qc_cluster/
 - 文件名格式为 `<步骤号>_<内容>_<分组>.<扩展名>`，只用小写英文、数字和下划线，文件单独拷走也能看出来自哪一步。
 - 表格用 CSV，单细胞对象用 h5ad / h5mu（开放格式，R 和 Python 都能读）；随机步骤固定 SEED。
 
-### 数据约定
+</details>
+
+<a id="数据约定"></a>
+
+<details>
+<summary><strong>数据约定</strong></summary>
 
 ![AnnData 对象变化](docs/anndata_zh.svg)
 
@@ -1172,13 +1217,25 @@ results/02_qc_cluster/
 
 ![各工具读取的矩阵](docs/matrix_zh.svg)
 
-### 物种
+</details>
+
+<a id="物种"></a>
+
+<details>
+<summary><strong>物种</strong></summary>
 
 - 小鼠线粒体基因前缀是 `mt-`，人是 `MT-`。
 - **只支持人类基因名**：CellPhoneDB、drug2cell、scFEA 默认文件。小鼠数据要先用同源基因表（Ensembl BioMart）转换，09 里有转换代码块，不能简单把基因名转成大写。
 - 有小鼠选项：LIANA（`mouseconsensus`）、GSEApy（`organism="Mouse"`）、pySCENIC（mm10 数据库）、CellOracle、scDRS。
 
-### 安装为 skill（Claude / Codex）
+</details>
+
+<a id="skill-zh"></a>
+
+<a id="安装为-skillclaude--codex"></a>
+
+<details>
+<summary><strong>安装为 skill（Claude / Codex）</strong></summary>
 
 skill 就是这个文件夹本身（`SKILL.md` 在根目录）。clone 到对应的 skills 文件夹即可，文件夹名用 `pysc`。
 
@@ -1204,7 +1261,12 @@ zip -r pysc.zip pysc -x "pysc/.git/*"
 
 安装后重启 Claude Code / Codex，直接说“用 pysc 做单细胞质控”或“跑 CellPhoneDB”即可调用。
 
-### skill 会做什么
+</details>
+
+<a id="skill-会做什么"></a>
+
+<details>
+<summary><strong>skill 会做什么</strong></summary>
 
 按上面的方法安装后，让它“做单细胞质控”“跑 CellPhoneDB”时，它会：
 1. 告诉你这一步需要哪个环境、怎么创建；
@@ -1214,7 +1276,12 @@ zip -r pysc.zip pysc -x "pysc/.git/*"
 
 ![skill 工作流程](docs/skill_zh.svg)
 
-### 测试
+</details>
+
+<a id="测试"></a>
+
+<details>
+<summary><strong>测试</strong></summary>
 
 [29a–e 合成数据验证](docs/samap.md#tests)需要先准备固定版本的搜索脚本。
 
@@ -1228,6 +1295,8 @@ python run_all_tests.py 05 07     # 只测某几步
 ```
 Mac 上也可以直接双击 `tests/run_tests.command`。需要外部大数据的步骤（cisTarget 数据库、loom、VDJ、Multiome、GTF、scAge 数据）缺文件时会自动跳过；CellOracle 需要在 Docker 里手动测。
 
+</details>
+
 ### 已知问题
 
 - scanpy 1.10.2 搭配 harmonypy ≥ 0.1 时 `harmony_integrate` 会报错，需要固定 `harmonypy==0.0.10`。
@@ -1237,25 +1306,44 @@ Mac 上也可以直接双击 `tests/run_tests.command`。需要外部大数据�
 
 ### 致谢
 
+**pysc** · Yueling Peng
+
 模板由我根据学习的 Python 单细胞课程中提供的代码总结整理。各分析方法的版权和引用归原作者所有，发表时请引用对应工具的原始论文（scanpy、Harmony、scVI、CellTypist、scCODA、GSEApy、pySCENIC、CellPhoneDB、LIANA、Palantir、scVelo、CellRank、inferCNVpy、MAGIC、drug2cell、Scirpy、Hotspot、scDRS、scFEA、muon、metacells、CellOracle、scAge 等）。
+
+[返回顶部](#分析流程)　 · 　[English](#workflow)
 
 ---
 
-## English
+<a id="english"></a>
 
-Curated by Yueling Peng, pysc provides [Jupyter notebooks](notebooks), [Spyder scripts](templates) and an [AI skill](SKILL.md) for single-cell analysis. Edit the parameters at the top. Each step records outputs, settings and package versions under `results/`.
+## Workflow
 
-### Workflow
+Start with 10x counts to cluster and annotate cells. With annotated samples, compare conditions, map new donors or identify corresponding populations across species.
+
+**[Quick start](#quick-start)** · [All steps](#steps) · [Figure gallery](docs/figure_gallery.md) · [Install the skill](#skill-en)
+
+| Your data | Start here |
+| :--- | :--- |
+| Raw 10x counts | [01 Import](notebooks/01_read_data.ipynb) → [02 QC and clustering](notebooks/02_qc_cluster.ipynb) → [05 Annotation](notebooks/05_annotate.ipynb) |
+| Multiple batches | If needed, insert [03 Harmony / BBKNN](notebooks/03_integrate_harmony_bbknn.ipynb) or [04 scVI](notebooks/04_integrate_scvi.ipynb) between 02 and 05 |
+| Annotated cells | [06 Composition](notebooks/06_composition_sccoda.ipynb) · [07 DE and enrichment](notebooks/07_de_gsea_gseapy.ipynb) · [10 Communication](notebooks/10_ccc_liana.ipynb) · [11 Trajectory](notebooks/11_trajectory_palantir.ipynb) |
+| Multiple atlases | [27 Build](docs/figure_gallery.md#step-27) · [28 Map](docs/figure_gallery.md#step-28) · [29 Align species](docs/samap.md) · [31 Evaluate](docs/figure_gallery.md#step-31) |
+
+### Explore the results
+
+| Which cells are neighbors? | Which populations match? |
+| :---: | :---: |
+| [<img src="docs/gallery/demo/29c_umap_species.png" width="350" alt="SAMap umap_species">](docs/figure_gallery.md#step-29c) | [<img src="docs/gallery/demo/29d_correspondence.png" width="350" alt="SAMap correspondence">](docs/figure_gallery.md#step-29d) |
+| 29c · Joint UMAP | 29d · Mapping scores |
+
+Both plots use simulated data. Select a plot for code and published examples.　[scVI](docs/figure_gallery.md#step-27) · [SATURN](docs/figure_gallery.md#step-30) · [DTW](docs/figure_gallery.md#step-33)
+
+<details>
+<summary><strong>Full workflow and input files</strong></summary>
 
 **Start at 01 for raw RNA data. With annotated cells, choose one row by question.** Before using 03 or 04, check that batch can be distinguished from disease, tissue and stage. Keep separate project directories for different studies and atlas runs.
 
 ![Sample processing and routes from annotated cells to specific research outputs](docs/workflow_en.svg)
-
-**[Cross-species figure gallery · 26–34](docs/figure_gallery.md)** Find notebooks, simulations and published examples. The simulated views show cell positions and population scores.
-
-[<img src="docs/gallery/demo/29c_umap_species.png" width="350" alt="SAMap umap_species">](docs/figure_gallery.md#step-29c) [<img src="docs/gallery/demo/29d_correspondence.png" width="350" alt="SAMap correspondence">](docs/figure_gallery.md#step-29d)
-
-[Steps and environments](#steps) · [Quick start](#quick-start) · [Hematopoiesis example](docs/atlas.md) · [SAMap guide](docs/samap.md)
 
 #### Choose the next input
 
@@ -1267,7 +1355,11 @@ Curated by Yueling Peng, pysc provides [Jupyter notebooks](notebooks), [Spyder s
 | Multiple native 05 files | 27 within species, 26, 29a or 30 across species | Retain full-gene log expression and raw counts. Check [gene IDs, donors and stages](docs/atlas.md). |
 | Multiome or methylation | 22 or 25 | Start from the corresponding assay directly. |
 
-#### Choose an atlas analysis
+</details>
+
+[Hematopoiesis example](docs/atlas.md) · [SAMap walkthrough](docs/samap.md) · [Data contract](#data-contract)
+
+### Choose an atlas analysis
 
 - **Expression comparisons.** Build a shared subset with [26](docs/figure_gallery.md#step-26) and a joint scVI atlas with [27](docs/figure_gallery.md#step-27). Review batch mixing and cell separation in [31](docs/figure_gallery.md#step-31). Compare donor profiles within matched windows in [32](docs/figure_gallery.md#step-32). For developmental order add [33](docs/figure_gallery.md#step-33). Step [34](docs/figure_gallery.md#step-34) reads 32 profiles and requires manual selection of windows using developmental landmarks and 33.
 - **New donors or iPSC.** Include reference and query files in [27](docs/figure_gallery.md#step-27). List all query donors in [28](docs/figure_gallery.md#step-28)'s `HOLDOUT`. Step 28 fits a separate reference from counts. The full [31](docs/figure_gallery.md#step-31) workflow reads both the 27 atlas and 28 predictions. Without a query skip the holdout block and run the final logging block separately.
@@ -1281,35 +1373,38 @@ Curated by Yueling Peng, pysc provides [Jupyter notebooks](notebooks), [Spyder s
 | [29d Transfer](notebooks/29d_samap_transfer.ipynb) | 29c and optional 32 correlations | Directional scores, labels, probabilities and rejection · [Figures](docs/figure_gallery.md#step-29d) |
 | [29e Gene pairs](notebooks/29e_samap_gene_pairs.ipynb) | 29c, cell types and optional 26 pairs | Marker pairs and alternative partners · [Figures](docs/figure_gallery.md#step-29e) |
 
-### Steps
+<a id="steps"></a>
+
+<details>
+<summary><strong>Steps</strong></summary>
 
 | Step | Template | Conda env | What it does |
 |---|---|---|---|
-| 01 | `01_read_data` | sc-core | Read 10x data, merge samples, attach sample metadata |
-| 02 | `02_qc_cluster` | sc-core | QC, doublet removal, normalisation, HVGs, PCA, Leiden, UMAP, markers |
-| 03 | `03_integrate_harmony_bbknn` | sc-core | Integration: Harmony / BBKNN / ingest |
-| 04 | `04_integrate_scvi` | sc-scvi | scVI / scANVI integration + scib-metrics benchmark |
-| 05 | `05_annotate` | sc-core | Manual marker annotation + CellTypist |
-| 06 | `06_composition_sccoda` | sc-sccoda | Cell-type composition changes (scCODA) |
-| 07 | `07_de_gsea_gseapy` | gseapy | Differential expression + GSEA prerank + Enrichr |
-| 08 | `08a` → `08b_pyscenic` → `08c` | sc-core → pyscenic → sc-core | TF regulons (pySCENIC) |
-| 09 | `09_ccc_cellphonedb` | cpdb | Cell-cell communication (CellPhoneDB v5) |
-| 10 | `10_ccc_liana` | liana | Consensus cell-cell communication (LIANA+) |
-| 11 | `11_trajectory_palantir` | sc-palantir | Pseudotime, differentiation potential, fate probabilities |
-| 12 | `12_embedding_phate` | sc-core | PHATE embedding |
-| 13 | `13_velocity_scvelo` | sc-velo | RNA velocity (scVelo) |
-| 14 | `14_fate_cellrank` | sc-palantir / sc-velo | Terminal states, fate probabilities, lineage drivers (CellRank) |
-| 15 | `15_cnv_infercnvpy` | sc-core | Copy-number inference, malignant vs normal cells |
-| 16 | `16_impute_magic` | sc-core | MAGIC imputation |
-| 17 | `17_drug2cell` | sc-core | Cell-type-specific drug target signals |
-| 18 | `18_tcr_bcr_scirpy` | sc-multi | TCR / BCR repertoire (Scirpy) |
-| 19 | `19_modules_hotspot` | sc-core | Gene modules within a cell type (Hotspot) |
-| 20 | `20_disease_scdrs` | sc-core | GWAS disease-relevant cells (scDRS) |
-| 21 | `21a` → `21_metabolism_scfea.sh` | sc-core → scFEA | Metabolic flux (scFEA) |
-| 22 | `22_multiome_muon` | sc-multi | 10x Multiome RNA + ATAC (muon, MOFA+, WNN) |
-| 23 | `23_metacells` | sc-metacell | Metacells |
-| 24 | `24_grn_celloracle` | Docker | Cluster-specific GRNs (CellOracle) |
-| 25 | `25_methylation_scage` | sc-core | Epigenetic age from single-cell methylation (scAge; not RNA-seq) |
+| 01 | [`01_read_data`](notebooks/01_read_data.ipynb) | sc-core | Read 10x data, merge samples, attach sample metadata |
+| 02 | [`02_qc_cluster`](notebooks/02_qc_cluster.ipynb) | sc-core | QC, doublet removal, normalisation, HVGs, PCA, Leiden, UMAP, markers |
+| 03 | [`03_integrate_harmony_bbknn`](notebooks/03_integrate_harmony_bbknn.ipynb) | sc-core | Integration: Harmony / BBKNN / ingest |
+| 04 | [`04_integrate_scvi`](notebooks/04_integrate_scvi.ipynb) | sc-scvi | scVI / scANVI integration + scib-metrics benchmark |
+| 05 | [`05_annotate`](notebooks/05_annotate.ipynb) | sc-core | Manual marker annotation + CellTypist |
+| 06 | [`06_composition_sccoda`](notebooks/06_composition_sccoda.ipynb) | sc-sccoda | Cell-type composition changes (scCODA) |
+| 07 | [`07_de_gsea_gseapy`](notebooks/07_de_gsea_gseapy.ipynb) | gseapy | Differential expression + GSEA prerank + Enrichr |
+| 08 | [`08a`](notebooks/08a_export_for_scenic.ipynb) → [`08b_pyscenic`](notebooks/08b_pyscenic.ipynb) → [`08c`](notebooks/08c_scenic_plot.ipynb) | sc-core → pyscenic → sc-core | TF regulons (pySCENIC) |
+| 09 | [`09_ccc_cellphonedb`](notebooks/09_ccc_cellphonedb.ipynb) | cpdb | Cell-cell communication (CellPhoneDB v5) |
+| 10 | [`10_ccc_liana`](notebooks/10_ccc_liana.ipynb) | liana | Consensus cell-cell communication (LIANA+) |
+| 11 | [`11_trajectory_palantir`](notebooks/11_trajectory_palantir.ipynb) | sc-palantir | Pseudotime, differentiation potential, fate probabilities |
+| 12 | [`12_embedding_phate`](notebooks/12_embedding_phate.ipynb) | sc-core | PHATE embedding |
+| 13 | [`13_velocity_scvelo`](notebooks/13_velocity_scvelo.ipynb) | sc-velo | RNA velocity (scVelo) |
+| 14 | [`14_fate_cellrank`](notebooks/14_fate_cellrank.ipynb) | sc-palantir / sc-velo | Terminal states, fate probabilities, lineage drivers (CellRank) |
+| 15 | [`15_cnv_infercnvpy`](notebooks/15_cnv_infercnvpy.ipynb) | sc-core | Copy-number inference, malignant vs normal cells |
+| 16 | [`16_impute_magic`](notebooks/16_impute_magic.ipynb) | sc-core | MAGIC imputation |
+| 17 | [`17_drug2cell`](notebooks/17_drug2cell.ipynb) | sc-core | Cell-type-specific drug target signals |
+| 18 | [`18_tcr_bcr_scirpy`](notebooks/18_tcr_bcr_scirpy.ipynb) | sc-multi | TCR / BCR repertoire (Scirpy) |
+| 19 | [`19_modules_hotspot`](notebooks/19_modules_hotspot.ipynb) | sc-core | Gene modules within a cell type (Hotspot) |
+| 20 | [`20_disease_scdrs`](notebooks/20_disease_scdrs.ipynb) | sc-core | GWAS disease-relevant cells (scDRS) |
+| 21 | [`21a`](notebooks/21a_export_for_scfea.ipynb) → `21_metabolism_scfea.sh` | sc-core → scFEA | Metabolic flux (scFEA) |
+| 22 | [`22_multiome_muon`](notebooks/22_multiome_muon.ipynb) | sc-multi | 10x Multiome RNA + ATAC (muon, MOFA+, WNN) |
+| 23 | [`23_metacells`](notebooks/23_metacells.ipynb) | sc-metacell | Metacells |
+| 24 | [`24_grn_celloracle`](notebooks/24_grn_celloracle.ipynb) | Docker | Cluster-specific GRNs (CellOracle) |
+| 25 | [`25_methylation_scage`](notebooks/25_methylation_scage.ipynb) | sc-core | Epigenetic age from single-cell methylation (scAge; not RNA-seq) |
 | 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | One-to-one ortholog audit · [Figures](docs/figure_gallery.md#step-26) |
 | 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | Multi-study or joint atlas · [Figures](docs/figure_gallery.md#step-27) |
 | 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | Fixed-reference mapping · [Figures](docs/figure_gallery.md#step-28) |
@@ -1321,9 +1416,14 @@ Curated by Yueling Peng, pysc provides [Jupyter notebooks](notebooks), [Spyder s
 | 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | Conserved and divergent gene programs · [Figures](docs/figure_gallery.md#step-34) |
 
 
-Each template opens with a detailed header (what it does, inputs, outputs, how to read the results). A Chinese version of these notes is collected under [每一步详解](#每一步详解) above.
+Each template opens with a detailed header (what it does, inputs, outputs, how to read the results). See [Chinese notes for 01–25](#每一步详解) and the [gallery for 26–34](docs/figure_gallery.md).
 
-### Repository layout
+</details>
+
+<a id="repository-layout"></a>
+
+<details>
+<summary><strong>Repository layout</strong></summary>
 
 ```
 pysc/
@@ -1334,6 +1434,8 @@ pysc/
 ├── notebooks/         Jupyter versions of steps 01–34 (.ipynb, kernel preset to the env name)
 └── tests/             make_test_data.py, run_all_tests.py, run_tests.command (macOS double-click runner)
 ```
+
+</details>
 
 ### Quick start
 
@@ -1368,7 +1470,12 @@ my_project/
 
 **5. Run.** Open the notebook from the project folder, edit only the parameter block at the top (paths, species, thresholds, cell type names), and run the cells top to bottom.
 
-### Conda environments
+### Setup and reference
+
+<a id="conda-environments"></a>
+
+<details>
+<summary><strong>Conda environments</strong></summary>
 
 Why so many environments: pySCENIC needs Python 3.7, scVI needs PyTorch and scCODA needs TensorFlow, while scVelo, LIANA and scFEA need older pinned versions. Installing everything in one environment makes packages downgrade each other.
 
@@ -1393,7 +1500,12 @@ Why so many environments: pySCENIC needs Python 3.7, scVI needs PyTorch and scCO
 
 On Apple Silicon Macs, the pyscenic environment may need `CONDA_SUBDIR=osx-64`, and the CellOracle container may need `--platform linux/amd64`. See `SKILL.md` for details.
 
-### Output convention (FAIR)
+</details>
+
+<a id="output-convention-fair"></a>
+
+<details>
+<summary><strong>Output convention (FAIR)</strong></summary>
 
 Every step produces:
 ```
@@ -1407,7 +1519,12 @@ results/02_qc_cluster/
 - File names follow `<step>_<content>_<group>.<ext>` and use only lowercase letters, digits and underscores, so a file copied elsewhere still shows which step it came from.
 - Tables are CSV and single-cell objects are h5ad / h5mu (open formats readable from both R and Python). Random steps use a fixed SEED.
 
-### Data contract
+</details>
+
+<a id="data-contract"></a>
+
+<details>
+<summary><strong>Data contract</strong></summary>
 
 ![AnnData changes](docs/anndata_en.svg)
 
@@ -1419,13 +1536,25 @@ results/02_qc_cluster/
 
 ![Matrix used by each tool](docs/matrix_en.svg)
 
-### Species
+</details>
+
+<a id="species"></a>
+
+<details>
+<summary><strong>Species</strong></summary>
 
 - Mitochondrial genes start with `mt-` in mouse and `MT-` in human.
 - **Human gene symbols only**: CellPhoneDB, drug2cell and the default scFEA files. Convert mouse data with an ortholog table from Ensembl BioMart first; step 09 has a conversion block. Do not just uppercase the symbols.
 - Mouse options exist for LIANA (`mouseconsensus`), GSEApy (`organism="Mouse"`), pySCENIC (mm10 databases), CellOracle and scDRS.
 
-### Install as a skill (Claude / Codex)
+</details>
+
+<a id="skill-en"></a>
+
+<a id="install-as-a-skill-claude--codex"></a>
+
+<details>
+<summary><strong>Install as a skill (Claude / Codex)</strong></summary>
 
 The skill is this folder itself (`SKILL.md` sits at the root). Clone it into the matching skills folder and keep the folder name `pysc`.
 
@@ -1451,7 +1580,12 @@ zip -r pysc.zip pysc -x "pysc/.git/*"
 
 Restart Claude Code / Codex after installing, then just ask, for example, "use pysc to run QC" or "run CellPhoneDB".
 
-### What the skill does
+</details>
+
+<a id="what-the-skill-does"></a>
+
+<details>
+<summary><strong>What the skill does</strong></summary>
 
 Once installed as above, when you ask it to "run QC" or "run CellPhoneDB", it will:
 1. tell you which environment the step needs and how to create it;
@@ -1461,7 +1595,12 @@ Once installed as above, when you ask it to "run QC" or "run CellPhoneDB", it wi
 
 ![How the skill works](docs/skill_en.svg)
 
-### Testing
+</details>
+
+<a id="testing"></a>
+
+<details>
+<summary><strong>Testing</strong></summary>
 
 [29a–e synthetic validation](docs/samap.md#tests) requires the pinned search script.
 
@@ -1475,6 +1614,8 @@ python run_all_tests.py 05 07     # selected steps
 ```
 On macOS you can also double-click `tests/run_tests.command`. Steps that need large external data (cisTarget databases, loom, VDJ, Multiome, GTF, scAge data) are skipped when those files are missing. CellOracle has to be tested by hand inside Docker.
 
+</details>
+
 ### Known issues
 
 - scanpy 1.10.2 with harmonypy ≥ 0.1 breaks `harmony_integrate`; pin `harmonypy==0.0.10`.
@@ -1484,4 +1625,8 @@ On macOS you can also double-click `tests/run_tests.command`. Steps that need la
 
 ### Acknowledgements
 
+**pysc** · Yueling Peng
+
 I compiled these templates from the code provided in a Python single-cell course I took. All methods belong to their original authors. When you publish, cite the original paper for each tool you used (scanpy, Harmony, scVI, CellTypist, scCODA, GSEApy, pySCENIC, CellPhoneDB, LIANA, Palantir, scVelo, CellRank, inferCNVpy, MAGIC, drug2cell, Scirpy, Hotspot, scDRS, scFEA, muon, metacells, CellOracle, scAge, etc.).
+
+[Back to workflow](#workflow) · [中文](#分析流程)
