@@ -177,7 +177,7 @@ fig = style.heatmap(style.zscore(matrix), group_order=CELL_TYPES, sub_order=TIME
 
 **图谱分析**　先读[人鼠胚胎造血实例](docs/atlas.md)和[论文源码笔记](docs/atlas_sources.md)。独立完成各研究的 02 和 05，按问题选择 26–34。29、30 直接读取原物种数据。
 
-上下游关系：01 → 02 → 03 或 04 → **05（05_annotated.h5ad 是所有下游的入口）** → 06–24 按需选择。
+按[研究问题选择路线](README.md#分析流程)。01 → 02 → 可选 03 或 04 → 05。按上游输出设置 05 的 IN_FILE。多研究图谱从各自的 05 开始，29 和 30 使用原物种数据。
 Palantir（11）或 scVelo（13）的结果再进入 CellRank（14）。
 
 ## 环境安装 / Environments
@@ -321,7 +321,7 @@ scAge 数据）缺文件时跳过，CellOracle 需在 Docker 里手动测。用�
 | results/02_qc_cluster/objects/02_processed.h5ad | 02 | 03、04 |
 | results/03_integrate/objects/03_integrated.h5ad | 03 | 05 |
 | results/04_scvi/objects/04_scvi.h5ad | 04 | 05（替代 03 时改 IN_FILE） |
-| **results/05_annotate/objects/05_annotated.h5ad** | 05 | 06–24 全部下游 |
+| **results/05_annotate/objects/05_annotated.h5ad** | 05 | 多数 RNA 下游，以及准备好元数据后的 26、27、29、30 |
 | results/08_scenic/objects/08_expr_counts.csv | 08a | 08b |
 | results/08_scenic/tables/08_auc_matrix.csv | 08b | 08c |
 | results/11_palantir/objects/11_palantir.h5ad | 11 | 14 |
