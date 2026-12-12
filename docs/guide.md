@@ -8,7 +8,7 @@
 
 ![Sample processing and routes from annotated cells to specific research outputs](workflow_en.svg)
 
-Choose [A for one species](../README.md#route-a-en), [B to reuse an atlas](../README.md#resume-en) or [C to align species](../README.md#route-c-en). Curves show choices and arrows show execution order. Numbers 01–34 below refer to filenames. For example, C2.3 is notebook 29c. From there, choose 29d, 29e or both.
+Process each study through 01–05. Continue in order through [A for a single-species atlas](../README.md#route-a-en), or select a branch in [B for a public reference](../README.md#resume-en) or [C for cross-species integration](../README.md#route-c-en). [Evaluate the results](../README.md#evaluate-en).
 
 <a id="inspect"></a>
 
@@ -59,7 +59,7 @@ Suppose eight donors are already integrated and two more arrive. Check whether 2
 
 1. **Discover populations together.** Let all ten donors define the space. In a separate project, set `FILES` in [27](../notebooks/27_atlas_integration.ipynb) to native 05 files with matching genes. Include each cell once. A single full-gene 05 file can represent the first eight donors. Step 27 discards old embeddings and fits counts.
 2. **Predict labels for two donors with a refitted reference.** Go directly to [28](../notebooks/28_reference_mapping_scarches.ipynb) if all ten donors are in 27. Otherwise prepare the combined input as above. Set `REFERENCE` and list every same-species query donor in `HOLDOUT`. All other species also become queries. Only remaining reference counts train the reference. Mark unlabeled cells `Unknown` and retain independent truth where available.
-3. **Keep the original reference coordinates fixed.** Step 28 cannot append a file directly to a saved model. Keep the original model, ordered features, batch settings and reference coordinates. For a reference trained in 28, retain `28_reference/` and `28_reference.npy`. This requires a separate query loader and a drift check. An embedding alone or the exploratory `27_model/` cannot replace the original 28 reference.
+3. **Keep the original reference coordinates fixed.** Use the [saved reference example](atlas.md#saved-reference) to replace the split and training cells in 28. Check the trusted model, labeled cells, gene order and saved coordinates. Adapt the query and verify no reference drift. Neither `X_scVI` alone nor `27_model/` replaces this bundle. Follow the provider’s instructions for other models.
 
 **Evaluation.** The full [31 notebook](../notebooks/31_atlas_benchmark.ipynb) reads 27 and 28. With 27 alone, skip “Evaluate independent truth by query species” and run the logging block. With only `28_transfer.csv`, run imports and settings, that evaluation block and logging. Only independently known query labels support an accuracy estimate.
 

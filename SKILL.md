@@ -180,7 +180,7 @@ fig = style.heatmap(style.zscore(matrix), group_order=CELL_TYPES, sub_order=TIME
 
 **SAMap**　优先使用 29a → 29b → 29c，之后从可信的 29c 模型独立运行 29d（标签转移）或 29e（基因对）。原物种 05 输入需包含 counts、cell_type 和 var.ensembl_id。只有查询标签或细胞对变化时，无需重跑 BLAST。29c 联合对象只用于图分析。29d 可选对照 32，29e 可选对照 26。详见[设置与结果](docs/samap.md)。
 
-**已有数据优先。** 先查[当前文件和可用字段](docs/guide.zh-CN.md#inspect)。确认物种、研究和供体、表达矩阵与模型是否保留，以及查询是否在已有对象中。按[流程图](README.md#分析流程)选择能回答问题的最短路线。03/04 缺注释时接 05，已有符合约定的注释对象可直接做相应下游。01 → 02 → 可选 03 或 04 → 05 只适用于从原始样本起步。
+**从样本到图谱。** 没有现成图谱时，按研究、物种分别做 01 → 02 → 可选 03 或 04 → 05，先[核对基因和样本信息](docs/atlas.md#prepare-05)。[A 同物种建图](README.md#route-a-zh) 用多份 05 → 27 → 31 整合部分。[B 接入公共图谱](README.md#resume-zh) 区分联合重建、留出查询重训参考和[载入固定参考](docs/atlas.md#saved-reference)。[C 跨物种建图](README.md#route-c-zh) 从各物种 05 直接选 26 → 27、29a–c 或 30。按产物[核查可靠性](README.md#evaluate-zh)。已有结果先查[文件和字段](docs/guide.zh-CN.md#inspect)，可以从中途接入。
 
 **图谱分析。** 区分联合重建、留出查询重训参考和[复用固定参考](docs/guide.zh-CN.md#new-query)。28 对合并数据重训参考，不直接追加新样本。已有 27 可分别做 31 整合部分、32 供体表达或 33 分物种轨迹，后两者需人鼠共享基因。34 读取 32 的供体表。29、30 另从原物种数据开始。详见[造血实例](docs/atlas.md)和[论文源码笔记](docs/atlas_sources.md)。
 

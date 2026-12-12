@@ -8,7 +8,7 @@
 
 ![从原始计数到细胞注释，以及 A、B、C 三条可选路线的思维导图](workflow_zh.svg)
 
-按数据和目标选择 [A 单物种分析](../README.md#route-a-zh)、[B 复用图谱](../README.md#resume-zh) 或 [C 跨物种建图](../README.md#route-c-zh)。图中的曲线表示可选分支，箭头表示执行顺序。下文的 01–34 对应实际文件名。例如 C2.3 对应 29c，之后可选 29d 或 29e，也可以两项都做。
+先按研究从 01 做到 05。随后按顺序完成 [A 同物种建图与评估](../README.md#route-a-zh)，或按数据选择 [B 接入公共图谱](../README.md#resume-zh) 或 [C 跨物种建图](../README.md#route-c-zh)。B 和 C 内的分支可独立选择。[按结果核查可靠性](../README.md#evaluate-zh)。
 
 <a id="inspect"></a>
 
@@ -59,7 +59,7 @@ finally:
 
 1. **想重新发现细胞群。** 让 10 名供体共同定义空间。在新项目中把同基因集的 05 文件列入 [27](../notebooks/27_atlas_integration.ipynb) 的 `FILES`，每个细胞只放一次。27 丢弃旧坐标，从 counts 重新学习。若原来的 8 名已合并在一份全基因 05 里，不必拆回 8 份。
 2. **想用 8 名供体给另 2 名预测标签，允许重训参考。** 如果 27 已包含全部 10 人，直接运行 [28](../notebooks/28_reference_mapping_scarches.ipynb)。否则先在新目录按上一条准备合并对象。设置 `REFERENCE`，把同物种查询供体全部列入 `HOLDOUT`。其余物种也会进入查询。28 只用剩余参考供体的 counts 训练。未注释查询填 `Unknown`，保留独立验证标签。
-3. **必须复用原来的参考坐标。** 现有 28 不支持直接载入既有模型追加新文件。保留原始参考模型、特征顺序、批次配置和参考坐标。若最初由 28 建参考，保留 `28_reference/` 和 `28_reference.npy`。需要另行适配查询加载步骤，并验证原参考坐标没有漂移。只有 `X_scVI` 或 `27_model/` 无法代替原来的 28 参考。
+3. **必须复用原来的参考坐标。** 使用[已发布的 28 参考加载示例](atlas.md#saved-reference)替换 28 的供体拆分与参考训练块。核对可信模型、参考细胞及标签、基因顺序和保存的潜在坐标。仅适配新供体，检查参考坐标未漂移。单独的 `X_scVI` 或 `27_model/` 无法代替这套文件。其他公共模型需按发布者的方式加载。
 
 **怎样评估？** [31](../notebooks/31_atlas_benchmark.ipynb) 整本运行需要 27 和 28。只有 27 时跳过 “Evaluate independent truth by query species” 并运行日志块。只有 `28_transfer.csv` 时运行导入与参数块、该验证块和日志块即可。验证只针对 `label` 有独立真值的细胞。已参与训练的标签不能再当作独立证据。
 

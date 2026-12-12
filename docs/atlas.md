@@ -2,9 +2,11 @@
 
 [图谱分析结果图集](figure_gallery.zh-CN.md) · [Figure gallery](figure_gallery.md)
 
-**已有数据先选起点。** [核对已有对象](guide.zh-CN.md#inspect)。用 27 建联合图谱，用 28 留出查询供体后重训参考。已有 27 的人鼠共享基因对象时，按问题直接选 32 或 33。若要研究多对多同源关系，从原物种 05 开始 29a。30 使用蛋白向量。26 只用于一对一分支，也可作为其他路线的可选对照。[论文和代码核对记录](atlas_sources.md)
+从 10x 和样本表开始，按研究分别做 01 → 02 → 可选 03 或 04 → 05。然后选择 [A 同物种建图](../README.md#route-a-zh)、[B 接入公共图谱](../README.md#resume-zh) 或 [C 跨物种建图](../README.md#route-c-zh)。[评估结果](../README.md#evaluate-zh) · [核对已有对象](guide.zh-CN.md#inspect) · [论文和代码核对记录](atlas_sources.md)
 
-**Start from saved data.** [Check the available fields](guide.md#inspect). Fit a joint atlas with 27 or hold out queries and refit the reference with 28. With a shared human–mouse 27 object, choose 32 or 33 directly. For many-to-many links or protein embeddings, start 29a or 30 from native 05 files. Step 26 is optional for these two routes. Examples use synthetic test data.
+Start from counts and metadata, then choose [A for one species](../README.md#route-a-en), [B for a public reference](../README.md#resume-en) or [C for multiple species](../README.md#route-c-en). [Check results](../README.md#evaluate-en) or [inspect a saved object](guide.md#inspect). Examples use synthetic test data.
+
+<a id="prepare-05"></a>
 
 ## 1 · 独立准备数据 / Prepare each study independently
 
@@ -17,7 +19,77 @@ For new studies run 01 → 02 → optional 03/04 → 05 in separate project fold
 |obs|Unique cell IDs within file. Use species (human, mouse), donor, sample, study, tissue, stage, platform, tech_batch and cell_type. Prefix donor IDs across unrelated studies. Reuse an ID for the same biological donor. Use Unknown for unlabeled queries.|
 |data/orthologs.tsv|Tab-separated human, mouse, relation, release. Export Ensembl Compara human and mouse stable gene IDs and orthology type from the same archive, e.g. release 112, GRCh38 and GRCm39. Keep competing edges. Save archive URL, export date and exact filters with the table.|
 
-每个研究单独质控和注释。保留物种原始阶段名称、组织、技术批次和供体身份。把研究原标签放入 cell_type，修改 27 的 LABELS 字典统一同义词。不同研究同名异义时先给标签加研究前缀。不要合并有生物意义的早期与晚期状态。各物种内多份 05 文件若特征完全一致，可用下例按物种合并。缺失的测量不能用零替代。
+### 05 → A1 / C · 恢复基因注释 / Restore feature IDs
+
+在 01 前核对每个 10x 目录的特征定义。01 按基因名合并，可能只保留共同基因并丢弃特征列。下例使用同一研究的原始特征表，前两列是 Ensembl ID 和唯一基因名。只适用于已确认各样本的符号与 ID 一一对应的情况。若存在重复符号、自动添加的后缀或不同版本的映射冲突，先用原始基因 ID 核对计数。不能猜测 ID 或把未测基因补零。
+Before 01, check each 10x feature table. The merge can drop feature columns and nonshared genes. Use the example only when all samples share an unambiguous ID-to-symbol mapping. Resolve duplicate symbols, automatic suffixes and version conflicts against the original counts first.
+
+```python
+# Step: Verify study metadata and count availability
+# Input: one study's step 05 object
+# Output: native data ready for gene annotation
+import anndata as ad
+import pandas as pd
+
+native = ad.read_h5ad("results/05_annotate/objects/05_annotated.h5ad")
+fields = ["species", "donor", "sample", "stage", "tissue", "study", "platform", "tech_batch", "cell_type"]
+if native.obs[fields].isna().any().any() or "counts" not in native.layers:
+    raise ValueError("Check sample metadata, annotation and raw counts")
+```
+
+新样本没有标签时，将其明确记为 `Unknown`。Use `Unknown` explicitly for unlabeled queries.
+
+```python
+# Step: Recover stable gene IDs by exact symbol and save a separate study file
+# Input: matched 10x features.tsv.gz with ID and symbol in columns 1 and 2
+# Output: data/ys_a.h5ad with ensembl_id, preserving the original 05
+features = pd.read_csv("data/raw/S1/features.tsv.gz", sep="\t", header=None, usecols=[0, 1], dtype=str, keep_default_na=False)
+ids = features.set_index(1, verify_integrity=True)[0].reindex(native.var_names)
+if ids.isna().any() or not ids.is_unique:
+    raise ValueError("Check gene identifiers against the count matrix")
+native.var["ensembl_id"] = ids
+native.write("data/ys_a.h5ad")
+```
+
+换成第二项研究的特征表和输出名 `data/ys_b.h5ad` 再做一次。若 05 已有核实过的 ID，直接沿用。
+Repeat for the second study using its own feature table and a distinct output name. Skip restoration if the IDs are already verified.
+
+### A2 · 从两份 05 开始 / Start 27 with two studies
+
+在 27 的参数块替换以下三项，按实际术语和批次更新。27 默认输入指向 26，单物种需切换为原物种数据。
+Replace these settings in 27, adapting aliases and batches. The defaults point to the output of 26.
+
+```python
+# Step: Configure a human-only atlas in the setup cell of 27
+# Input: two annotated studies on identical genes and reviewed synonyms
+# Output: paths, label mapping and technical batch key for 27
+FILES = ["data/ys_a.h5ad", "data/ys_b.h5ad"]
+LABELS = {"Ery": "Erythroid"}
+BATCH = "tech_batch"
+```
+
+运行 27 得到联合图谱，接 [31 的整合部分](../notebooks/31_atlas_benchmark.ipynb)。保存的 `27_model/` 使用全体供体。如果目标是独立标签预测，请另走 B2 或 B3。
+Run 27, then the integration section of 31. The 27 model sees all donors. For independent prediction, use B2 or B3.
+
+<a id="read-31"></a>
+
+### A3 · 读懂 31 的分数 / Read the scores from 31
+
+下面是一次教学测试。用 [模拟数据](../tests/make_atlas_data.py) 中 human1、human2 和 human3 的 180 个细胞，按研究分为两份 05 格式文件。27 使用上面的参数、种子 42 和 2 个训练轮次。31 只运行整合评估部分。这里的轮次用于检查流程，实际训练需检查收敛。
+This smoke test split 180 simulated cells from human1–human3 by study, used the settings above with seed 42 and two epochs in 27, then ran only the integration blocks of 31. These values illustrate interpretation. Check convergence in an actual study.
+
+| 指标 / Metric | PCA | scVI | 这一次怎么看 / Interpretation |
+|---|---:|---:|---|
+| 标签分离 / Label separation | 0.520 | 0.570 | 已标注的两类细胞更容易分开。The two labels separate better. |
+| 同类细胞内批次混合 / Within-label mixing | 0.979 | 0.964 | 混合略降，不能宣称批次影响更小。Mixing fell slightly. |
+| 按供体留出分类 / Donor-fold accuracy | 0.911 | 0.928 | 分类略有改善。The classifier improved slightly. |
+
+本例两类各有 90 个细胞，没有测试稀有群。`27_design.csv` 显示晚期细胞只来自批次 A，无法据此判断晚期细胞的跨批次混合。两套表示都见过全部细胞，分类器才按供体留出。因此这些分数不足以证明新供体映射准确。真实数据先核对 `31_preservation.csv` 中各类的数量和分离度，再结合标志基因决定是否保留校正。
+Each class had 90 cells, so this test says little about rare populations. Late cells occurred only in batch A, so the design cannot assess mixing at that stage. Both representations saw all cells. Only the classifier held out donors. To evaluate transfer, exclude new donors from reference training and use independent labels. Check per-class support and separation in `31_preservation.csv` alongside native markers.
+
+### C · 每物种一份输入 / Prepare one native file per species
+
+同一物种只有一份研究时，将其 05 复制为相应的 `data/human.h5ad` 或 `data/mouse.h5ad`。每个研究单独质控和注释。保留物种原始阶段名称、组织、技术批次和供体身份。把研究原标签放入 cell_type，修改 27 的 LABELS 字典统一同义词。不同研究同名异义时先给标签加研究前缀。不要合并有生物意义的早期与晚期状态。各物种内多份 05 文件若特征完全一致，可用下例按物种合并。缺失的测量不能用零替代。
 
 ```python
 # Step: combine studies assayed on identical native features
@@ -30,7 +102,61 @@ human = ad.concat(studies, merge="same", index_unique=":")
 human.write("data/human.h5ad")
 ```
 
-Repeat for mouse. Store the originals separately. Use separate working directories for each experiment because rerunning steps can replace results. Copy both helpers and the selected notebooks to the working directory. Scripts can also run from the project root using the repository's templates path.
+For a single study per species, copy its 05 file to `data/human.h5ad` or `data/mouse.h5ad` directly. For multiple studies, repeat the merge for mouse. Store the originals separately. Use separate working directories for each experiment because rerunning steps can replace results. Copy both helpers and the selected notebooks to the working directory. Scripts can also run from the project root using the repository's templates path.
+
+<a id="saved-reference"></a>
+
+### B3 · 直接映射到已发布的参考 / Map onto a released reference
+
+假设另一团队已经用 28 建好人类参考，你只想投影一批新供体。向对方获取可信的 `28_reference/`（含模型和参考 AnnData）、同一细胞顺序的 `28_reference.npy`、标签和训练环境。核对物种、基因定义、细胞 ID 和批次含义。此例只适用与 28 一致的 scVI 模型和数据约定。其他公共模型应使用发布者的查询流程。只有 counts 与注释走 B1 或 B2。只有 UMAP 或坐标无法执行这三种操作。
+
+**Example.** A collaborator releases a human reference trained with 28. Obtain the trusted model with its saved AnnData, ordered latent coordinates, labels and matching software environment. Verify species, gene IDs, cell order and batch conventions. Use the provider's loader for other architectures. With annotated counts alone use B1 or B2. A plot or coordinates alone cannot support these routes.
+
+在独立新项目的 `sc-scvi` 环境复制 [28](../notebooks/28_reference_mapping_scarches.ipynb)。保留导入和参数块，删去未用的 `INPUT`、`REFERENCE`、`HOLDOUT` 和 `EPOCHS`，保留 `QUERY_EPOCHS`。用以下三块替换 “Exclude query donors before registration” 和 “Fit only the reference with covariate injection”。不要覆盖原模型。
+In a fresh project, copy notebook 28 and keep its setup cell, removing the unused `INPUT`, `REFERENCE`, `HOLDOUT` and `EPOCHS` settings. Keep `QUERY_EPOCHS`. Replace the split and reference fitting cells with these three blocks.
+
+```python
+# Step: Load the frozen reference in its original cell order
+# Input: trusted step 28 model with AnnData and saved coordinates
+# Output: model, ref and verified reference coordinates
+MODEL = "data/28_reference"
+COORDS = "data/28_reference.npy"
+QUERY = "data/query.h5ad"
+model = scvi.model.SCVI.load(MODEL)
+ref = model.adata
+fixed = np.load(COORDS)
+np.testing.assert_allclose(fixed, model.get_latent_representation(), atol=1e-5)
+```
+
+初始坐标不一致时先核对版本和参考文件。Resolve any discrepancy before adapting the query.
+
+```python
+# Step: Check independent donors and a fully measured reference panel
+# Input: native query with the 05 fields, ref with the 28 fields
+# Output: query in reference gene order
+query = ad.read_h5ad(QUERY)
+if set(query.obs.donor) & set(ref.obs.donor) or set(query.obs.species) != set(ref.obs.species):
+    raise ValueError("Check donor overlap and species")
+if not query.var_names.is_unique or not ref.var_names.isin(query.var_names).all():
+    raise ValueError("Resolve duplicate or unmeasured reference genes")
+query = query[:, ref.var_names].copy()
+```
+
+保留原始全基因文件检查 marker。Keep the native file for marker review.
+
+```python
+# Step: Prepare query metadata without using query labels for training
+# Input: query counts, technical batches and independent labels or Unknown
+# Output: distinct query IDs, batch and label for the rest of 28
+query.obs_names = "new:" + query.obs_names
+if not query.obs_names.is_unique or len(query.obs_names.intersection(ref.obs_names)):
+    raise ValueError("Resolve cell ID collisions")
+query.obs["batch"] = query.obs.tech_batch.astype(str)
+query.obs["label"] = query.obs.cell_type.astype(str)
+```
+
+接着从 **Register new batches and restore feature order** 运行到末尾。28 只适配查询，再次检查参考潜在坐标，输出 `28_mapped.h5ad`、`28_transfer.csv` 和独立的 `28_adapted/`。若参考漂移，停止解读。按 `role` 区分细胞，联合 UMAP 会重排。新样本无标签时用 `Unknown`，有独立真值时先统一标签词表，再用 31 的验证块。
+Resume at **Register new batches and restore feature order**. The remaining cells adapt the query, check latent drift and save the joint object, predictions and adapted model separately. Stop if reference coordinates drift. The joint UMAP can move. Use `Unknown` for unlabeled cells and harmonize independent truth before the validation block in 31.
 
 ## 2 · 实例 / Worked decisions
 
