@@ -1,5 +1,7 @@
 # 从胚胎造血图谱到查询映射 / Embryonic hematopoiesis atlas
 
+[图谱分析结果图集](figure_gallery.zh-CN.md) · [Figure gallery](figure_gallery.md)
+
 **先确定问题。** 新供体是否接近已有细胞状态，用 28。要建立新图谱，用 27。比较人鼠时，先用 26 量化丢失的基因，再决定是否需要保留旁系同源关系的 29 或基于蛋白嵌入的 30。比较表达回到 32–34 的供体和基因层面。[论文和代码核对记录](atlas_sources.md)
 
 **Choose the question first.** Use 27 to build a multi-study atlas, 28 to map onto a fixed core and 31 to check what correction removed. For human–mouse comparisons use 26 first to audit losses. Use 29 for many-to-many sequence homology or 30 for protein similarity. Return to measured expression for 32–34. The example below describes an analysis design. The included test uses synthetic cells.

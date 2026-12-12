@@ -1,5 +1,7 @@
 # SAMap 29a–e · 跨物种细胞对应
 
+[图谱分析结果图集](figure_gallery.zh-CN.md) · [Figure gallery](figure_gallery.md)
+
 **先跑 29a → 29b → 29c，保存模型。** 之后可单独做 29d 标签转移或 29e 基因对分析。原版 29 仍可用于已准备好 FASTA 的单步分析，不用与新版串联。
 
 **Fit once, analyze separately.** Use 29d for cell-level transfer, 29e for pairs of annotated populations. Both load the checkpoint saved by 29c. The original 29 remains a standalone shortcut.

@@ -12,6 +12,10 @@ Yueling Peng 整理的 pysc 提供单细胞分析的 [Jupyter Notebook](notebook
 
 ![从 01 到 05 的主线及从注释数据出发的可选分析路径](docs/workflow_zh.svg)
 
+**[跨物种图谱结果图集 · 26–34](docs/figure_gallery.zh-CN.md)** 按问题找 Notebook、模拟图和论文原图。下方左图显示细胞位置，右图汇总细胞群对应分数。两图均为模拟数据。
+
+[<img src="docs/gallery/demo/29c_umap_species.png" width="350" alt="SAMap umap_species">](docs/figure_gallery.zh-CN.md#step-29c) [<img src="docs/gallery/demo/29d_correspondence.png" width="350" alt="SAMap correspondence">](docs/figure_gallery.zh-CN.md#step-29d)
+
 [步骤与环境](#步骤总表) · [各步输入输出](#每一步详解) · [数据约定](#数据约定) · [人鼠造血实例](docs/atlas.md) · [SAMap 分步指南](docs/samap.md)
 
 #### 先确认从哪个文件接着做
@@ -1246,6 +1250,10 @@ Curated by Yueling Peng, pysc provides [Jupyter notebooks](notebooks), [Spyder s
 **Start at 01 for raw RNA data. With annotated cells, choose one row by question.** Before using 03 or 04, check that batch can be distinguished from disease, tissue and stage. Keep separate project directories for different studies and atlas runs.
 
 ![Sample processing and routes from annotated cells to specific research outputs](docs/workflow_en.svg)
+
+**[Cross-species figure gallery · 26–34](docs/figure_gallery.md)** Find notebooks, simulations and published examples. The simulated views show cell positions and population scores.
+
+[<img src="docs/gallery/demo/29c_umap_species.png" width="350" alt="SAMap umap_species">](docs/figure_gallery.md#step-29c) [<img src="docs/gallery/demo/29d_correspondence.png" width="350" alt="SAMap correspondence">](docs/figure_gallery.md#step-29d)
 
 [Steps and environments](#steps) · [Quick start](#quick-start) · [Hematopoiesis example](docs/atlas.md) · [SAMap guide](docs/samap.md)
 

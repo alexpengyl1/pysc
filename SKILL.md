@@ -5,6 +5,8 @@ description: Python/scanpy single-cell RNA-seq analysis (QC, integration, annota
 
 # Python 单细胞转录组分析 / Python single-cell RNA-seq
 
+用户询问 26–34 的结果图、论文图复现或分析选择时，先查[中文图集](docs/figure_gallery.zh-CN.md)或[英文图集](docs/figure_gallery.md)。按生物学问题定位 Notebook 和输出字段，解释图中每个点或色块的含义。区分模板直接产图、从表格追加绘图和论文示例。引用论文图时保留[出处与许可](docs/gallery/SOURCES.tsv)，模拟图仅演示读法。
+
 模板来源：根据 Python 单细胞课程（ps2–ps30）提供的代码整理，已改成参数在顶部、按步骤拆分的脚本。
 代码风格遵守 readable-coding skill：每块开头三行注释（`# Step:` / `# Input:` / `# Output:`），一块只做一件事。
 模板里的注释、打印信息和文件开头说明都是英文；新增或修改代码时注释也用英文，和模板保持一致。
