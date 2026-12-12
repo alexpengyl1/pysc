@@ -11,7 +11,7 @@ fi
 command -v conda >/dev/null 2>&1 || { echo "conda not found; tell Claude where conda is installed"; read; exit 1; }
 
 # Step: register existing environments as Jupyter kernels of the same name (missing environments are listed; their steps will report a missing kernel)
-for env in sc-core sc-scvi sc-sccoda gseapy pyscenic cpdb liana sc-palantir sc-velo sc-multi sc-metacell; do
+for env in sc-core sc-scvi sc-sccoda gseapy pyscenic cpdb liana sc-palantir sc-velo sc-multi sc-metacell sc-atlas sc-samap sc-saturn; do
   if conda env list | grep -q "^$env "; then
     conda run -n "$env" python -m ipykernel install --user --name "$env" --display-name "$env" >/dev/null 2>&1 \
       && echo "kernel registered: $env" || echo "registration failed (ipykernel may be missing): $env"

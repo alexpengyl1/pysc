@@ -8,7 +8,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python&logoColor=white)
 ![scanpy](https://img.shields.io/badge/scanpy-1.10.2-1f77b4)
 ![Jupyter](https://img.shields.io/badge/Jupyter-notebooks-F37626?logo=jupyter&logoColor=white)
-![conda](https://img.shields.io/badge/conda-12%20envs-44A833?logo=anaconda&logoColor=white)
+![conda](https://img.shields.io/badge/conda-15%20envs-44A833?logo=anaconda&logoColor=white)
 ![Claude skill](https://img.shields.io/badge/Claude-skill-D97757)
 ![Codex skill](https://img.shields.io/badge/Codex-skill-412991)
 
@@ -22,12 +22,12 @@
 
 ### 这是什么
 
-一套从数据读取到基因调控网络的 **Python 单细胞转录组分析模板**，共 25 个步骤，同时也是一个 **Claude skill**（`SKILL.md`）。
+一套从数据读取到基因调控网络的 **Python 单细胞转录组分析模板**，共 34 个步骤，同时也是一个 **Claude skill**（`SKILL.md`）。
 
 - **每一步一个模板**：`.py` 给 Spyder 用，`.ipynb` 给 Jupyter 用，两种内容完全相同。
 - **每个模板开头都写清楚**（英文）：这份代码做什么、在流程中的位置、用哪个 conda 环境、输入数据、输出结果、怎么解读结果、注意事项。
 - **每个代码块开头三行注释**：`# Step:`、`# Input:`、`# Output:`（模板内注释均为英文）。参数全部集中在脚本顶部，用大写变量名。
-- **按工具拆分 conda 环境（共 12 个）**：避免不同工具互相要求不同版本的包，每个环境都有 `envs/*.yml`，一条命令就能装好。
+- **按工具拆分 conda 环境（共 15 个）**：避免不同工具互相要求不同版本的包，每个环境都有 `envs/*.yml`，一条命令就能装好。
 - **输出按 FAIR 原则组织**：每个步骤一个结果文件夹，图、表、对象、日志分开存放，文件名带步骤号；自动记录参数和全部包版本，并生成 README。
 - **作为 Claude skill 使用时**：Claude 会先提示这一步需要哪个环境、要装哪些包，检查输入数据状态，再基于模板改参数。
 
@@ -70,6 +70,17 @@ R 里的 Seurat 从 v4 升级到 v5 后，对象结构变了（Assay5、layers�
 | 23 | `23_metacells` | sc-metacell | 元细胞（metacells） |
 | 24 | `24_grn_celloracle` | Docker | 按细胞群构建 GRN（CellOracle） |
 | 25 | `25_methylation_scage` | sc-core | 单细胞甲基化表观年龄（scAge，非转录组） |
+| 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | 审计一对一直系同源基因 |
+| 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | 同物种或人鼠联合图谱 |
+| 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | 固定参考图谱与查询映射 |
+| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | SAMap 同源网络与对应分数 |
+| 30 | [`30_cross_species_saturn`](notebooks/30_cross_species_saturn.ipynb) | sc-saturn | SATURN 蛋白嵌入与宏基因 |
+| 31 | [`31_atlas_benchmark`](notebooks/31_atlas_benchmark.ipynb) | sc-scvi | 整合评估与留出验证 |
+| 32 | [`32_celltype_correspondence`](notebooks/32_celltype_correspondence.ipynb) | sc-core | 供体伪批量表达与细胞对应 |
+| 33 | [`33_trajectory_alignment`](notebooks/33_trajectory_alignment.ipynb) | sc-atlas | 独立拟时序与动态时间规整 |
+| 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | 保守与分化的基因程序 |
+
+**图谱分析**　先读[人鼠胚胎造血实例](docs/atlas.md)和[论文源码笔记](docs/atlas_sources.md)。独立完成各研究的 02 和 05，按问题选择 26–34。29、30 直接读取原物种数据。
 
 ### 每一步详解
 
@@ -1071,9 +1082,9 @@ conda activate scFEA && bash 21_metabolism_scfea.sh（课程 ps27）
 pysc/
 ├── README.md          本文件
 ├── SKILL.md           Claude skill 说明（环境、步骤、数据约定、已知问题）
-├── envs/              12 个 conda 环境文件（*.yml）
-├── templates/         00_check_env.py（环境检查）、fair_utils.py（输出辅助）、01–25 步骤模板（.py）
-├── notebooks/         01–25 步骤模板的 Jupyter 版本（.ipynb，kernel 已预设为对应环境名）
+├── envs/              15 个 conda 环境文件（*.yml）
+├── templates/         00_check_env.py（环境检查）、fair_utils.py（输出辅助）、01–34 步骤模板（.py）
+├── notebooks/         01–34 步骤模板的 Jupyter 版本（.ipynb，kernel 已预设为对应环境名）
 └── tests/             make_test_data.py（生成测试数据）、run_all_tests.py（批量测试）、run_tests.command（Mac）
 ```
 
@@ -1229,12 +1240,12 @@ Mac 上也可以直接双击 `tests/run_tests.command`。需要外部大数据�
 
 ### What this is
 
-A set of **Python single-cell RNA-seq analysis templates** covering 25 steps from data loading to gene regulatory networks. The repo is also a **Claude skill** (`SKILL.md`).
+A set of **Python single-cell RNA-seq analysis templates** covering 34 steps from data loading to gene regulatory networks. The repo is also a **Claude skill** (`SKILL.md`).
 
 - **One template per step**, in two identical formats: `.py` for Spyder and `.ipynb` for Jupyter.
 - **Every template opens with a header** covering what the code does, where it sits in the pipeline, which conda environment to use, the input data, the outputs, how to interpret the results, and caveats.
 - **Every code block starts with three comment lines**: step, input, output. All parameters sit at the top of the script as UPPERCASE variables.
-- **12 conda environments, split by tool**, so packages that need conflicting versions never share an environment. Each environment has an `envs/*.yml` file and installs with one command.
+- **15 conda environments, split by tool**, so packages that need conflicting versions never share an environment. Each environment has an `envs/*.yml` file and installs with one command.
 - **FAIR-style outputs**: one results folder per step, with figures, tables, objects and logs kept apart. File names carry the step number. Parameters and all package versions are recorded automatically, and each step writes its own README.
 - **As a Claude skill**: Claude first says which environment and packages a step needs, checks the state of the input data, and then adapts the template's parameters.
 
@@ -1277,6 +1288,17 @@ This project uses the scanpy / AnnData ecosystem instead, covering QC, integrati
 | 23 | `23_metacells` | sc-metacell | Metacells |
 | 24 | `24_grn_celloracle` | Docker | Cluster-specific GRNs (CellOracle) |
 | 25 | `25_methylation_scage` | sc-core | Epigenetic age from single-cell methylation (scAge; not RNA-seq) |
+| 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | One-to-one ortholog audit |
+| 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | Multi-study or joint atlas |
+| 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | Fixed-reference mapping |
+| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | SAMap homology graph and scores |
+| 30 | [`30_cross_species_saturn`](notebooks/30_cross_species_saturn.ipynb) | sc-saturn | SATURN protein embeddings and macrogenes |
+| 31 | [`31_atlas_benchmark`](notebooks/31_atlas_benchmark.ipynb) | sc-scvi | Integration and holdout diagnostics |
+| 32 | [`32_celltype_correspondence`](notebooks/32_celltype_correspondence.ipynb) | sc-core | Donor pseudobulk correspondence |
+| 33 | [`33_trajectory_alignment`](notebooks/33_trajectory_alignment.ipynb) | sc-atlas | Independent trajectories and DTW |
+| 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | Conserved and divergent gene programs |
+
+**Atlas analysis**　See the [worked example](docs/atlas.md) and [source audit](docs/atlas_sources.md). Run 02 and 05 per study. Steps 29 and 30 start from native data.
 
 Each template opens with a detailed header (what it does, inputs, outputs, how to read the results). A Chinese version of these notes is collected under [每一步详解](#每一步详解) above.
 
@@ -1286,9 +1308,9 @@ Each template opens with a detailed header (what it does, inputs, outputs, how t
 pysc/
 ├── README.md          this file
 ├── SKILL.md           Claude skill instructions (environments, steps, data contract, pitfalls)
-├── envs/              12 conda environment files (*.yml)
-├── templates/         00_check_env.py, fair_utils.py (output helpers), step templates 01–25 (.py)
-├── notebooks/         Jupyter versions of steps 01–25 (.ipynb, kernel preset to the env name)
+├── envs/              15 conda environment files (*.yml)
+├── templates/         00_check_env.py, fair_utils.py (output helpers), step templates 01–34 (.py)
+├── notebooks/         Jupyter versions of steps 01–34 (.ipynb, kernel preset to the env name)
 └── tests/             make_test_data.py, run_all_tests.py, run_tests.command (macOS double-click runner)
 ```
 

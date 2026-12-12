@@ -1,0 +1,11 @@
+name: sc-samap
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.11
+  - blast
+  - hnswlib
+  - ipykernel
+  - seaborn
+  - pip
+  - pip:
+      - sc-samap @ git+https://github.com/atarashansky/SAMap.git@8ffeaec17d738477d4a6302045098943a2726be7
