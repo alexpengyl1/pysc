@@ -78,7 +78,9 @@ The test project is disposable. The fixture rewrites its data/human.h5ad, mouse.
 
 ## 4 · 可选路线 / External inputs
 
-**29** — Use matched release FASTA files data/proteins/hs.fa and mm.fa, one sequence per gene with unversioned Ensembl ID as the first token. Run in a new directory so BLAST cannot reuse older indexes. The upstream script uses eight threads by default. Check both hit tables and ID overlap. Linux with BLAST+ and a C++ compiler is the preferred target. On macOS check BLAST availability for the architecture first.
+**29a–e** — Follow the [SAMap guide](samap.md) for automatic Ensembl retrieval, identifier checks, checkpoint reuse, label transfer and candidate gene pairs.
+
+**Legacy 29** — Use matched release FASTA files data/proteins/hs.fa and mm.fa, one sequence per gene with unversioned Ensembl ID as the first token. Run in a new directory so BLAST cannot reuse older indexes. The upstream script uses eight threads by default. Check both hit tables and ID overlap. Linux with BLAST+ and a C++ compiler is the preferred target. On macOS check BLAST availability for the architecture first.
 
 **30** — Use a Linux NVIDIA node with working CUDA. Provide trusted data/embeddings/human.pt and mouse.pt dictionaries from symbols to equal-width tensors. Supply provenance.csv with species, model, layer, pooling, proteome_release, source_url and sha256. Verify checksums and review coverage before training. Use the same encoder throughout. Avoid case collisions and confirm sufficient genes for the upstream 2,000 macrogenes. The external program writes its own intermediate files inside 30_training. Start a fresh run directory each time. Never feed its outputs to RNA differential expression.
 
@@ -100,4 +102,4 @@ git -C tools/SATURN checkout 6906abf23728aa8ebf400cedf4ce38e4821a0a49
 conda run -n sc-saturn python templates/30_cross_species_saturn.py
 ```
 
-For clean-kernel external tests use a separate project with the above data, tools, helpers and matching kernels. Run each notebook with Jupyter from that project. For the optional runner entries 29 and 30, put native inputs under tests/test_project/data/external/ and stage the corresponding tools and assets relative to tests/test_project/. Register the two kernels first. Neither heavy method was validated on a real atlas here.
+For clean-kernel external tests use a separate project with the above data, tools, helpers and matching kernels. Run each notebook with Jupyter from that project. For the optional runner entries 29 and 30, put native inputs under tests/test_project/data/external/ and stage the corresponding tools and assets relative to tests/test_project/. Register the two kernels first. The modular SAMap workflow has a synthetic test with real BLAST searches. Human–mouse biological validation and SATURN training remain outstanding.

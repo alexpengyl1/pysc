@@ -67,6 +67,13 @@ STEPS = [
     ("26_ortholog_mapping", ["26_fixture"], None),
     ("27_atlas_integration", ["26_ortholog_mapping"], None),
     ("28_reference_mapping_scarches", ["27_atlas_integration"], None),
+    ("29_fixture", [], "tools/SAMap/map_genes.sh"),
+    ("29a_samap_prepare", ["29_fixture"], None),
+    ("29b_samap_homology", ["29a_samap_prepare"], None),
+    ("29c_samap_alignment", ["29b_samap_homology"], None),
+    ("29d_samap_transfer", ["29c_samap_alignment"], None),
+    ("29e_samap_gene_pairs", ["29c_samap_alignment"], None),
+    ("29_contract", ["29d_samap_transfer", "29e_samap_gene_pairs"], None),
     ("29_cross_species_samap", [], "data/proteins/hs.fa"),
     ("30_cross_species_saturn", [], "data/embeddings/human.pt"),
     ("31_atlas_benchmark", ["28_reference_mapping_scarches"], None),
@@ -81,6 +88,12 @@ FIRST_TYPE = 'sc.read_h5ad(IN_FILE).obs.query("cell_type == \'{}\'").index[0]'
 PARAMS = {
     "27_atlas_integration": {"EPOCHS": "2"},
     "28_reference_mapping_scarches": {"EPOCHS": "2", "QUERY_EPOCHS": "2", "MIN_VOTE": "1.0"},
+    "29a_samap_prepare": {
+        "FILES": '{s: f"data/samap_test/{s}.h5ad" for s in ["hs", "mm"]}',
+        "SOURCES": '{s: f"data/samap_test/{s}.fa" for s in FILES}',
+        "RELEASE": '"synthetic"'},
+    "29d_samap_transfer": {"PSEUDOBULK": '"data/samap_test/correspondence.csv"'},
+    "29e_samap_gene_pairs": {"ORTHOLOGS": '"data/samap_test/pairs.csv"', "LEFT": '"hs_A"', "RIGHT": '"mm_A"'},
     "29_cross_species_samap": {"FILES": '{"hs": "data/external/human.h5ad", "mm": "data/external/mouse.h5ad"}'},
     "30_cross_species_saturn": {"FILES": '{"human": "data/external/human.h5ad", "mouse": "data/external/mouse.h5ad"}'},
     "34_conserved_gene_programs": {"PROGRAM": '[f"ENSG{i:011}" for i in range(6, 10)]'},
@@ -137,11 +150,13 @@ def make_test_data_notebook():
 
 def prepare(step):
     """Read a notebook, apply test parameters and code replacements, return (notebook, replacements not found)."""
-    if step in ("26_fixture", "34_contract"):
-        script = "make_atlas_data.py" if step == "26_fixture" else "check_atlas.py"
+    scripts = {"26_fixture": "make_atlas_data.py", "34_contract": "check_atlas.py",
+               "29_fixture": "make_samap_data.py", "29_contract": "check_samap.py"}
+    if step in scripts:
+        name = "sc-samap" if step.startswith("29") else "sc-core"
         nb = nbformat.v4.new_notebook()
-        nb.cells = [nbformat.v4.new_code_cell((TESTS_DIR / script).read_text())]
-        nb.metadata["kernelspec"] = {"name": "sc-core", "display_name": "sc-core", "language": "python"}
+        nb.cells = [nbformat.v4.new_code_cell((TESTS_DIR / scripts[step]).read_text())]
+        nb.metadata["kernelspec"] = {"name": name, "display_name": name, "language": "python"}
         return nb, []
     if step == "make_test_data":
         return make_test_data_notebook(), []
