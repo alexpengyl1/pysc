@@ -4,29 +4,72 @@
 
 ## 完整流程图与输入文件
 
-**第一次分析从 01 开始。已有注释数据，直接按问题选一行。** 选择 03 或 04 做批次校正时，先确认技术批次与疾病、组织或发育阶段能区分。不同研究和不同图谱分别使用独立项目目录。
+**原始数据从 01 开始。已有结果时先[检查对象](#inspect)，再按问题选一行。** 选择 03 或 04 做批次校正时，先确认技术批次与疾病、组织或发育阶段能区分。不同研究和不同图谱分别使用独立项目目录。
 
 ![从 01 到 05 的主线及从注释数据出发的可选分析路径](workflow_zh.svg)
 
-#### 先确认从哪个文件接着做
+<a id="inspect"></a>
 
-| 手头的数据 | 打开哪个模板 | 需要设置什么 |
+## 已有 H5AD，先看文件里保留了什么
+
+把 `INPUT` 指向已有结果，包括外部图谱。字段列表只能确认数据是否存在。还需向数据提供者核实物种、基因 ID、归一化方式、参考模型和供体来源。[核对 05 字段](atlas.md) · [全部步骤](#步骤总表)
+
+```python
+# Step: inspect the stored data before choosing a notebook
+# Input: an existing H5AD file
+# Output: available annotations, layers, embeddings and graphs
+import anndata as ad
+
+INPUT = "results/27_atlas_integration/objects/27_atlas.h5ad"
+a = ad.read_h5ad(INPUT, backed="r")
+try:
+    print("cells, features:", a.shape)
+    print("feature space:", a.uns.get("feature_space", "check source"))
+    print("obs:", list(a.obs.columns))
+    print("layers:", list(a.layers))
+    print("obsm:", list(a.obsm))
+    print("obsp:", list(a.obsp))
+    for key in ["species", "study", "donor", "stage", "cell_type", "label", "role"]:
+        if key in a.obs:
+            print(key, a.obs[key].nunique(), "missing:", a.obs[key].isna().sum())
+finally:
+    a.file.close()
+```
+
+| 已有内容 | 可以继续 | 还缺什么 |
 |---|---|---|
-| 10x 计数和样本信息 | 01 → 02 | 按样本检查 QC 和双细胞，再检查聚类与 marker。 |
-| 已完成 02、03 或 04 | [05 注释](../notebooks/05_annotate.ipynb) | 将 `IN_FILE` 指向 `02_processed.h5ad`、`03_integrated.h5ad`（默认）或 `04_scvi.h5ad`。 |
-| 单份 `05_annotated.h5ad` | 06–21、23、24 中按需选 | 13 另需剪接计数，14 读取 11 或 13 并切换相应的核，18 另需 VDJ。21 先运行 21a，24 先运行 24a 导出块。 |
-| 多份原物种 05 | 同物种从 27 开始。人鼠比较选 26、29a 或 30 | 保留全基因 log1p 和原始 counts。先核对 [ID、供体和阶段字段](atlas.md)。 |
-| RNA + ATAC 或甲基化 | 22 或 25 | 直接从相应测定数据开始。 |
+| 只有 UMAP 或坐标表 | 按已有标签展示分布 | 二维坐标无法恢复原始 counts、邻居图或模型 |
+| 只有表达矩阵和标签 | 明确是归一化表达时可以画 marker。组成比较另需样本、条件与样本表 | 找回原始计数后再训练 27、运行 29a 或 30。只保留 HVG 的文件无法恢复缺失基因 |
+| 03 或 04 的簇、UMAP 和完整表达 | 在 05 将 `IN_FILE` 指向自己的文件。没有批次校正时直接用 02 | 如果外部对象已有可靠注释，保留原列并映射到 `cell_type`，无需再注释 |
+| 05 或符合相同约定的外部对象 | 06 看组成，07 做探索性差异与富集，09/10 看通讯，11 看单条谱系 | 核对样本与独立供体。07 逐细胞检验不能替代供体水平推断 |
+| 27 的 `X_pca` 和 `X_scVI` | 直接评估整合，或基于 `X_scVI` 建邻居图和 UMAP | 31 还要 `species`、`label`、`batch`、`donor` 和可比较的多供体、多类别数据。04 也有 `X_scVI`，不能仅凭同名字段当作 27 |
+| 28 的投影和预测 | 在 `28_mapped.h5ad` 按 `role` 区分查询和参考。用 `X_joint_umap` 展示，用 `X_scArches` 比较邻居 | 无独立真值时报告支持度、距离和 Unknown 比例，不能报告准确率 |
+| 29c 的联合 H5AD | 看 `X_umap` 和 `obsp["connectivities"]`。保留图，避免默认重建邻居 | 29d/e 需可信的 `29c_alignment.pkl`。只有 H5AD 时找回模型或从原 29a/b 结果重跑 29c |
+| 30 的 SATURN 对象 | `X_SATURN` 用于邻居和聚类，`X` 表示宏基因活性 | 按物种与原始细胞 ID 找回 05 检查真实表达。30 不能直接传给 32/33 |
 
+**接回早期模块。** 13 需要剪接计数，14 读取 11 或 13 的结果，18 另需 VDJ，21 和 24 先运行各自导出步骤。22、25 需要相应的多组学或甲基化测定。
 
+<a id="new-query"></a>
 
-[人鼠造血实例](atlas.md) · [SAMap 分步指南](samap.md) · [数据约定](#数据约定)
+## 新样本该加入图谱，还是投到参考上？
 
-### 人鼠图谱怎么选路线
+以“已整合 8 名供体，又到 2 名供体”为例。先检查新供体是否已经出现在 27 的供体列表中。跨研究的供体 ID 必须能识别同一人，不能只比较条形码。
 
-- **比较细胞和表达。** 用 [26](figure_gallery.zh-CN.md#step-26) 建立一对一同源基因子集，[27](figure_gallery.zh-CN.md#step-27) 训练联合 scVI。检查 [31](figure_gallery.zh-CN.md#step-31) 的分离度与批次指标后，用 [32](figure_gallery.zh-CN.md#step-32) 比较相同发育窗口的供体表达。研究发育顺序再跑 [33](figure_gallery.zh-CN.md#step-33)。[34](figure_gallery.zh-CN.md#step-34) 读取 32 的表达表，需结合生物学标志和 33 的结果手动设定阶段。
-- **映射新供体或 iPSC。** 把参考与查询都纳入 [27](figure_gallery.zh-CN.md#step-27)，在 [28](figure_gallery.zh-CN.md#step-28) 的 `HOLDOUT` 列出全部查询供体。28 从 counts 重新训练独立参考。[31](figure_gallery.zh-CN.md#step-31) 完整运行需要 27 的图谱和 28 的预测表。没有查询时跳过 31 的留出评估块，单独执行末尾的日志块。
-- **比较序列同源关系。** 直接从两份原物种 05 运行 [29a](figure_gallery.zh-CN.md#step-29a) → [29b](figure_gallery.zh-CN.md#step-29b) → [29c](figure_gallery.zh-CN.md#step-29c)。保存 29c 模型后，[29d](figure_gallery.zh-CN.md#step-29d) 做标签转移，[29e](figure_gallery.zh-CN.md#step-29e) 找基因对，两者可独立重跑。已有 [32](figure_gallery.zh-CN.md#step-32) 或 [26](figure_gallery.zh-CN.md#step-26) 的结果时可以加入对照。若使用预计算蛋白向量和 CUDA，可另选 [30](figure_gallery.zh-CN.md#step-30) SATURN。
+1. **想重新发现细胞群。** 让 10 名供体共同定义空间。在新项目中把同基因集的 05 文件列入 [27](../notebooks/27_atlas_integration.ipynb) 的 `FILES`，每个细胞只放一次。27 丢弃旧坐标，从 counts 重新学习。若原来的 8 名已合并在一份全基因 05 里，不必拆回 8 份。
+2. **想用 8 名供体给另 2 名预测标签，允许重训参考。** 如果 27 已包含全部 10 人，直接运行 [28](../notebooks/28_reference_mapping_scarches.ipynb)。否则先在新目录按上一条准备合并对象。设置 `REFERENCE`，把同物种查询供体全部列入 `HOLDOUT`。其余物种也会进入查询。28 只用剩余参考供体的 counts 训练。未注释查询填 `Unknown`，保留独立验证标签。
+3. **必须复用原来的参考坐标。** 现有 28 不支持直接载入既有模型追加新文件。保留原始参考模型、特征顺序、批次配置和参考坐标。若最初由 28 建参考，保留 `28_reference/` 和 `28_reference.npy`。需要另行适配查询加载步骤，并验证原参考坐标没有漂移。只有 `X_scVI` 或 `27_model/` 无法代替原来的 28 参考。
+
+**怎样评估？** [31](../notebooks/31_atlas_benchmark.ipynb) 整本运行需要 27 和 28。只有 27 时跳过 “Evaluate independent truth by query species” 并运行日志块。只有 `28_transfer.csv` 时运行导入与参数块、该验证块和日志块即可。验证只针对 `label` 有独立真值的细胞。已参与训练的标签不能再当作独立证据。
+
+## 两个物种分别整合过，怎样往下接？
+
+假设人和小鼠分别已做过 04 → 05。先保留两份 05。若只有一个混合对象，需核实能否按物种恢复全基因 counts、表达和原基因 ID。26 切掉的基因无法靠拆分 27 补回。
+
+- **定量比较。** 有同源表时 [26](figure_gallery.zh-CN.md#step-26) → [27](figure_gallery.zh-CN.md#step-27)。已有相同基因定义的联合对象，可设置 32 或 33 的 `INPUT` 直接使用。32 需要 `species/label/stage/donor` 和 `layers["counts"]`，按供体汇总。33 需要 `species/label/stage`、匹配的 log 表达和各物种的起止细胞，分物种重新计算轨迹。两步均不读取联合 scVI 坐标。
+- **比较阶段。** 只有一个可比窗口可做 [32](figure_gallery.zh-CN.md#step-32)。有多个可比窗口时把 `32_profiles.csv` 交给 [34](figure_gallery.zh-CN.md#step-34)，手动设定 `WINDOWS`。若有连续谱系可单独做 [33](figure_gallery.zh-CN.md#step-33)。34 不读取 33 的路径，拟时序不能直接换算胚胎年龄。
+- **比较标签或基因伙伴。** 从原物种 counts 与蛋白序列做 [29a–c](samap.md)。已对齐同一批细胞时，改标签只需用 `ANNOTATIONS` 重新运行 29d 或 29e。29e 需两侧可信的细胞群。若新增细胞则重新对齐。也可在具备蛋白向量和 CUDA 时独立选 [30](figure_gallery.zh-CN.md#step-30)。
+
+[人鼠造血实例](atlas.md) · [数据约定](#数据约定) · [SAMap 分步指南](samap.md)
 
 | SAMap | 输入 | 主要输出 |
 |---|---|---|

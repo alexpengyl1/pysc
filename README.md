@@ -12,7 +12,9 @@
 
 [快速开始](docs/guide.zh-CN.md#快速开始)　 · 　[全部步骤](docs/guide.zh-CN.md#步骤总表)　 · 　[流程图](docs/workflow_zh.svg)　 · 　[安装 Skill](docs/guide.zh-CN.md#skill-zh)
 
-**读图时先看上半部分。** 从 10x 数据开始，依次完成 01、02 和 05。03 与 04 是可选的批次校正方法，选一种即可。完成注释后，从下半部分挑一条符合研究问题的路线。
+**从你已有的文件开始。** 原始 10x 数据看图顶端。单物种数据看 A，已有联合图谱看 B，手里是两个物种各自的表达矩阵看 C。每行是一种选择。
+
+[已有整合数据，下一步做什么？](#resume-zh)　 · 　[检查自己的 H5AD](docs/guide.zh-CN.md#inspect)
 
 [![单细胞分析流程，从样本读取、质控和注释，到下游分析与跨物种图谱](docs/workflow_zh.svg)](docs/workflow_zh.svg)
 
@@ -32,17 +34,31 @@
 - **哪些细胞可能互相传递信号？** 用 [CellPhoneDB](notebooks/09_ccc_cellphonedb.ipynb) 或 [LIANA](notebooks/10_ccc_liana.ipynb) 筛选候选配体与受体。
 - **哪些基因在同一类细胞里一起变化？** 用 [Hotspot](notebooks/19_modules_hotspot.ipynb) 寻找共表达模块。
 
-### 从多份样本到图谱
+<a id="resume-zh"></a>
 
-每个研究或物种先各自完成注释。保留全基因表达和原始 counts，再根据目标选择路线。点击方法名可打开 Notebook 或分步指南。
+### 已经整合过了，下一步做什么？
 
-| 研究目标 | 从哪里开始 | 先看什么结果 |
-| --- | --- | --- |
-| 合并同一物种的研究 | 多份 05 → [27 scVI](notebooks/27_atlas_integration.ipynb) | 在 `X_scVI` 中检查同类细胞能否跨研究聚在一起 |
-| 给新供体标注细胞类型 | 27 → [28 scArches](notebooks/28_reference_mapping_scarches.ipynb) → [31 评估](notebooks/31_atlas_benchmark.ipynb) | 在 28 留出查询供体，查看预测标签、支持度与未匹配细胞 |
-| 比较人鼠表达 | [26 同源基因](notebooks/26_ortholog_mapping.ipynb) → 27 → [32 表达相关性](notebooks/32_celltype_correspondence.ipynb) | 在相同发育窗口，比较按供体汇总的表达谱 |
-| 寻找跨物种细胞对应 | 两份原物种 05 → [29a–c SAMap](docs/samap.md) | 29d 看细胞群对应分数，29e 看候选基因对，两步可独立运行 |
-| 用蛋白特征整合物种 | 原物种 05 和蛋白向量 → [30 SATURN](notebooks/30_cross_species_saturn.ipynb) | 用 `X_SATURN` 看细胞分布，用 `X` 查看 Macrogene 活性 |
+**先看已有细胞能否回答问题。** 例如你已经把 8 个供体整合到一份 05 里，只想比较病例和对照，直接用上面的 06 或 07。如果另一项研究也要参与定义细胞群，再考虑联合建图。
+
+| 手里的结果 | 想回答的问题 | 下一步 |
+|---|---|---|
+| 03 Harmony / BBKNN 或 04 scVI | 这些簇是什么细胞？ | 缺注释就做 [05](notebooks/05_annotate.ipynb)。已有可信标签和完整表达时，核对字段后接下游 |
+| 多份同物种 05 | 想让不同研究的细胞共同聚类 | 先对齐基因，再用 [27](notebooks/27_atlas_integration.ipynb) 从 counts 联合训练。各自的 UMAP 保留作对照 |
+| `27_atlas.h5ad` | 批次校正后，稀有群还分得开吗？ | 做 [31 的整合评估](notebooks/31_atlas_benchmark.ipynb)，对比 PCA 和 scVI。无需先跑 28 |
+| 27 已包含待查询供体 | 这些细胞最接近参考中的哪个类型？ | [28](notebooks/28_reference_mapping_scarches.ipynb) 留出查询供体，重训参考后映射。若已有 `28_transfer.csv`，直接看预测和距离 |
+| 27 是人鼠共享基因图谱 | 比较细胞类型、轨迹还是阶段变化？ | 比表达用 [32](notebooks/32_celltype_correspondence.ipynb)，比发育顺序用 [33](notebooks/33_trajectory_alignment.ipynb)。比较早晚变化时，从 32 的供体表接 [34](notebooks/34_conserved_gene_programs.ipynb) |
+| 29c 已完成 | 只想换注释或研究另一对细胞群 | `29c_joint.h5ad` 用于看图。用原模型 `29c_alignment.pkl` 分别跑 [29d](notebooks/29d_samap_transfer.ipynb) 或 [29e](notebooks/29e_samap_gene_pairs.ipynb) |
+| `30_macrogenes.h5ad` | 看细胞分布还是基因表达？ | 用 `X_SATURN` 建邻居图。这里的 `X` 是宏基因活性，查单个基因回到各物种的 05 |
+
+**新样本在建图之后才到？** 先决定是否必须保留原参考。当前 28 从包含参考和查询的对象重新划分供体，不能直接把新文件追加到旧模型。[查看新供体的三种处理方式](docs/guide.zh-CN.md#new-query)
+
+### 只有两份独立的物种图谱
+
+都从各自的全基因 05 出发。即便人和小鼠分别做过 scVI，它们的坐标也不能直接拼起来。
+
+- **要比较同源基因表达**　有一对一同源表时，走 [26](notebooks/26_ortholog_mapping.ipynb) → 27，再选 32 或 33。
+- **要找细胞群和基因伙伴**　有蛋白序列和 Ensembl ID 时，走 [SAMap 29a–c](docs/samap.md)，再选 29d 或 29e。
+- **要比较宏基因活性**　有蛋白向量、细胞标签和 CUDA 时，走 [SATURN 30](notebooks/30_cross_species_saturn.ipynb)。
 
 ### 跨物种比较
 
@@ -76,7 +92,9 @@
 
 [Quick start](docs/guide.md#quick-start) · [All steps](docs/guide.md#steps) · [Workflow diagram](docs/workflow_en.svg) · [Install the skill](docs/guide.md#skill-en)
 
-**Start at the top of the diagram.** For 10x counts, follow 01 → 02 → 05. If you need batch correction, insert either 03 or 04 before annotation. Then choose one route from the lower half.
+**Start with the file you have.** For raw counts, start at the top. Use A for single-species datasets, B for an existing atlas and C for separate species matrices. Each row is a choice.
+
+[Resume an integrated dataset](#resume-en) · [Inspect your H5AD](docs/guide.md#inspect)
 
 [![Single-cell workflow from sample import and QC to annotation, downstream analysis and cross-species atlases](docs/workflow_en.svg)](docs/workflow_en.svg)
 
@@ -96,17 +114,31 @@ Most downstream analyses start from `05_annotated.h5ad`. Keep sample and donor I
 - **Which cells might exchange signals?** Screen ligand–receptor pairs with [CellPhoneDB](notebooks/09_ccc_cellphonedb.ipynb) or [LIANA](notebooks/10_ccc_liana.ipynb).
 - **Which genes vary together within a cell type?** Find expression modules with [Hotspot](notebooks/19_modules_hotspot.ipynb).
 
-### From samples to an atlas
+<a id="resume-en"></a>
 
-Annotate each study or species separately. Keep full expression profiles and raw counts. Choose a route below and follow the method links to the notebooks or walkthrough.
+### Already integrated your data?
 
-| Goal | Route | What to inspect |
-| --- | --- | --- |
-| Combine studies within a species | Multiple 05 files → [27 scVI](notebooks/27_atlas_integration.ipynb) | Check whether cells of the same type group across studies in `X_scVI` |
-| Label a new donor | 27 → [28 scArches](notebooks/28_reference_mapping_scarches.ipynb) → [31 Evaluation](notebooks/31_atlas_benchmark.ipynb) | Hold out query donors in 28. Review predictions, support and rejected labels |
-| Compare human and mouse expression | [26 Orthologs](notebooks/26_ortholog_mapping.ipynb) → 27 → [32 Correlation](notebooks/32_celltype_correspondence.ipynb) | Compare donor-level profiles in matched developmental windows |
-| Match populations across species | Two native 05 files → [29a–c SAMap](docs/samap.md) | Run 29d for population scores or 29e for gene pairs independently |
-| Integrate protein features | Native 05 files and protein embeddings → [30 SATURN](notebooks/30_cross_species_saturn.ipynb) | Explore cell positions in `X_SATURN` and macrogene activity in `X` |
+**Can the cells you already have answer the question?** If eight donors are annotated together in one 05 file, compare cases and controls with 06 or 07. Consider a new joint fit when another study must contribute to the same space.
+
+| Available result | Question | Next step |
+|---|---|---|
+| 03 Harmony / BBKNN or 04 scVI | What are these clusters? | Use [05](notebooks/05_annotate.ipynb) if labels are missing. With reliable labels and full expression, check the fields and continue downstream |
+| Several 05 files from one species | How can I cluster studies together? | Match features and fit [27](notebooks/27_atlas_integration.ipynb) on counts. Keep individual UMAPs for comparison |
+| `27_atlas.h5ad` | Did rare types remain distinct? | Compare PCA and scVI in the integration blocks of [31](notebooks/31_atlas_benchmark.ipynb). Skip 28 |
+| 27 already includes the query donors | Which reference types fit the query? | [28](notebooks/28_reference_mapping_scarches.ipynb) holds out donors and refits the reference. If you have `28_transfer.csv`, inspect predictions and distances directly |
+| Human and mouse share orthologs in 27 | Which types, trajectories or changes correspond? | Choose [32](notebooks/32_celltype_correspondence.ipynb) for expression or [33](notebooks/33_trajectory_alignment.ipynb) for timing. For stage changes, use the donor profiles from 32 in [34](notebooks/34_conserved_gene_programs.ipynb) |
+| Completed 29c | Can I change labels or inspect another pair? | View `29c_joint.h5ad`. Reuse `29c_alignment.pkl` for [29d](notebooks/29d_samap_transfer.ipynb) or [29e](notebooks/29e_samap_gene_pairs.ipynb) |
+| `30_macrogenes.h5ad` | Where are the cells and what do they express? | Build neighbors on `X_SATURN`. Here `X` stores macrogene activities. Read individual genes in native 05 files |
+
+**Did the new sample arrive later?** Decide whether the original reference must stay fixed. Step 28 splits a combined input and refits the reference. It cannot append a new file to a saved model directly. [Compare three options](docs/guide.md#new-query)
+
+### Two independently integrated species
+
+Start from each species’ full-gene 05 file. Separately trained scVI coordinates do not share axes.
+
+- **Compare ortholog expression.** With a one-to-one gene table, run [26](notebooks/26_ortholog_mapping.ipynb) → 27, then choose 32 or 33.
+- **Find cell and gene partners.** With protein sequences and Ensembl IDs, run [SAMap 29a–c](docs/samap.md), then choose 29d or 29e.
+- **Compare macrogene activity.** With protein embeddings, cell labels and CUDA, use [SATURN 30](notebooks/30_cross_species_saturn.ipynb).
 
 ### Cross-species comparisons
 

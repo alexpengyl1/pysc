@@ -2,13 +2,13 @@
 
 [图谱分析结果图集](figure_gallery.zh-CN.md) · [Figure gallery](figure_gallery.md)
 
-**先确定问题。** 新供体是否接近已有细胞状态，用 28。要建立新图谱，用 27。比较人鼠时，先用 26 量化丢失的基因，再决定是否需要保留旁系同源关系的 29 或基于蛋白嵌入的 30。比较表达回到 32–34 的供体和基因层面。[论文和代码核对记录](atlas_sources.md)
+**已有数据先选起点。** [核对已有对象](guide.zh-CN.md#inspect)。用 27 建联合图谱，用 28 留出查询供体后重训参考。已有 27 的人鼠共享基因对象时，按问题直接选 32 或 33。若要研究多对多同源关系，从原物种 05 开始 29a。30 使用蛋白向量。26 只用于一对一分支，也可作为其他路线的可选对照。[论文和代码核对记录](atlas_sources.md)
 
-**Choose the question first.** Use 27 to build a multi-study atlas, 28 to map onto a fixed core and 31 to check what correction removed. For human–mouse comparisons use 26 first to audit losses. Use 29 for many-to-many sequence homology or 30 for protein similarity. Return to measured expression for 32–34. The example below describes an analysis design. The included test uses synthetic cells.
+**Start from saved data.** [Check the available fields](guide.md#inspect). Fit a joint atlas with 27 or hold out queries and refit the reference with 28. With a shared human–mouse 27 object, choose 32 or 33 directly. For many-to-many links or protein embeddings, start 29a or 30 from native 05 files. Step 26 is optional for these two routes. Examples use synthetic test data.
 
 ## 1 · 独立准备数据 / Prepare each study independently
 
-Run 01 → 02 → optional 03/04 → 05 in separate project folders for each study. Check doublets, mitochondrial conventions, tissue and stage coverage, maternal contamination where relevant, and markers in each donor. Keep original files. Use the same tissue and comparable lineage for 32–34. Merge technical lanes for the same donor before counting replicates. Save a manifest with source accession, assembly, processing version, donor, sample and assay. Use these fields in each 05 file.
+For new studies run 01 → 02 → optional 03/04 → 05 in separate project folders for each study. Check doublets, mitochondrial conventions, tissue and stage coverage, maternal contamination where relevant, and markers in each donor. Keep original files. Use the same tissue and comparable lineage for 32–34. Merge technical lanes for the same donor before counting replicates. Save a manifest with source accession, assembly, processing version, donor, sample and assay. Use these fields in each 05 file.
 
 |位置 / Field|约定 / Contract|
 |---|---|
