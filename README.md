@@ -30,17 +30,17 @@ Yueling Peng 整理的 pysc 提供单细胞分析的 [Jupyter Notebook](notebook
 
 #### 人鼠图谱怎么选路线
 
-- **比较细胞和表达。** 用 26 建立一对一同源基因子集，27 训练联合 scVI。检查 31 的分离度与批次指标后，用 32 比较相同发育窗口的供体表达。研究发育顺序再跑 33。34 读取 32 的表达表，需结合生物学标志和 33 的结果手动设定阶段。
-- **映射新供体或 iPSC。** 把参考与查询都纳入 27，在 28 的 `HOLDOUT` 列出全部查询供体。28 从 counts 重新训练独立参考。31 完整运行需要 27 的图谱和 28 的预测表。没有查询时跳过 31 的留出评估块，单独执行末尾的日志块。
-- **比较序列同源关系。** 直接从两份原物种 05 运行 29a–c。保存 29c 模型后，29d 做标签转移，29e 找基因对，两者可独立重跑。已有 32 或 26 的结果时可以加入对照。若使用预计算蛋白向量和 CUDA，可另选 30 SATURN。
+- **比较细胞和表达。** 用 [26](docs/figure_gallery.zh-CN.md#step-26) 建立一对一同源基因子集，[27](docs/figure_gallery.zh-CN.md#step-27) 训练联合 scVI。检查 [31](docs/figure_gallery.zh-CN.md#step-31) 的分离度与批次指标后，用 [32](docs/figure_gallery.zh-CN.md#step-32) 比较相同发育窗口的供体表达。研究发育顺序再跑 [33](docs/figure_gallery.zh-CN.md#step-33)。[34](docs/figure_gallery.zh-CN.md#step-34) 读取 32 的表达表，需结合生物学标志和 33 的结果手动设定阶段。
+- **映射新供体或 iPSC。** 把参考与查询都纳入 [27](docs/figure_gallery.zh-CN.md#step-27)，在 [28](docs/figure_gallery.zh-CN.md#step-28) 的 `HOLDOUT` 列出全部查询供体。28 从 counts 重新训练独立参考。[31](docs/figure_gallery.zh-CN.md#step-31) 完整运行需要 27 的图谱和 28 的预测表。没有查询时跳过 31 的留出评估块，单独执行末尾的日志块。
+- **比较序列同源关系。** 直接从两份原物种 05 运行 [29a](docs/figure_gallery.zh-CN.md#step-29a) → [29b](docs/figure_gallery.zh-CN.md#step-29b) → [29c](docs/figure_gallery.zh-CN.md#step-29c)。保存 29c 模型后，[29d](docs/figure_gallery.zh-CN.md#step-29d) 做标签转移，[29e](docs/figure_gallery.zh-CN.md#step-29e) 找基因对，两者可独立重跑。已有 [32](docs/figure_gallery.zh-CN.md#step-32) 或 [26](docs/figure_gallery.zh-CN.md#step-26) 的结果时可以加入对照。若使用预计算蛋白向量和 CUDA，可另选 [30](docs/figure_gallery.zh-CN.md#step-30) SATURN。
 
 | SAMap | 输入 | 主要输出 |
 |---|---|---|
-| [29a 准备数据](notebooks/29a_samap_prepare.ipynb) | 05 原始 counts、Ensembl FASTA | 基因与蛋白 ID 对照、覆盖情况 |
-| [29b 双向搜索](notebooks/29b_samap_homology.ipynb) | 29a 的两份蛋白序列 | BLAST 表与双向命中 |
-| [29c 对齐](notebooks/29c_samap_alignment.ipynb) | 29a counts + 29b 命中 | 模型、联合图、两张 UMAP |
-| [29d 标签转移](notebooks/29d_samap_transfer.ipynb) | 29c 模型，可选 32 相关性 | 方向性分数、细胞标签、分类概率与拒识 |
-| [29e 基因对](notebooks/29e_samap_gene_pairs.ipynb) | 29c 模型、两侧细胞类型，可选 26 同源表 | 候选标志基因对与替代伙伴 |
+| [29a 准备数据](notebooks/29a_samap_prepare.ipynb) | 05 原始 counts、Ensembl FASTA | 基因与蛋白 ID 对照、覆盖情况 · [看图](docs/figure_gallery.zh-CN.md#step-29a) |
+| [29b 双向搜索](notebooks/29b_samap_homology.ipynb) | 29a 的两份蛋白序列 | BLAST 表与双向命中 · [看图](docs/figure_gallery.zh-CN.md#step-29b) |
+| [29c 对齐](notebooks/29c_samap_alignment.ipynb) | 29a counts + 29b 命中 | 模型、联合图、两张 UMAP · [看图](docs/figure_gallery.zh-CN.md#step-29c) |
+| [29d 标签转移](notebooks/29d_samap_transfer.ipynb) | 29c 模型，可选 32 相关性 | 方向性分数、细胞标签、分类概率与拒识 · [看图](docs/figure_gallery.zh-CN.md#step-29d) |
+| [29e 基因对](notebooks/29e_samap_gene_pairs.ipynb) | 29c 模型、两侧细胞类型，可选 26 同源表 | 候选标志基因对与替代伙伴 · [看图](docs/figure_gallery.zh-CN.md#step-29e) |
 
 ### 步骤总表
 
@@ -71,15 +71,15 @@ Yueling Peng 整理的 pysc 提供单细胞分析的 [Jupyter Notebook](notebook
 | 23 | `23_metacells` | sc-metacell | 元细胞（metacells） |
 | 24 | `24_grn_celloracle` | Docker | 按细胞群构建 GRN（CellOracle） |
 | 25 | `25_methylation_scage` | sc-core | 单细胞甲基化表观年龄（scAge，非转录组） |
-| 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | 审计一对一直系同源基因 |
-| 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | 同物种或人鼠联合图谱 |
-| 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | 固定参考图谱与查询映射 |
-| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | 旧版单步 SAMap，仅输出对应分数和图。[分步版 29a–e](docs/samap.md) |
-| 30 | [`30_cross_species_saturn`](notebooks/30_cross_species_saturn.ipynb) | sc-saturn | SATURN 蛋白嵌入与宏基因 |
-| 31 | [`31_atlas_benchmark`](notebooks/31_atlas_benchmark.ipynb) | sc-scvi | 整合评估与留出验证 |
-| 32 | [`32_celltype_correspondence`](notebooks/32_celltype_correspondence.ipynb) | sc-core | 供体伪批量表达与细胞对应 |
-| 33 | [`33_trajectory_alignment`](notebooks/33_trajectory_alignment.ipynb) | sc-atlas | 独立拟时序与动态时间规整 |
-| 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | 保守与分化的基因程序 |
+| 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | 审计一对一直系同源基因 · [看图](docs/figure_gallery.zh-CN.md#step-26) |
+| 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | 同物种或人鼠联合图谱 · [看图](docs/figure_gallery.zh-CN.md#step-27) |
+| 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | 固定参考图谱与查询映射 · [看图](docs/figure_gallery.zh-CN.md#step-28) |
+| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | 旧版单步 SAMap，仅输出对应分数和图。[分步版 29a–e](docs/samap.md) · [分数示例](docs/figure_gallery.zh-CN.md#step-29d) |
+| 30 | [`30_cross_species_saturn`](notebooks/30_cross_species_saturn.ipynb) | sc-saturn | SATURN 蛋白嵌入与宏基因 · [论文图](docs/figure_gallery.zh-CN.md#step-30) |
+| 31 | [`31_atlas_benchmark`](notebooks/31_atlas_benchmark.ipynb) | sc-scvi | 整合评估与留出验证 · [看图](docs/figure_gallery.zh-CN.md#step-31) |
+| 32 | [`32_celltype_correspondence`](notebooks/32_celltype_correspondence.ipynb) | sc-core | 供体伪批量表达与细胞对应 · [看图](docs/figure_gallery.zh-CN.md#step-32) |
+| 33 | [`33_trajectory_alignment`](notebooks/33_trajectory_alignment.ipynb) | sc-atlas | 独立拟时序与动态时间规整 · [看图](docs/figure_gallery.zh-CN.md#step-33) |
+| 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | 保守与分化的基因程序 · [看图](docs/figure_gallery.zh-CN.md#step-34) |
 
 
 ### 每一步详解
@@ -1269,17 +1269,17 @@ Curated by Yueling Peng, pysc provides [Jupyter notebooks](notebooks), [Spyder s
 
 #### Choose an atlas analysis
 
-- **Expression comparisons.** Build a shared subset with 26 and a joint scVI atlas with 27. Review batch mixing and cell separation in 31. Compare donor profiles within matched windows in 32. For developmental order add 33. Step 34 reads 32 profiles and requires manual selection of windows using developmental landmarks and 33.
-- **New donors or iPSC.** Include reference and query files in 27. List all query donors in 28's `HOLDOUT`. Step 28 fits a separate reference from counts. The full 31 workflow reads both the 27 atlas and 28 predictions. Without a query skip the holdout block and run the final logging block separately.
-- **Sequence homology.** Run 29a–c on native 05 files. Reuse 29c for transfer in 29d and gene pairs in 29e independently. Optionally compare with 32 or 26. With precomputed protein vectors and CUDA, 30 SATURN is a separate route.
+- **Expression comparisons.** Build a shared subset with [26](docs/figure_gallery.md#step-26) and a joint scVI atlas with [27](docs/figure_gallery.md#step-27). Review batch mixing and cell separation in [31](docs/figure_gallery.md#step-31). Compare donor profiles within matched windows in [32](docs/figure_gallery.md#step-32). For developmental order add [33](docs/figure_gallery.md#step-33). Step [34](docs/figure_gallery.md#step-34) reads 32 profiles and requires manual selection of windows using developmental landmarks and 33.
+- **New donors or iPSC.** Include reference and query files in [27](docs/figure_gallery.md#step-27). List all query donors in [28](docs/figure_gallery.md#step-28)'s `HOLDOUT`. Step 28 fits a separate reference from counts. The full [31](docs/figure_gallery.md#step-31) workflow reads both the 27 atlas and 28 predictions. Without a query skip the holdout block and run the final logging block separately.
+- **Sequence homology.** Run [29a](docs/figure_gallery.md#step-29a) → [29b](docs/figure_gallery.md#step-29b) → [29c](docs/figure_gallery.md#step-29c) on native 05 files. Reuse 29c for transfer in [29d](docs/figure_gallery.md#step-29d) and gene pairs in [29e](docs/figure_gallery.md#step-29e) independently. Optionally compare with [32](docs/figure_gallery.md#step-32) or [26](docs/figure_gallery.md#step-26). With precomputed protein vectors and CUDA, [30](docs/figure_gallery.md#step-30) SATURN is a separate route.
 
 | SAMap | Input | Main output |
 |---|---|---|
-| [29a Prepare](notebooks/29a_samap_prepare.ipynb) | Native counts and Ensembl FASTA | Protein ID audit and coverage |
-| [29b Reciprocal search](notebooks/29b_samap_homology.ipynb) | Two 29a proteomes | BLAST tables and reciprocal pairs |
-| [29c Align](notebooks/29c_samap_alignment.ipynb) | 29a counts and 29b hits | Checkpoint, joint graph and two UMAPs |
-| [29d Transfer](notebooks/29d_samap_transfer.ipynb) | 29c and optional 32 correlations | Directional scores, labels, probabilities and rejection |
-| [29e Gene pairs](notebooks/29e_samap_gene_pairs.ipynb) | 29c, cell types and optional 26 pairs | Marker pairs and alternative partners |
+| [29a Prepare](notebooks/29a_samap_prepare.ipynb) | Native counts and Ensembl FASTA | Protein ID audit and coverage · [Figures](docs/figure_gallery.md#step-29a) |
+| [29b Reciprocal search](notebooks/29b_samap_homology.ipynb) | Two 29a proteomes | BLAST tables and reciprocal pairs · [Figures](docs/figure_gallery.md#step-29b) |
+| [29c Align](notebooks/29c_samap_alignment.ipynb) | 29a counts and 29b hits | Checkpoint, joint graph and two UMAPs · [Figures](docs/figure_gallery.md#step-29c) |
+| [29d Transfer](notebooks/29d_samap_transfer.ipynb) | 29c and optional 32 correlations | Directional scores, labels, probabilities and rejection · [Figures](docs/figure_gallery.md#step-29d) |
+| [29e Gene pairs](notebooks/29e_samap_gene_pairs.ipynb) | 29c, cell types and optional 26 pairs | Marker pairs and alternative partners · [Figures](docs/figure_gallery.md#step-29e) |
 
 ### Steps
 
@@ -1310,15 +1310,15 @@ Curated by Yueling Peng, pysc provides [Jupyter notebooks](notebooks), [Spyder s
 | 23 | `23_metacells` | sc-metacell | Metacells |
 | 24 | `24_grn_celloracle` | Docker | Cluster-specific GRNs (CellOracle) |
 | 25 | `25_methylation_scage` | sc-core | Epigenetic age from single-cell methylation (scAge; not RNA-seq) |
-| 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | One-to-one ortholog audit |
-| 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | Multi-study or joint atlas |
-| 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | Fixed-reference mapping |
-| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | Legacy single-step scores and heatmap. [Modular 29a–e](docs/samap.md) |
-| 30 | [`30_cross_species_saturn`](notebooks/30_cross_species_saturn.ipynb) | sc-saturn | SATURN protein embeddings and macrogenes |
-| 31 | [`31_atlas_benchmark`](notebooks/31_atlas_benchmark.ipynb) | sc-scvi | Integration and holdout diagnostics |
-| 32 | [`32_celltype_correspondence`](notebooks/32_celltype_correspondence.ipynb) | sc-core | Donor pseudobulk correspondence |
-| 33 | [`33_trajectory_alignment`](notebooks/33_trajectory_alignment.ipynb) | sc-atlas | Independent trajectories and DTW |
-| 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | Conserved and divergent gene programs |
+| 26 | [`26_ortholog_mapping`](notebooks/26_ortholog_mapping.ipynb) | sc-core | One-to-one ortholog audit · [Figures](docs/figure_gallery.md#step-26) |
+| 27 | [`27_atlas_integration`](notebooks/27_atlas_integration.ipynb) | sc-scvi | Multi-study or joint atlas · [Figures](docs/figure_gallery.md#step-27) |
+| 28 | [`28_reference_mapping_scarches`](notebooks/28_reference_mapping_scarches.ipynb) | sc-scvi | Fixed-reference mapping · [Figures](docs/figure_gallery.md#step-28) |
+| 29 | [`29_cross_species_samap`](notebooks/29_cross_species_samap.ipynb) | sc-samap | Legacy single-step scores and heatmap. [Modular 29a–e](docs/samap.md) · [Score example](docs/figure_gallery.md#step-29d) |
+| 30 | [`30_cross_species_saturn`](notebooks/30_cross_species_saturn.ipynb) | sc-saturn | SATURN protein embeddings and macrogenes · [Paper figures](docs/figure_gallery.md#step-30) |
+| 31 | [`31_atlas_benchmark`](notebooks/31_atlas_benchmark.ipynb) | sc-scvi | Integration and holdout diagnostics · [Figures](docs/figure_gallery.md#step-31) |
+| 32 | [`32_celltype_correspondence`](notebooks/32_celltype_correspondence.ipynb) | sc-core | Donor pseudobulk correspondence · [Figures](docs/figure_gallery.md#step-32) |
+| 33 | [`33_trajectory_alignment`](notebooks/33_trajectory_alignment.ipynb) | sc-atlas | Independent trajectories and DTW · [Figures](docs/figure_gallery.md#step-33) |
+| 34 | [`34_conserved_gene_programs`](notebooks/34_conserved_gene_programs.ipynb) | sc-core | Conserved and divergent gene programs · [Figures](docs/figure_gallery.md#step-34) |
 
 
 Each template opens with a detailed header (what it does, inputs, outputs, how to read the results). A Chinese version of these notes is collected under [每一步详解](#每一步详解) above.
