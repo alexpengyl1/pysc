@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="536" viewBox="0 0 1000 536" font-family="Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif">
+<title>Selected SAMap cell type matches in zebrafish and frog embryos</title>
+<desc>Six zebrafish populations and their reported frog partners. Color indicates label agreement only. Adapted from Tarashansky et al., eLife 2021, Supplementary file 3, Original mappings, doi:10.7554/eLife.66747, CC BY 4.0.</desc>
+<rect width="1000" height="536" fill="#faf8f3" rx="18"/>
+<text x="304" y="53" text-anchor="end" font-size="32" fill="#2c2a27" font-weight="600" >Zebrafish</text>
+<text x="304" y="82" text-anchor="end" font-size="20" fill="#666058" font-weight="400" font-style="italic">Danio rerio</text>
+<text x="696" y="53" text-anchor="start" font-size="32" fill="#2c2a27" font-weight="600" >Frog</text>
+<text x="696" y="82" text-anchor="start" font-size="20" fill="#666058" font-weight="400" font-style="italic">Xenopus tropicalis</text>
+<text x="500" y="67" text-anchor="middle" font-size="22" fill="#726756" font-weight="500" letter-spacing="1.5">SAMap</text>
+<path d="M56 108 H944 M56 455 H944" stroke="#d8d1c5" fill="none"/>
+<path d="M330 145 C480 145.0 520 145.0 670 145" stroke="#647477" stroke-width="4" fill="none"/>
+<path d="M330 197 C480 197.0 520 197.0 670 197" stroke="#647477" stroke-width="4" fill="none"/>
+<path d="M330 305 C480 305.0 520 305.0 670 305" stroke="#647477" stroke-width="4" fill="none"/>
+<path d="M330 361 C480 361.0 520 361.0 670 361" stroke="#647477" stroke-width="4" fill="none"/>
+<path d="M330 413 C480 413.0 520 413.0 670 413" stroke="#647477" stroke-width="4" fill="none"/>
+<path d="M330 253 C480 253.0 520 253.0 670 253" stroke="#b34b27" stroke-width="4" fill="none"/>
+<path d="M330 305 C480 294.6 520 263.4 670 253" stroke="#b34b27" stroke-width="4" fill="none"/>
+<path d="M330 361 C480 371.4 520 402.6 670 413" stroke="#b34b27" stroke-width="4" fill="none"/>
+<path d="M330 413 C480 402.6 520 371.4 670 361" stroke="#faf8f3" stroke-width="12" fill="none"/>
+<path d="M330 413 C480 402.6 520 371.4 670 361" stroke="#b34b27" stroke-width="4" fill="none"/>
+<text x="304" y="153" text-anchor="end" font-size="25" fill="#2c2a27" font-weight="400" >Blood</text>
+<text x="696" y="153" text-anchor="start" font-size="25" fill="#2c2a27" font-weight="400" >Blood</text>
+<circle cx="330" cy="145" r="6" fill="#2c2a27"/>
+<circle cx="670" cy="145" r="6" fill="#2c2a27"/>
+<text x="304" y="205" text-anchor="end" font-size="25" fill="#2c2a27" font-weight="400" >Endoderm</text>
+<text x="696" y="205" text-anchor="start" font-size="25" fill="#2c2a27" font-weight="400" >Endoderm</text>
+<circle cx="330" cy="197" r="6" fill="#2c2a27"/>
+<circle cx="670" cy="197" r="6" fill="#2c2a27"/>
+<text x="304" y="261" text-anchor="end" font-size="25" fill="#2c2a27" font-weight="400" >Dorsal organizer</text>
+<text x="696" y="261" text-anchor="start" font-size="25" fill="#2c2a27" font-weight="400" >Spemann organizer</text>
+<circle cx="330" cy="253" r="6" fill="#2c2a27"/>
+<circle cx="670" cy="253" r="6" fill="#2c2a27"/>
+<text x="304" y="313" text-anchor="end" font-size="25" fill="#2c2a27" font-weight="400" >Notochord</text>
+<text x="696" y="313" text-anchor="start" font-size="25" fill="#2c2a27" font-weight="400" >Notochord</text>
+<circle cx="330" cy="305" r="6" fill="#2c2a27"/>
+<circle cx="670" cy="305" r="6" fill="#2c2a27"/>
+<text x="304" y="369" text-anchor="end" font-size="25" fill="#2c2a27" font-weight="400" >Eye primordium</text>
+<text x="696" y="369" text-anchor="start" font-size="25" fill="#2c2a27" font-weight="400" >Eye primordium</text>
+<circle cx="330" cy="361" r="6" fill="#2c2a27"/>
+<circle cx="670" cy="361" r="6" fill="#2c2a27"/>
+<text x="304" y="421" text-anchor="end" font-size="25" fill="#2c2a27" font-weight="400" >Optic</text>
+<text x="696" y="421" text-anchor="start" font-size="25" fill="#2c2a27" font-weight="400" >Optic</text>
+<circle cx="330" cy="413" r="6" fill="#2c2a27"/>
+<circle cx="670" cy="413" r="6" fill="#2c2a27"/>
+<path d="M230 494h45" stroke="#647477" stroke-width="4"/>
+<text x="289" y="501" text-anchor="start" font-size="22" fill="#2c2a27" font-weight="400" >Same label</text>
+<path d="M510 494h45" stroke="#b34b27" stroke-width="4"/>
+<text x="569" y="501" text-anchor="start" font-size="22" fill="#2c2a27" font-weight="400" >Different labels</text>
+</svg>

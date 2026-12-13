@@ -1,65 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="814" viewBox="0 0 1080 814" font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, sans-serif">
-<title>Single-cell analysis routes</title>
-<rect width="1080" height="814" fill="#f7f5ef"/>
-<path d="M0 3H1080" stroke="#292723" stroke-width="2"/>
-<text x="32" y="50" font-size="29" fill="#292723" font-weight="700">From samples to annotated cells</text>
-<text x="891" y="49" font-size="19" fill="#58554e" font-weight="400">pysc  /  01–34</text>
-<text x="32" y="101" font-size="20" fill="#994426" font-weight="700">01</text>
-<text x="32" y="132" font-size="21" fill="#292723" font-weight="600">Import</text>
-<text x="250" y="101" font-size="20" fill="#994426" font-weight="700">02</text>
-<text x="250" y="132" font-size="21" fill="#292723" font-weight="600">QC and clustering</text>
-<text x="550" y="101" font-size="20" fill="#994426" font-weight="700">03 / 04</text>
-<text x="550" y="132" font-size="21" fill="#292723" font-weight="600">Optional integration</text>
-<text x="871" y="101" font-size="20" fill="#994426" font-weight="700">05</text>
-<text x="871" y="132" font-size="21" fill="#292723" font-weight="600">Annotate</text>
-<path d="M173 115h45m-8 -7l8 7 -8 7" fill="none" stroke="#837c72" stroke-width="2"/>
-<path d="M469 115h45m-8 -7l8 7 -8 7" fill="none" stroke="#837c72" stroke-width="2"/>
-<path d="M794 115h45m-8 -7l8 7 -8 7" fill="none" stroke="#837c72" stroke-width="2"/>
-<text x="32" y="175" font-size="20" fill="#58554e" font-weight="400">Process studies and species separately. Go from 02 to 05 when batches need no correction.</text>
-<path d="M32 199H1048" stroke="#292723" stroke-width="2"/>
-<text x="32" y="234" font-size="19" fill="#994426" font-weight="700">Question</text>
-<text x="344" y="234" font-size="19" fill="#994426" font-weight="700">Run order</text>
-<text x="727" y="234" font-size="19" fill="#994426" font-weight="700">Primary output</text>
-<path d="M32 252H1048" stroke="#d9d4ca" stroke-width="1"/>
-<text x="32" y="283" font-size="20" fill="#292723" font-weight="600">Composition or DE</text>
-<text x="344" y="283" font-size="20" fill="#994426" font-weight="600">05 → 06   /   05 → 07</text>
-<text x="727" y="283" font-size="19" fill="#58554e" font-weight="400">Proportions or enrichment</text>
-<path d="M32 300H1048" stroke="#d9d4ca" stroke-width="1"/>
-<text x="32" y="331" font-size="20" fill="#292723" font-weight="600">Regulation or signaling</text>
-<text x="344" y="331" font-size="20" fill="#994426" font-weight="600">05 → 08a–c   /   09 or 10</text>
-<text x="727" y="331" font-size="19" fill="#58554e" font-weight="400">Regulons or ligand–receptor pairs</text>
-<path d="M32 348H1048" stroke="#d9d4ca" stroke-width="1"/>
-<text x="32" y="379" font-size="20" fill="#292723" font-weight="600">Cell fate</text>
-<text x="344" y="379" font-size="20" fill="#994426" font-weight="600">05 → 11 or 13 → 14</text>
-<text x="727" y="379" font-size="19" fill="#58554e" font-weight="400">Trajectories and fate probabilities</text>
-<path d="M32 396H1048" stroke="#292723" stroke-width="1"/>
-<text x="32" y="427" font-size="20" fill="#292723" font-weight="600">Same-species atlas</text>
-<text x="344" y="427" font-size="20" fill="#994426" font-weight="600">05 × n → 27</text>
-<text x="727" y="427" font-size="19" fill="#58554e" font-weight="400">Multi-study scVI coordinates</text>
-<path d="M32 444H1048" stroke="#d9d4ca" stroke-width="1"/>
-<text x="32" y="475" font-size="20" fill="#292723" font-weight="600">Donor or iPSC mapping</text>
-<text x="344" y="475" font-size="20" fill="#994426" font-weight="600">05 × n → 27 → 28 → 31</text>
-<text x="727" y="475" font-size="19" fill="#58554e" font-weight="400">Labels and holdout metrics</text>
-<path d="M32 492H1048" stroke="#d9d4ca" stroke-width="1"/>
-<text x="32" y="523" font-size="20" fill="#292723" font-weight="600">Human–mouse expression</text>
-<text x="344" y="523" font-size="20" fill="#994426" font-weight="600">05 × 2 → 26 → 27 → 32 → 34</text>
-<text x="727" y="523" font-size="19" fill="#58554e" font-weight="400">Cell matches and gene effects</text>
-<path d="M32 540H1048" stroke="#d9d4ca" stroke-width="1"/>
-<text x="32" y="571" font-size="20" fill="#292723" font-weight="600">Developmental timing</text>
-<text x="344" y="571" font-size="20" fill="#994426" font-weight="600">05 × 2 → 26 → 27 → 33</text>
-<text x="727" y="571" font-size="19" fill="#58554e" font-weight="400">Aligned pseudotime bins</text>
-<path d="M32 588H1048" stroke="#292723" stroke-width="1"/>
-<text x="32" y="619" font-size="20" fill="#292723" font-weight="600">Sequence homology</text>
-<text x="344" y="619" font-size="20" fill="#994426" font-weight="600">05 × 2 → 29a → 29b → 29c</text>
-<text x="727" y="619" font-size="19" fill="#58554e" font-weight="400">SAMap graph and checkpoint</text>
-<path d="M32 636H1048" stroke="#d9d4ca" stroke-width="1"/>
-<text x="32" y="667" font-size="20" fill="#292723" font-weight="600">Transfer and gene pairs</text>
-<text x="344" y="667" font-size="20" fill="#994426" font-weight="600">29c → 29d   /   29c → 29e</text>
-<text x="727" y="667" font-size="19" fill="#58554e" font-weight="400">Label support or gene pairs</text>
-<path d="M32 684H1048" stroke="#d9d4ca" stroke-width="1"/>
-<text x="32" y="715" font-size="20" fill="#292723" font-weight="600">Protein embeddings</text>
-<text x="344" y="715" font-size="20" fill="#994426" font-weight="600">05 × 2 → 30</text>
-<text x="727" y="715" font-size="19" fill="#58554e" font-weight="400">SATURN activities and embedding</text>
-<path d="M32 732H1048" stroke="#292723" stroke-width="2"/>
-<text x="32" y="775" font-size="18" fill="#58554e" font-weight="400">× n means multiple inputs. A slash separates alternatives. Steps 22 and 25 start from separate assays.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="1723" viewBox="0 0 1350 1723" font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, sans-serif">
+<title>Single-cell analysis, atlas construction and cross-species comparisons from raw counts</title>
+<rect x="0" y="0" width="1350" height="1723" rx="0" fill="#faf9f5"/>
+<text x="675" y="55" text-anchor="middle" fill="#282825" font-weight="700" font-size="33">Start from single-cell counts</text>
+<text x="675" y="98" text-anchor="middle" fill="#55554e" font-weight="400" font-size="22">Process each study and species separately. Keep donor, sample and batch IDs.</text>
+<rect x="248" y="126" width="854" height="60" rx="30" fill="#31312d"/>
+<text x="675" y="165" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="21">01   10x counts and metadata   →   02   QC, filter doublets, normalize and cluster</text>
+<path d="M675 186C675 212 230 212 230 238" fill="none" stroke="#a29889" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230" y="268" text-anchor="middle" fill="#282825" font-weight="700" font-size="23">Keep 02 as is</text>
+<path d="M230 284C230 308 675 308 675 332" fill="none" stroke="#a29889" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M675 186C675 212 675 212 675 238" fill="none" stroke="#a29889" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="675" y="268" text-anchor="middle" fill="#282825" font-weight="700" font-size="23">03   Harmony or BBKNN</text>
+<path d="M675 284C675 308 675 308 675 332" fill="none" stroke="#a29889" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M675 186C675 212 1120 212 1120 238" fill="none" stroke="#a29889" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1120" y="268" text-anchor="middle" fill="#282825" font-weight="700" font-size="23">04   scVI batch correction</text>
+<path d="M1120 284C1120 308 675 308 675 332" fill="none" stroke="#a29889" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="238" y="332" width="874" height="89" rx="17" fill="#ebe7dd"/>
+<text x="675" y="367" text-anchor="middle" fill="#282825" font-weight="700" font-size="23">05   Check markers and label cells   →   Save one annotated file per study</text>
+<text x="675" y="400" text-anchor="middle" fill="#55554e" font-weight="400" font-size="20">05_annotated.h5ad    ·    counts, log expression, labels and sample metadata</text>
+<path d="M675 421C675 448 454 448 454 475" fill="none" stroke="#9883ac" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M675 421C675 448 1120 448 1120 475" fill="none" stroke="#a29889" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="454" y="508" text-anchor="middle" fill="#664e80" font-weight="700" font-size="27">Standard single-cell analyses</text>
+<text x="454" y="541" text-anchor="middle" fill="#55554e" font-weight="400" font-size="21">Choose any question using the annotated cells in 05.</text>
+<text x="1120" y="508" text-anchor="middle" fill="#282825" font-weight="700" font-size="27">Build or map an atlas</text>
+<text x="1120" y="541" text-anchor="middle" fill="#55554e" font-weight="400" font-size="21">Choose A, B or C by goal.</text>
+<path d="M454 555C454 573 34 573 34 591" fill="none" stroke="#9883ac" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 591V759" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 589q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="55" cy="609" r="4" fill="#664e80"/>
+<text x="70" y="614" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">06   Cell composition</text>
+<text x="70" y="646" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Count by sample → compare fractions</text>
+<path d="M34 674q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="55" cy="694" r="4" fill="#664e80"/>
+<text x="70" y="699" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">07   Expression and pathways</text>
+<text x="70" y="731" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Compare conditions within one type</text>
+<path d="M34 759q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="55" cy="779" r="4" fill="#664e80"/>
+<text x="70" y="784" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">08   Regulatory networks</text>
+<text x="70" y="816" text-anchor="start" fill="#282825" font-weight="400" font-size="20">08a Export → 08b Infer → 08c Plot</text>
+<path d="M454 555C454 573 484 573 484 591" fill="none" stroke="#9883ac" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M484 591V759" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M484 589q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="505" cy="609" r="4" fill="#664e80"/>
+<text x="520" y="614" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">09 / 10   Cell communication</text>
+<text x="520" y="646" text-anchor="start" fill="#282825" font-weight="400" font-size="20">CellPhoneDB or LIANA → candidate pairs</text>
+<path d="M484 674q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="505" cy="694" r="4" fill="#664e80"/>
+<text x="520" y="699" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">11 / 13   Trajectories and fates</text>
+<text x="520" y="731" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Pseudotime or velocity → optional 14</text>
+<path d="M484 759q0 20 21 20" fill="none" stroke="#9883ac" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="505" cy="779" r="4" fill="#664e80"/>
+<text x="520" y="784" text-anchor="start" fill="#664e80" font-weight="700" font-size="23">19   Coexpression</text>
+<text x="520" y="816" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Select a type → Hotspot modules</text>
+<text x="952" y="614" text-anchor="start" fill="#904426" font-weight="700" font-size="22">A   Multiple studies</text>
+<text x="952" y="646" text-anchor="start" fill="#282825" font-weight="400" font-size="19">Study files → single-species atlas</text>
+<text x="952" y="699" text-anchor="start" fill="#17635b" font-weight="700" font-size="22">B   New cells and public data</text>
+<text x="952" y="731" text-anchor="start" fill="#282825" font-weight="400" font-size="19">New 05 + counts or a reference model</text>
+<text x="952" y="784" text-anchor="start" fill="#405c91" font-weight="700" font-size="22">C   Two species</text>
+<text x="952" y="816" text-anchor="start" fill="#282825" font-weight="400" font-size="19">Native 05 files → compare species</text>
+<path d="M919 584V848" fill="none" stroke="#a29889" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1120 556C1120 570 919 555 919 584" fill="none" stroke="#a29889" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M919 590q0 19 20 19" fill="none" stroke="#a29889" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M919 675q0 19 20 19" fill="none" stroke="#a29889" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M919 760q0 19 20 19" fill="none" stroke="#a29889" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(0 427)">
+<path d="M919 421C919 449 230 449 230 478" fill="none" stroke="#ba795d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="230" y="512" text-anchor="middle" fill="#904426" font-weight="700" font-size="26">A   Build a single-species atlas</text>
+<text x="230" y="547" text-anchor="middle" fill="#55554e" font-weight="400" font-size="20">Samples or studies from one species</text>
+<circle cx="57" cy="593" r="6" fill="#904426"/>
+<path d="M57 607v133m-6 -7l6 7 6 -7" fill="none" stroke="#ba795d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="57" cy="763" r="6" fill="#904426"/>
+<path d="M57 777v133m-6 -7l6 7 6 -7" fill="none" stroke="#ba795d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="57" cy="933" r="6" fill="#904426"/>
+<text x="84" y="601" text-anchor="start" fill="#904426" font-weight="700" font-size="23">A1   Prepare each 05 file</text>
+<text x="84" y="634" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Match genes, donors and labels</text>
+<text x="84" y="663" text-anchor="start" fill="#282825" font-weight="400" font-size="20">One study? Inspect its labeled map.</text>
+<text x="84" y="692" text-anchor="start" fill="#55554e" font-weight="400" font-size="20">For several studies, continue below.</text>
+<text x="84" y="771" text-anchor="start" fill="#904426" font-weight="700" font-size="23">A2   Fit jointly with 27</text>
+<text x="84" y="804" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Check batches → fit scVI on counts</text>
+<text x="84" y="833" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Save 27_atlas.h5ad and the model</text>
+<text x="84" y="862" text-anchor="start" fill="#55554e" font-weight="400" font-size="20">Use X_scVI for neighbors and UMAP.</text>
+<text x="84" y="941" text-anchor="start" fill="#904426" font-weight="700" font-size="23">A3   Evaluate with 31</text>
+<text x="84" y="974" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Compare PCA and scVI batch mixing</text>
+<text x="84" y="1003" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Check rare types and donor folds</text>
+<text x="84" y="1032" text-anchor="start" fill="#55554e" font-weight="400" font-size="20">Revisit markers if a type disappears.</text>
+<rect x="25" y="1090" width="410" height="142" rx="17" fill="#f4e9e1"/>
+<text x="230" y="1129" text-anchor="middle" fill="#904426" font-weight="700" font-size="23">A reusable atlas</text>
+<text x="230" y="1166" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">Join reviewed labels to 05 by cell ID.</text>
+<text x="230" y="1197" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">Use native counts or log expression.</text>
+<path d="M919 421C919 449 675 449 675 478" fill="none" stroke="#5b988e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="675" y="512" text-anchor="middle" fill="#17635b" font-weight="700" font-size="26">B   Add data to a public atlas</text>
+<text x="675" y="547" text-anchor="middle" fill="#55554e" font-weight="400" font-size="20">New cells + public data. Pick one path.</text>
+<path d="M488 573V565Q488 593 514 593" fill="none" stroke="#5b988e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="514" cy="593" r="4.3" fill="#17635b"/>
+<path d="M488 573V735Q488 763 514 763" fill="none" stroke="#5b988e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="514" cy="763" r="4.3" fill="#17635b"/>
+<path d="M488 573V905Q488 933 514 933" fill="none" stroke="#5b988e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="514" cy="933" r="4.3" fill="#17635b"/>
+<text x="529" y="601" text-anchor="start" fill="#17635b" font-weight="700" font-size="23">B1   Rebuild together</text>
+<text x="529" y="634" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Public + new counts → joint fit in 27</text>
+<text x="529" y="663" text-anchor="start" fill="#282825" font-weight="400" font-size="20">All cells define new coordinates.</text>
+<text x="529" y="692" text-anchor="start" fill="#55554e" font-weight="400" font-size="20">31 checks mixing and cell types.</text>
+<text x="529" y="771" text-anchor="start" fill="#17635b" font-weight="700" font-size="23">B2   Refit for prediction</text>
+<text x="529" y="804" text-anchor="start" fill="#282825" font-weight="400" font-size="20">27 combines → 28 holds out donors</text>
+<text x="529" y="833" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Fit on reference → map new cells</text>
+<text x="529" y="862" text-anchor="start" fill="#55554e" font-weight="400" font-size="20">Save coordinates and predictions.</text>
+<text x="529" y="941" text-anchor="start" fill="#17635b" font-weight="700" font-size="23">B3   Keep a released model</text>
+<text x="529" y="974" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Load a compatible 28 reference</text>
+<text x="529" y="1003" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Adapt query → verify no latent drift</text>
+<text x="529" y="1032" text-anchor="start" fill="#55554e" font-weight="400" font-size="20">Save predictions in the B2 format.</text>
+<rect x="470" y="1090" width="410" height="142" rx="17" fill="#e4efea"/>
+<text x="675" y="1129" text-anchor="middle" fill="#17635b" font-weight="700" font-size="23">B2 / B3   Check mapping</text>
+<text x="675" y="1166" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">Known truth → 31 macro-F1 and recall</text>
+<text x="675" y="1197" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">No truth → distances, rejects, markers</text>
+<path d="M919 421C919 449 1120 449 1120 478" fill="none" stroke="#8298bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1120" y="512" text-anchor="middle" fill="#405c91" font-weight="700" font-size="26">C   Build across species</text>
+<text x="1120" y="547" text-anchor="middle" fill="#55554e" font-weight="400" font-size="20">Human and mouse 05 files. Pick one.</text>
+<path d="M933 573V565Q933 593 959 593" fill="none" stroke="#8298bd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="959" cy="593" r="4.3" fill="#405c91"/>
+<path d="M933 573V735Q933 763 959 763" fill="none" stroke="#8298bd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="959" cy="763" r="4.3" fill="#405c91"/>
+<path d="M933 573V905Q933 933 959 933" fill="none" stroke="#8298bd" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="959" cy="933" r="4.3" fill="#405c91"/>
+<text x="974" y="601" text-anchor="start" fill="#405c91" font-weight="700" font-size="23">C1   scVI · Ortholog table</text>
+<text x="974" y="633" text-anchor="start" fill="#282825" font-weight="400" font-size="20">26 Pair genes → 27 Fit → 31 Assess</text>
+<path d="M986 649V689" fill="none" stroke="#8298bd" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M986 650q0 14 15 14" fill="none" stroke="#8298bd" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1009" y="670" text-anchor="start" fill="#282825" font-weight="400" font-size="19">32 Profiles → 34 Shared vs divergent</text>
+<path d="M986 689q0 14 15 14" fill="none" stroke="#8298bd" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1009" y="709" text-anchor="start" fill="#282825" font-weight="400" font-size="19">33 Order cells → align trajectories</text>
+<text x="974" y="771" text-anchor="start" fill="#405c91" font-weight="700" font-size="23">C2   SAMap · Sequences</text>
+<text x="974" y="804" text-anchor="start" fill="#282825" font-weight="400" font-size="20">29a prepare → 29b reciprocal hits</text>
+<text x="974" y="833" text-anchor="start" fill="#282825" font-weight="400" font-size="20">29c align cells → graph and model</text>
+<text x="974" y="862" text-anchor="start" fill="#55554e" font-weight="400" font-size="20">29d check both ways or 29e pairs</text>
+<text x="974" y="941" text-anchor="start" fill="#405c91" font-weight="700" font-size="23">C3   SATURN · Vectors</text>
+<text x="974" y="974" text-anchor="start" fill="#282825" font-weight="400" font-size="20">30 check coverage → train model</text>
+<text x="974" y="1003" text-anchor="start" fill="#282825" font-weight="400" font-size="20">Save coordinates and macrogenes.</text>
+<text x="974" y="1032" text-anchor="start" fill="#55554e" font-weight="400" font-size="20">Check identity independently.</text>
+<rect x="915" y="1090" width="410" height="142" rx="17" fill="#e7ecf5"/>
+<text x="1120" y="1129" text-anchor="middle" fill="#405c91" font-weight="700" font-size="23">Candidate matches</text>
+<text x="1120" y="1166" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">Check markers in both native datasets.</text>
+<text x="1120" y="1197" text-anchor="middle" fill="#282825" font-weight="400" font-size="20">Retest across donors. Allow no match.</text>
+</g>
+<text x="675" y="1702" text-anchor="middle" fill="#55554e" font-weight="400" font-size="20">Follow arrows in order. Choose at forks. Numbers 01–34 identify notebooks.</text>
 </svg>

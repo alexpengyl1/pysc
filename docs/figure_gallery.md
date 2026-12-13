@@ -174,6 +174,7 @@ Each cell occupies the same position in both views. Check graph edges in obsp['c
 
 [Notebook](../notebooks/29d_samap_transfer.ipynb) · [Python](../templates/29d_samap_transfer.py) · [↑](#top)
 
+The homepage diagram uses the `Original mappings` columns in [Supplementary file 3](https://cdn.elifesciences.org/articles/66747/elife-66747-supp3-v2.xlsx). The [extract](gallery/samap_pairs.tsv) retains source row numbers and up to two partners per zebrafish population. Unshown pairs may still have nonzero scores. The separate pysc simulation below shows how to inspect a full score matrix.
 
 ```python
 import pandas as pd

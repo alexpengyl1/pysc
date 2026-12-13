@@ -4,29 +4,74 @@
 
 ## Full workflow and input files
 
-**Start at 01 for raw RNA data. With annotated cells, choose one row by question.** Before using 03 or 04, check that batch can be distinguished from disease, tissue and stage. Keep separate project directories for different studies and atlas runs.
+**Start at 01 for raw RNA data. For existing results, [check the file](#inspect) before choosing a row.** Before using 03 or 04, check that batch can be distinguished from disease, tissue and stage. Keep separate project directories for different studies and atlas runs.
 
 ![Sample processing and routes from annotated cells to specific research outputs](workflow_en.svg)
 
-#### Choose the next input
+Process each study through 01–05. Go directly to [standard downstream analyses](../README.md#native-en) or continue in order through [A for a single-species atlas](../README.md#route-a-en), or select a branch in [B for a public reference](../README.md#resume-en) or [C for cross-species integration](../README.md#route-c-en). [Evaluate the results](../README.md#evaluate-en).
 
-| Available data | Open | Setup |
+<a id="inspect"></a>
+
+## Inspect an existing H5AD
+
+Set `INPUT` to the saved file, including an external atlas. Field names indicate availability only. Verify gene IDs, normalization, species, donor identity and training history against the source. [05 input fields](atlas.md) · [All steps](#steps)
+
+```python
+# Step: inspect the stored data before choosing a notebook
+# Input: an existing H5AD file
+# Output: available annotations, layers, embeddings and graphs
+import anndata as ad
+
+INPUT = "results/27_atlas_integration/objects/27_atlas.h5ad"
+a = ad.read_h5ad(INPUT, backed="r")
+try:
+    print("cells, features:", a.shape)
+    print("feature space:", a.uns.get("feature_space", "check source"))
+    print("obs:", list(a.obs.columns))
+    print("layers:", list(a.layers))
+    print("obsm:", list(a.obsm))
+    print("obsp:", list(a.obsp))
+    for key in ["species", "study", "donor", "stage", "cell_type", "label", "role"]:
+        if key in a.obs:
+            print(key, a.obs[key].nunique(), "missing:", a.obs[key].isna().sum())
+finally:
+    a.file.close()
+```
+
+| What survived | Continue with | Check first |
 |---|---|---|
-| 10x counts and sample metadata | 01 → 02 | Check QC and doublets by sample, then review clusters and markers. |
-| Output from 02, 03 or 04 | [05 annotation](../notebooks/05_annotate.ipynb) | Point `IN_FILE` to `02_processed.h5ad`, `03_integrated.h5ad` (default) or `04_scvi.h5ad`. |
-| One `05_annotated.h5ad` | Choose from 06–21, 23 and 24 | 13 needs splicing counts, 14 needs the matching 11 or 13 file and kernel, 18 needs VDJ. Export via 21a before 21 and the 24a block before 24. |
-| Multiple native 05 files | 27 within species, 26, 29a or 30 across species | Retain full-gene log expression and raw counts. Check [gene IDs, donors and stages](atlas.md). |
-| Multiome or methylation | 22 or 25 | Start from the corresponding assay directly. |
+| UMAP coordinates only | Display existing labels | Two dimensions cannot recover counts, the original graph or a trained model |
+| Expression and labels | Plot markers on known normalized values. Composition needs sample and condition metadata | Recover counts for 27, 29a or 30. HVG subsets cannot restore missing genes |
+| 03 or 04 with clusters, UMAP and native expression | Set `IN_FILE` in 05. Use 02 directly without correction | Keep reliable external labels in their original column and copy to `cell_type` to skip annotation |
+| 05 or equivalent | 06 for composition, 07 for exploratory DE, 09/10 for signaling, 11 for one lineage | Check donor replication. Cell-level tests in 07 cannot establish donor-level effects |
+| 27 with `X_pca` and `X_scVI` | Check integration or build neighbors and UMAP on `X_scVI` | 31 needs `species`, `label`, `batch`, `donor`, multiple donors and classes with support. The same embedding name in 04 cannot guarantee these requirements |
+| 28 projection | Check `role` in `28_mapped.h5ad`. Display `X_joint_umap` and inspect neighbors in `X_scArches` | Without independent truth, report support, distance and Unknown frequency. Accuracy is unavailable |
+| 29c joint H5AD | View `X_umap` and preserve `obsp["connectivities"]` | 29d/e require a trusted `29c_alignment.pkl`. Recover the checkpoint or rerun 29c using matching 29a/b outputs |
+| 30 SATURN object | Use `X_SATURN` for neighbors and clustering. Here `X` stores macrogene activities | Join by species and native cell ID to inspect 05 expression. Do not feed 30 directly to 32/33 |
 
+**Other inputs.** Step 13 needs splicing counts, 14 reads 11 or 13, 18 needs VDJ, and 21 and 24 require their export steps. Steps 22 and 25 use multiome and methylation assays respectively.
 
+<a id="new-query"></a>
 
-[Hematopoiesis example](atlas.md) · [SAMap walkthrough](samap.md) · [Data contract](#data-contract)
+## Add donors to the atlas or map them onto a reference?
 
-### Choose an atlas analysis
+Suppose eight donors are already integrated and two more arrive. Check whether 27 already contains those donors. Resolve donor identities across studies before splitting.
 
-- **Expression comparisons.** Build a shared subset with [26](figure_gallery.md#step-26) and a joint scVI atlas with [27](figure_gallery.md#step-27). Review batch mixing and cell separation in [31](figure_gallery.md#step-31). Compare donor profiles within matched windows in [32](figure_gallery.md#step-32). For developmental order add [33](figure_gallery.md#step-33). Step [34](figure_gallery.md#step-34) reads 32 profiles and requires manual selection of windows using developmental landmarks and 33.
-- **New donors or iPSC.** Include reference and query files in [27](figure_gallery.md#step-27). List all query donors in [28](figure_gallery.md#step-28)'s `HOLDOUT`. Step 28 fits a separate reference from counts. The full [31](figure_gallery.md#step-31) workflow reads both the 27 atlas and 28 predictions. Without a query skip the holdout block and run the final logging block separately.
-- **Sequence homology.** Run [29a](figure_gallery.md#step-29a) → [29b](figure_gallery.md#step-29b) → [29c](figure_gallery.md#step-29c) on native 05 files. Reuse 29c for transfer in [29d](figure_gallery.md#step-29d) and gene pairs in [29e](figure_gallery.md#step-29e) independently. Optionally compare with [32](figure_gallery.md#step-32) or [26](figure_gallery.md#step-26). With precomputed protein vectors and CUDA, [30](figure_gallery.md#step-30) SATURN is a separate route.
+1. **Discover populations together.** Let all ten donors define the space. In a separate project, set `FILES` in [27](../notebooks/27_atlas_integration.ipynb) to native 05 files with matching genes. Include each cell once. A single full-gene 05 file can represent the first eight donors. Step 27 discards old embeddings and fits counts.
+2. **Predict labels for two donors with a refitted reference.** Go directly to [28](../notebooks/28_reference_mapping_scarches.ipynb) if all ten donors are in 27. Otherwise prepare the combined input as above. Set `REFERENCE` and list every same-species query donor in `HOLDOUT`. All other species also become queries. Only remaining reference counts train the reference. Mark unlabeled cells `Unknown` and retain independent truth where available.
+3. **Keep the original reference coordinates fixed.** Use the [saved reference example](atlas.md#saved-reference) to replace the split and training cells in 28. Check the trusted model, labeled cells, gene order and saved coordinates. Adapt the query and verify no reference drift. Neither `X_scVI` alone nor `27_model/` replaces this bundle. Follow the provider’s instructions for other models.
+
+**Evaluation.** The full [31 notebook](../notebooks/31_atlas_benchmark.ipynb) reads 27 and 28. With 27 alone, skip “Evaluate independent truth by query species” and run the logging block. With only `28_transfer.csv`, run imports and settings, that evaluation block and logging. Only independently known query labels support an accuracy estimate.
+
+## Two species integrated separately
+
+Suppose human and mouse each completed 04 → 05. Keep both native files. If given a combined object, verify that each species retains its native counts, expression and gene IDs. Splitting 27 cannot restore genes discarded by 26.
+
+- **Expression comparisons.** With an ortholog table use [26](figure_gallery.md#step-26) → [27](figure_gallery.md#step-27). An existing joint file on equivalent shared features can go directly into `INPUT` in 32 or 33. Step 32 aggregates `layers["counts"]` by `species/label/stage/donor`. Step 33 uses `species/label/stage`, matched log expression and species-specific roots and endpoints. Both operate independently of the joint scVI embedding.
+- **Development.** A single matched window supports [32](figure_gallery.md#step-32). With multiple matched windows, pass `32_profiles.csv` to [34](figure_gallery.md#step-34) and specify `WINDOWS`. For a continuous lineage, run [33](figure_gallery.md#step-33) separately. Step 34 does not load the DTW path. Pseudotime does not establish chronological age.
+- **Labels and gene partners.** Run [29a–c](samap.md) on native counts and protein sequences. For updated labels on the same cells, set `ANNOTATIONS` and rerun 29d or 29e. Step 29e needs annotated populations on both sides. Realign when cells change. With protein vectors and CUDA, [30](figure_gallery.md#step-30) is a separate option.
+
+[Hematopoiesis example](atlas.md) · [Data contract](#data-contract) · [SAMap walkthrough](samap.md)
 
 | SAMap | Input | Main output |
 |---|---|---|
