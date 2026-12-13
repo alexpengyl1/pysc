@@ -4,7 +4,7 @@
 
 从 10x 和样本表开始，按研究分别做 01 → 02 → 可选 03 或 04 → 05。然后选择 [A 同物种建图](../README.md#route-a-zh)、[B 接入公共图谱](../README.md#resume-zh) 或 [C 跨物种建图](../README.md#route-c-zh)。[评估结果](../README.md#evaluate-zh) · [核对已有对象](guide.zh-CN.md#inspect) · [论文和代码核对记录](atlas_sources.md)
 
-Start from counts and metadata, then choose [A for one species](../README.md#route-a-en), [B for a public reference](../README.md#resume-en) or [C for multiple species](../README.md#route-c-en). [Check results](../README.md#evaluate-en) or [inspect a saved object](guide.md#inspect). Examples use synthetic test data.
+Start from counts and metadata, then choose [A for one species](../README.en.md#route-a-en), [B for a public reference](../README.en.md#resume-en) or [C for multiple species](../README.en.md#route-c-en). [Check results](../README.en.md#evaluate-en) or [inspect a saved object](guide.md#inspect). Examples use synthetic test data.
 
 <a id="prepare-05"></a>
 
