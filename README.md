@@ -58,12 +58,12 @@
 
 每项研究、每个物种分别建项目目录。同一研究的多个样本放在一起。新来的查询样本也从这里开始。
 
-| 步骤 | 怎么做 | 得到什么，下一步看什么 |
-|:---|:---|:---|
-| [**01**](notebooks/01_read_data.ipynb)<br>读取 | 把各样本的 10x 矩阵放入 `data/raw/`，在 `data/sample_info.csv` 按 `sample` 填写供体、组织、阶段、研究、平台、物种和技术批次 | `01_merged_raw.h5ad`。核对各样本细胞数和元数据 |
-| [**02**](notebooks/02_qc_cluster.ipynb)<br>质控 | 逐样本检查基因数、线粒体比例和双细胞，过滤后标准化、聚类、找标志基因 | `02_processed.h5ad`。保留全基因表达和 `layers["counts"]`，检查是否某个样本损失过大 |
-| **03 / 04**<br>批次 | 看同类细胞是否按技术批次分开。可沿用 02，或选 [03 Harmony / BBKNN](notebooks/03_integrate_harmony_bbknn.ipynb)、[04 scVI](notebooks/04_integrate_scvi.ipynb) 之一 | 选定 `02_processed.h5ad`、`03_integrated.h5ad` 或 `04_scvi.h5ad`。若疾病和批次完全重合，先检查研究设计 |
-| [**05**](notebooks/05_annotate.ipynb)<br>注释 | 将 `IN_FILE` 指向上一步选定的文件。按物种和组织修改 marker、注释模型及簇到细胞类型的对应表 | `05_annotated.h5ad`。按供体复核 `cell_type`，未确定的查询填 `Unknown`，保留独立真值 |
+| 步骤与操作 | 得到什么，下一步看什么 |
+|:---|:---|
+| **[01 读取](notebooks/01_read_data.ipynb)**<br>把各样本的 10x 矩阵放入 `data/raw/`，在 `data/sample_info.csv` 按 `sample` 填写供体、组织、阶段、研究、平台、物种和技术批次 | `01_merged_raw.h5ad`。核对各样本细胞数和元数据 |
+| **[02 质控与聚类](notebooks/02_qc_cluster.ipynb)**<br>逐样本检查基因数、线粒体比例和双细胞，过滤后标准化、聚类、找标志基因 | `02_processed.h5ad`。保留全基因表达和 `layers["counts"]`，检查是否某个样本损失过大 |
+| **03 / 04 判断批次影响**<br>看同类细胞是否按技术批次分开。可沿用 02，或选 [03 Harmony / BBKNN](notebooks/03_integrate_harmony_bbknn.ipynb)、[04 scVI](notebooks/04_integrate_scvi.ipynb) 之一 | 选定 `02_processed.h5ad`、`03_integrated.h5ad` 或 `04_scvi.h5ad`。若疾病和批次完全重合，先检查研究设计 |
+| **[05 注释](notebooks/05_annotate.ipynb)**<br>将 `IN_FILE` 指向上一步选定的文件。按物种和组织修改 marker、注释模型及簇到细胞类型的对应表 | `05_annotated.h5ad`。按供体复核 `cell_type`，未确定的查询填 `Unknown`，保留独立真值 |
 
 > [!NOTE]
 > **到这里已经能看单项研究的细胞分布。** 05 含表达、标签和上游 UMAP。若要跨研究建图，先[核对 05 的字段和基因 ID](docs/atlas.md#prepare-05)。01 合并后可能丢失基因注释，26 和 29a 需要从原始特征表补回 `var["ensembl_id"]`。

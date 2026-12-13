@@ -58,12 +58,12 @@ Mixing, rare populations, prediction confidence, species matches<br><br>
 
 Keep studies and species in separate project folders. Process samples from the same study together. New query samples also start here.
 
-| Step | What to do | Output and check |
-|:---|:---|:---|
-| [**01**](notebooks/01_read_data.ipynb)<br>Import | Put 10x matrices in `data/raw/`. Record donor, tissue, stage, study, platform, species and technical batch by sample in `data/sample_info.csv` | `01_merged_raw.h5ad`. Check cell counts and metadata per sample |
-| [**02**](notebooks/02_qc_cluster.ipynb)<br>QC | Review gene counts, mitochondrial fraction and doublets per sample. Filter, normalize, cluster and identify markers | `02_processed.h5ad`. Retain all measured genes after filtering and `layers["counts"]`. Investigate disproportionate losses |
-| **03 / 04**<br>Batch | Check technical separation within a cell type. Keep 02 or choose [03 Harmony / BBKNN](notebooks/03_integrate_harmony_bbknn.ipynb) or [04 scVI](notebooks/04_integrate_scvi.ipynb) | Choose `02_processed.h5ad`, `03_integrated.h5ad` or `04_scvi.h5ad`. Revisit the design if condition and batch coincide |
-| [**05**](notebooks/05_annotate.ipynb)<br>Annotate | Set `IN_FILE` to that file. Adapt markers, annotation model and cluster labels to the species and tissue | `05_annotated.h5ad`. Check `cell_type` by donor. Set unlabeled queries to `Unknown` and preserve independent truth |
+| Step and action | Output and check |
+|:---|:---|
+| **[01 Import](notebooks/01_read_data.ipynb)**<br>Put 10x matrices in `data/raw/`. Record donor, tissue, stage, study, platform, species and technical batch by sample in `data/sample_info.csv` | `01_merged_raw.h5ad`. Check cell counts and metadata per sample |
+| **[02 QC and clustering](notebooks/02_qc_cluster.ipynb)**<br>Review gene counts, mitochondrial fraction and doublets per sample. Filter, normalize, cluster and identify markers | `02_processed.h5ad`. Retain all measured genes after filtering and `layers["counts"]`. Investigate disproportionate losses |
+| **03 / 04 Assess batch effects**<br>Check technical separation within a cell type. Keep 02 or choose [03 Harmony / BBKNN](notebooks/03_integrate_harmony_bbknn.ipynb) or [04 scVI](notebooks/04_integrate_scvi.ipynb) | Choose `02_processed.h5ad`, `03_integrated.h5ad` or `04_scvi.h5ad`. Revisit the design if condition and batch coincide |
+| **[05 Annotate](notebooks/05_annotate.ipynb)**<br>Set `IN_FILE` to that file. Adapt markers, annotation model and cluster labels to the species and tissue | `05_annotated.h5ad`. Check `cell_type` by donor. Set unlabeled queries to `Unknown` and preserve independent truth |
 
 > [!NOTE]
 > **You can now inspect a labeled map for each study.** The 05 file retains expression, annotations and upstream UMAP coordinates. [Check fields and gene identifiers](docs/atlas.md#prepare-05) before combining studies. The merge in 01 can drop gene metadata. Restore `var["ensembl_id"]` from the original features for 26 and 29a.
