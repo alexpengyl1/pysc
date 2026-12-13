@@ -2,7 +2,7 @@
 
 # Cross-species figure gallery
 
-[README](../README.md) · [中文](figure_gallery.zh-CN.md) · [English](figure_gallery.md) · [SOURCES.tsv](gallery/SOURCES.tsv)
+[README](../README.en.md) · [中文](figure_gallery.zh-CN.md) · [English](figure_gallery.md) · [SOURCES.tsv](gallery/SOURCES.tsv)
 
 Choose a question. For standalone 29 scores see 29d. Two separate synthetic fixtures illustrate outputs and cannot rank methods. Only 29c and 29d save the displayed plots directly. Other examples use saved objects or tables. Click published figures for full resolution. All paper figures are reproduced unchanged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
